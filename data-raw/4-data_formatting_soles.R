@@ -19,6 +19,10 @@ soles_contam_G0_G1 <- read_excel("inst/extdata/CHOPIN_general_DB.xlsx",
                            sheet = "soles")
 soles_contam_G0_G1$sample_type <- as.factor(soles_contam_G0_G1$sample_type)
 
+## Load data GO pools
+
+soles_G0_pools_biometrics <- read_excel("inst/extdata/CHOPIN_general_DB.xlsx",
+                                        sheet = "solesG0pools")
 
 ## Load data G2 organotropism
 
@@ -210,4 +214,5 @@ write_csv(x = soles_contam, file = "inst/soles_contam.csv")
 
 usethis::use_data(soles_contam,
                   soles_info,
+                  soles_G0_pools_biometrics,
                   overwrite = TRUE)
