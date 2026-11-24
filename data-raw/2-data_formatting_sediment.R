@@ -19,15 +19,6 @@ sed_contam <- read_excel("inst/extdata/CHOPIN_general_DB.xlsx",
                        sheet = "sediment")
 
 
-
-# PFASs selection for sediment analysis -----------------------------------
-
-PFAS <- PFAS_ALL
-sub_family <- sub_family_ALL
-FOSAs <- FOSAs_ALL
-
-
-
 # Rename factor values of the variable "season" ---------------------------
 
 sed_contam <- sed_contam  |>
@@ -42,7 +33,7 @@ sed_contam <- sed_contam  |>
 
 sed_contam <- sed_contam |>
   convert_conc(
-    contams = c(PCB, PFAS, HBCDD),
+    contams = c(PCB, PFAS_ALL, HBCDD),
     source_unit = "_ng_gdw",
     target_unit = "_ng_gCorg",
     norm_var = "Corg_percent",
@@ -56,14 +47,14 @@ sed_contam <- sed_contam |>
 #  * in ng_gCorg-1
 
 sed_contam <- sum_by_family(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- sum_by_family(contams = PFAS, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
+sed_contam <- sum_by_family(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
 sed_contam <- sum_by_family(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gCorg")
 
 
 #  * in ng_gdw
 
 sed_contam <- sum_by_family(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gdw")
-sed_contam <- sum_by_family(contams = PFAS, family = "PFAS", data = sed_contam, unit = "ng_gdw")
+sed_contam <- sum_by_family(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gdw")
 sed_contam <- sum_by_family(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gdw")
 
 
@@ -73,13 +64,13 @@ sed_contam <- sum_by_family(contams = HBCDD, family = "HBCDD", data = sed_contam
 # * in ng_gCorg
 
 sed_contam <- normalised_conc(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- normalised_conc(contams = PFAS, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
+sed_contam <- normalised_conc(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
 sed_contam <- normalised_conc(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gCorg")
 
 # * in ng_gdw
 
 sed_contam <- normalised_conc(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gdw")
-sed_contam <- normalised_conc(contams = PFAS, family = "PFAS", data = sed_contam, unit = "ng_gdw")
+sed_contam <- normalised_conc(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gdw")
 sed_contam <- normalised_conc(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gdw")
 
 

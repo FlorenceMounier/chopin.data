@@ -804,6 +804,104 @@ NULL
 # 4-data_formatting_soles.R -----------------------------------------------
 
 
+
+#' Individual biometrics of age-0 common sole allocated to pooled samples
+#'
+#' @description
+#' Individual-level biometric and sampling records for young-of-the-year
+#' (G0) common sole (*Solea solea*) allocated to pooled biological samples
+#' during the 2017 CHOPIN sampling campaigns in the Seine estuary, France.
+#' Each row represents one fish, not one pooled chemical measurement.
+#'
+#' @details
+#' The dataset comprises 303 individual fish (205 recorded in spring and
+#' 98 in autumn), assigned to 16 distinct pooled samples (six spring and
+#' ten autumn pools). Fish were sampled between June and October 2017
+#' in four sectors: Embouchure, Fosse Nord, Fosse Sud and Chenal.
+#'
+#' The variable `sample_TAG` identifies the pooled biological sample,
+#' whereas `fish_TAG` identifies each individual fish. Individual fish
+#' should therefore not be interpreted as independent replicate pools
+#' when linking biometric characteristics to pool-level chemical data.
+#'
+#' **Data-quality and unit precautions:**
+#'
+#' - `mass_tot_gww` contains numeric total wet masses in grams.
+#' - `mass_liver_gww` and `mass_tract_gww` are stored as character
+#'   variables, including missing or non-numeric entries. Their values
+#'   appear consistent with milligrams rather than grams; the original
+#'   measurement units should be verified before conversion.
+#' - `mass_eviscerated_gww` appears to contain measurements expressed
+#'   in different units across campaigns: spring values are consistent
+#'   with milligrams, whereas autumn values are consistent with grams.
+#'   Unit harmonisation is required before quantitative comparisons.
+#' - `program` is not consistently coded: spring records include
+#'   sampling programme names, whereas several autumn records contain
+#'   strings resembling individual fish identifiers.
+#' - The source field `otholith` is preserved under its original name.
+#'   Its exact operational meaning requires confirmation.
+#'
+#' @format A tibble with 303 rows and 15 variables:
+#' \describe{
+#'   \item{season}{Character. Sampling season: spring or autumn.}
+#'
+#'   \item{date}{POSIXct/POSIXt. Date of the sampling record.}
+#'
+#'   \item{zone}{Character. Estuarine sampling sector:
+#'     Embouchure, Fosse Nord, Fosse Sud or Chenal.}
+#'
+#'   \item{sample_TAG}{Character. Identifier of the pooled biological
+#'     sample containing the individual fish.}
+#'
+#'   \item{fish_TAG}{Character. Unique individual fish identifier.}
+#'
+#'   \item{traits}{Character. Field sampling or trawl-haul identifier,
+#'     rather than a biological trait.}
+#'
+#'   \item{program}{Character. Recorded sampling programme or associated
+#'     identifier; coding varies among sampling campaigns.}
+#'
+#'   \item{length_TL_cm}{Numeric. Total length of the individual fish,
+#'     expressed in centimetres (cm).}
+#'
+#'   \item{length_SL_cm}{Numeric. Standard length of the individual fish,
+#'     expressed in centimetres (cm).}
+#'
+#'   \item{mass_tot_gww}{Numeric. Total individual wet mass,
+#'     expressed in grams of wet weight (g ww).}
+#'
+#'   \item{mass_liver_gww}{Character. Recorded liver wet mass.
+#'     Values appear to be expressed in milligrams (mg ww), despite
+#'     the variable suffix; source units require verification.
+#'     Includes missing values and non-numeric codes such as "ND".}
+#'
+#'   \item{mass_tract_gww}{Character. Recorded digestive-tract wet mass.
+#'     Values appear to be expressed in milligrams (mg ww), despite
+#'     the variable suffix; source units require verification.
+#'     Includes missing values and the character code "NA".}
+#'
+#'   \item{mass_eviscerated_gww}{Numeric. Recorded wet mass of the
+#'     eviscerated fish. Spring and autumn observations appear to use
+#'     different measurement scales (mg and g, respectively).
+#'     Values have not been harmonised in this dataset.}
+#'
+#'   \item{observations}{Character. Optional field and laboratory notes
+#'     concerning specimen condition, dissection or mass measurement.}
+#'
+#'   \item{otholith}{Character. Original indicator field containing
+#'     "x" or missing values. Its precise meaning should be checked
+#'     against the source metadata.}
+#' }
+#'
+#' @source CHOPIN programme, Seine estuary, France.
+#' Juvenile common sole sampling and individual biometric records, 2017.
+#'
+#' @md
+#' @docType data
+#' @keywords datasets
+"soles_G0_pools_biometrics"
+
+
 #' Biological traits of common sole
 #'
 #' Reference table describing the taxonomic identity and main biological
