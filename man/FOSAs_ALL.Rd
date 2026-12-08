@@ -8,7 +8,7 @@ A character vector.
 }
 \description{
 Character vector containing the internal identifiers of all
-perfluorooctanesulfonamides (FOSAs) analysed across sediment and biota
+the historical combined FOSA and FOSAA group across sediment and biota
 samples in the CHOPIN project.
 }
 \details{

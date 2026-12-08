@@ -31,8 +31,17 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          extra-packages: |
+            any::pkgdown
+            any::readr
+            any::digest
+            any::tibble
           needs: website
+
+      - name: Rebuild and install package
+        run: |
+          Rscript 00_RUN_ALL_FROM_SCRATCH.R
+          R CMD INSTALL .
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)

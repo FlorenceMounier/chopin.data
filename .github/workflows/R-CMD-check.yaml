@@ -41,8 +41,15 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            any::readr
+            any::digest
+            any::tibble
           needs: check
+
+      - name: Rebuild data from sources
+        run: Rscript 00_RUN_ALL_FROM_SCRATCH.R
 
       - uses: r-lib/actions/check-r-package@v2
         with:

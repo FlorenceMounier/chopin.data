@@ -1,5 +1,5 @@
 ---
-title: "Supplementary Information - An integrated dataset of organohalogenated contaminants, trophic interactions and biological responses in the Seine estuary common sole nursery"
+title: "Supplementary Information - An integrated dataset of organohalogenated contaminants and trophic interactions in the Seine estuary common sole nursery"
 documentclass: article
 link-citations: yes
 author:
@@ -101,71 +101,93 @@ library(chopin.data)
 library(officer)
 library(tidyverse)
 library(flextable)
+
+# Custom supplementary table captions without extra spaces
+si_table_caption <- function(ft) {
+
+  flextable::set_caption(
+    ft,
+    caption = knitr::opts_current$get("tab.cap"),
+    style = "Supplementary Table Caption",
+    autonum = officer::run_autonum(
+      seq_id = "tab",
+      pre_label = "Supplementary Table S",
+      post_label = ": ",
+      bkm = knitr::opts_current$get("tab.id"),
+      bkm_all = FALSE
+    )
+  )
+}
 ```
 
 ## Stable isotope measurements
 
-Sample preparation and analyse protocoles were previously published (@lauzent_etude_2017) and hereafter synthetised. 
+Sample preparation and analytical protocols were previously published (@lauzent_etude_2017) and are summarized below. 
 
-Ground biological samples were defatted by accelerated solvent extraction (ASE; 100 °C, 100 bar) using dichloromethane prior to isotope analysis to minimize bias in δ¹³C measurements associated with the lower δ¹³C signature of lipids relative to other biochemical components. Sediments can contain highly variable amounts of carbonates, which can skew the δ¹³C value. For this reason, inorganic carbon was removed prior to δ¹³C analysis by adding 2 N HCl drop by drop until the effervescence ceased, followed by drying. The δ¹⁵N analyses were performed without this preliminary extraction. The material was then recovered, stored in microtubes and sample mass was adjusted when necessary according to matrix characteristics : approximately 15-20 mg for δ¹⁵N sediment analyses, 2 mg for for δ¹³C sediment analyses, and 0,2 mg ± 0,1 mg for δ¹⁵N and δ¹³C biota analyses.
+Ground biological samples were defatted by accelerated solvent extraction (ASE; 100 °C, 100 bar) using dichloromethane prior to isotope analysis to minimize bias in δ¹³C measurements associated with the lower δ¹³C signature of lipids relative to other biochemical components. Sediments can contain highly variable amounts of carbonates, which can skew the δ¹³C value. For this reason, inorganic carbon was removed prior to δ¹³C analysis by adding 2 N HCl drop by drop until the effervescence ceased, followed by drying. The δ¹⁵N analyses were performed without this preliminary extraction. The material was then recovered, stored in microtubes and sample mass was adjusted when necessary according to matrix characteristics: approximately 15–20 mg for δ¹⁵N sediment analyses, 2 mg for δ¹³C sediment analyses, and 0.2 ± 0.1 mg for δ¹³C and 0.5 ± 0.1 mg for δ¹⁵N biota analyses (CHOPIN; @gallienEtudeComparativeLecodynamique2021).
 
 Carbon and nitrogen stable isotope ratios were measured using a Thermo Finnigan Delta V Plus EA–IRMS coupled to a Conflo IV interface. Samples were flash-combusted at 1020 °C, with subsequent reduction at 650 °C and chromatographic separation of the resulting gases before IRMS analysis. Isotope-ratio calibration was performed using USG24 graphite for δ¹³C and IAEA-N2 ammonium sulfate for δ¹⁵N. Quality-control materials were analyzed every ten biological samples and every five sediment samples. Analytical precision, estimated from repeated analyses of reference materials, ranged from 0.19 to 0.34‰ for δ¹³C and from 0.23 to 0.29‰ for δ¹⁵N in the present study (@gallienEtudeComparativeLecodynamique2021).
 
 ## Lipid content measurements
 
-Lipid content of fish and invertebrate samples was measured using a previously published procedure (@lauzent_etude_2017) hereafter synthetised. Lipid content was determined gravimetrically following accelerated solvent extraction (ASE). Approximately 0.1 g of dry sample was extracted with dichloromethane using a Dionex ASE 350 at 100 °C and 100 bar. Extracts were evaporated to dryness under nitrogen and the residue was weighed to constant mass. Lipid content was expressed as the percentage of extracted residue relative to sample dry mass.
+Lipid content of fish and invertebrate samples was measured using a previously published procedure (@lauzent_etude_2017), summarized below. Lipid content was determined gravimetrically following accelerated solvent extraction (ASE). Approximately 0.1 g of dry sample was extracted with dichloromethane using a Dionex ASE 350 at 100 °C and 100 bar. Extracts were evaporated to dryness under nitrogen and the residue was weighed to constant mass. Lipid content was expressed as the percentage of extracted residue relative to sample dry mass.
 
 ## Chemical analysis
 
-PCBs, PFASs and HBCDD isomers were extracted from sediment, benthic invertebrate, and fish samples and analysed following different previously published procedures for PFASs (@munozEcodynamiqueComposesPoly2015; @munozEvidenceTrophicTransfer2017; @gallienEtudeComparativeLecodynamique2021), PCBs (@lauzent_etude_2017), and HBCDD isomers(@lauzent_etude_2017), hereafter synthetised. 
+PCBs, PFASs and HBCDD isomers were extracted from sediment, benthic invertebrate, and fish samples and analysed following previously published procedures for PFASs [@munozEcodynamiqueComposesPoly2015; @munozEvidenceTrophicTransfer2017; @gallienEtudeComparativeLecodynamique2021], PCBs [@lauzent_etude_2017], and HBCDD isomers [@lauzent_etude_2017], as summarized below. 
 
 
 ### Extraction
 
-To determine PFAS, PCB and HBCDD concentrations in the different matrices, contaminants were extracted using microwave-assisted solvent extraction. For all compound classes, homogenized samples were fortified with internal standards before extraction, followed by filtration through glass wool and concentration under nitrogen. Compound-specific solvents and cleanup procedures were then applied.
+All samples were freeze-dried and homogenized prior to chemical analysis. Before extraction, samples were fortified with compound-class-specific internal or surrogate standards. Extraction and cleanup procedures differed among contaminant classes and, for some analytes, among matrices.
 
-For PFAS, freeze-dried and homogenized samples (approximately 0.25 g for biota and 2 g for sediment) were extracted with methanol (13 mL for biota; 10 mL for sediment) at 70 °C, with a 5-min holding step followed by 10 min of cooling. For biota, extracts were diluted with 50 mL ultrapure water and purified using weak anion-exchange solid-phase extraction (Strata X-AW, Phenomenex) followed by graphitized carbon cleanup (ENVI-Carb, 250 mg/3 mL, Sigma-Aldrich). Analytes were eluted with two successive 4-mL volumes of methanol containing 0.2% ammonium hydroxide. Purified extracts were concentrated under nitrogen and transferred to polypropylene injection vials.
+For PFAS, freeze-dried and homogenized samples (approximately 0.25 g for biota and 2 g for sediment) were extracted with methanol (13 mL for biota; 10 mL for sediment) at 70 °C, with a 5-min holding step followed by 10 min of cooling. For biota, extracts were diluted with 50 mL ultrapure water and purified using weak anion-exchange solid-phase extraction (Strata X-AW, Phenomenex) followed by graphitized carbon cleanup (ENVI-Carb, 250 mg/3 mL, Sigma-Aldrich). Analytes were eluted with two successive 4-mL volumes of methanol containing 0.2% ammonium hydroxide. For sediment, extracts were filtered through glass wool, concentrated to 2 mL under nitrogen and cleaned on non-porous graphitized carbon cartridges (ENVI-Carb, 250 mg/3 mL), using three 5-mL methanol elutions. Purified extracts were concentrated under nitrogen and transferred to polypropylene injection vials [@gallienEtudeComparativeLecodynamique2021].
 
-For PCBs and HBCDD isomers, freeze-dried and homogenized samples (approximately 0.5 g for biota and 1.5 g for sediment) were extracted with 12 mL dichloromethane at 80 °C, with a 5-min holding step followed by 5 min of cooling. Extracts were purified on microcolumns containing activated copper to remove sulfur and 40% H₂SO₄-acidified silica to remove lipids and other interfering compounds. Columns were conditioned with pentane, and analytes were eluted with three 5-mL portions of pentane/dichloromethane (90:10, v/v). The eluates were concentrated under nitrogen. For PCB analysis, extracts were reconstituted in 50–100 µL isooctane and spiked with an OCN syringe standard to assess extraction recovery, whereas HBCDD extracts were reconstituted in 50–100 µL methanol.
+For PCB analyses of biota and sediment samples, freeze-dried material (0.3–2 g for biota and 10–20 g for sediments) was spiked with 10 ng CB-198 (AccuStandard) as a surrogate recovery standard and extracted by pressurized liquid extraction (SpeedExtractor E-914, Büchi Lab., Switzerland) using hexane/acetone (40:10, v/v) at 100 bar and 100 °C (4 × 5 min). Following solvent evaporation, the residue was weighed to estimate extractable material in biota samples. Extracts were redissolved in hexane and purified with concentrated sulfuric acid to remove lipids and co-extracted material. Sediment extracts were additionally treated with activated copper to remove sulfur [@mechlinskaRemovalSulfur2012]. Both extract types were further purified by Florisil adsorption chromatography (60–100 mesh), with PCBs eluted using pentane. Eluates were concentrated under nitrogen, reconstituted in isooctane (100–250 µL for biota and 500 µL for sediment), and spiked with TCN (1,2,3,4-tetrachloronaphthalene) as an internal standard.
+
+For HBCDD isomers in sediment, 1 g of sediment was fortified with 5 ng of each isotopically labelled isomer and extracted with 10 mL dichloromethane by microwave-assisted heating (5 min to reach 70 °C, 5 min at 70 °C, and 10 min cooling). Extracts were filtered through precleaned glass wool, concentrated under nitrogen, and reconstituted in isooctane for cleanup on activated copper and 40% acidified silica. Analytes were eluted with three 5-mL portions of pentane/dichloromethane (90:10, v/v), concentrated and reconstituted in methanol for injection [@gallienEtudeComparativeLecodynamique2021].
+
+For HBCDD isomers in biota, approximately 2 g of sample was extracted by pressurized liquid extraction using dichloromethane/hexane (50:50, v/v), followed by gel permeation chromatography using dichloromethane. Extracts were further purified with sulfuric acid and by liquid–liquid extraction with hexane after addition of sodium hydroxide.
+
 
 ### Quantification
 
 #### PFAS quantification
 
-PFAS in sediment and biological samples were analysed by liquid chromatography coupled to tandem mass spectrometry(LC–ESI–MS/MS), using an Agilent 1200 LC system coupled to an Agilent 6490 triple-quadrupole mass spectrometer equipped with an Agilent Jet Stream electrospray ionization source. Chromatographic separation was performed on a Zorbax Eclipse Plus C18 analytical column, with a Poroshell 120 SB C18 guard column. The mobile phases consisted of Milli-Q water containing 2 mM ammonium acetate (A) and acetonitrile/water (95:5, v/v) containing 2 mM ammonium acetate (B). The ESI source was operated in negative-ion mode, and compounds were monitored using dynamic multiple reaction monitoring (MRM). A short C18 delay column was installed upstream of the analytical system to minimize background PFAS contamination. Isotopically labelled internal standards were used for quantification and to account for analytical variability.
+PFAS in sediment and biological samples were analysed by liquid chromatography coupled to tandem mass spectrometry (LC–ESI–MS/MS), using an Agilent 1200 LC system coupled to an Agilent 6490 triple-quadrupole mass spectrometer equipped with an Agilent Jet Stream electrospray ionization source. Chromatographic separation was performed on a Zorbax Eclipse Plus C18 analytical column, with a Poroshell 120 SB C18 guard column. The mobile phases consisted of Milli-Q water containing 2 mM ammonium acetate (A) and acetonitrile/water (95:5, v/v) containing 2 mM ammonium acetate (B). The ESI source was operated in negative-ion mode, and compounds were monitored using dynamic multiple reaction monitoring (MRM). A short C18 delay column was installed upstream of the analytical system to minimize background PFAS contamination. Isotopically labelled internal standards were used for quantification and to account for analytical variability.
 
 #### PCB quantification
 
-After the extraction step, PCB concentrations were determined by gas chromatography coupled with electron capture detection (GC–ECD) using an Agilent 6890N system. Extracts were injected in pulsed splitless mode onto a J&W HP-5MS capillary column (60 m × 0.25 mm × 0.1 µm; 5% phenyl–95% methylpolysiloxane). Helium was used as the carrier gas at 1.3 mL min⁻¹ and nitrogen as the make-up gas at 60 mL min⁻¹. Injector and detector temperatures were set at 280 and 300 °C, respectively. The oven temperature programme was: 90 °C for 2 min, ramped at 15 °C min⁻¹ to 178 °C, then at 2 °C min⁻¹ to 230 °C, and finally at 30 °C min⁻¹ to 300 °C, held for 3.8 min. The injection volume was 1 µL.
-
+PCB concentrations in biota and sediment extracts were determined using an Agilent 7890B gas chromatograph equipped with two independent analytical channels, each comprising an injector, a capillary column and a ⁶³Ni micro-electron capture detector (µECD). Two columns (HT-8, 50 m × 0.22 mm i.d., 0.25 µm film thickness; CP-Sil 19CB, 50 m × 0.25 mm i.d., 0.20 µm film thickness) were operated simultaneously to provide complementary chromatographic separation and improve congener identification, particularly in cases of potential co-elution. Hydrogen was used as the carrier gas, with inlet pressures of 1.04 and 0.91 bar for the HT-8 and CP-Sil 19CB columns, respectively. Samples (1 µL) were injected in on-column mode. The oven temperature programme was 75 °C for 2 min, increased at 30 °C min⁻¹ to 180 °C, then at 2.5 °C min⁻¹ to 280 °C (held for 10 min), and finally at 30 °C min⁻¹ to 300 °C (held for 5 min). PCB congeners were detected simultaneously by the two µECDs.
 
 #### HBCDD quantification
 
 The HBCDD analytical programme distinguished the three principal diastereoisomers, α-, β- and γ-HBCDD, allowing isomer-specific concentration profiles to be characterized.
-After the extraction step, HBCDD isomers were analyzed by ultra-performance liquid chromatography coupled to tandem mass spectrometry (UPLC–MS/MS), using an Acquity UPLC system coupled to a Quattro Premier XE triple-quadrupole mass spectrometer (Waters). Analytes were separated on a reversed-phase C18 column (Acquity UPLC BEH C18, 1.7 µm, 100 × 2.1 mm) using a methanol/water (70:30, v/v) and acetonitrile gradient at a flow rate of 0.3 mL min⁻¹. The injection volume was 5 µL, and analyses were performed in negative electrospray ionization mode. HBCDD isomers were monitored using the same quantification (m/z 640.5 → 81.0) and confirmation (m/z 640.5 → 79.0) transitions and were therefore distinguished based on chromatographic retention times.
+
+For sediment samples, HBCDD isomers were analysed by ultra-performance liquid chromatography coupled to tandem mass spectrometry (UPLC–MS/MS), using an Acquity UPLC system coupled to a Quattro Premier XE triple-quadrupole mass spectrometer (Waters). Analytes were separated on a reversed-phase C18 column (Acquity UPLC BEH C18, 1.7 µm, 100 × 2.1 mm) using a methanol/water (70:30, v/v) and acetonitrile gradient at a flow rate of 0.3 mL min⁻¹. The injection volume was 5 µL and analyses were performed in negative electrospray ionization mode. HBCDD isomers were monitored using the same quantification (m/z 640.5 → 81.0) and confirmation (m/z 640.5 → 79.0) transitions and were therefore distinguished based on chromatographic retention times.
+
+For biota samples, quantitative analyses were performed by liquid chromatography coupled to tandem mass spectrometry (LC–ESI–MS/MS) using an Acquity I-Class liquid chromatograph coupled to a Xevo TQ-S micro mass spectrometer (Waters Corp.). Separation was achieved on a BEH C18 column (1.7 µm, 2.1 × 150 mm) maintained at 60 °C. The electrospray ionization source was operated in negative-ion mode. A gradient at 0.4 mL min⁻¹ was applied using 20 mM ammonium acetate (A) and methanol (B): 0–4 min, 80% B; 5–7 min, 100% B; 7.1–10 min, 80% B. Quantification was performed by isotope dilution using commercially available isotopically labelled surrogates.
 
 ### Analytical quality assurance and quality control (QA/QC)
 
-Analytical quality assurance included isotopically labelled internal standards added prior to extraction, procedural blanks, fortified control samples, reference materials, and compound- and matrix-specific limits of detection and quantification. Procedural blanks were used to assess contamination introduced during sample preparation, fortified control samples to evaluate repeatability, and reference materials with known contaminant concentrations to assess analytical accuracy. Instrumental contamination was monitored using no-injection and solvent blanks throughout analytical sequences. Where applicable, measured concentrations were blank-corrected and normalized to sample mass.
+Analytical quality assurance included compound-class-specific internal or surrogate standards added prior to extraction, procedural blanks, fortified control samples, reference materials, and compound- and matrix-specific limits of detection and quantification. Procedural blanks were used to assess contamination introduced during sample preparation, fortified control samples to evaluate repeatability, and reference materials with known contaminant concentrations to assess analytical accuracy. Instrumental contamination was monitored using no-injection and solvent blanks where applicable. Where specified by the analytical protocol, measured concentrations were blank-corrected and normalized to the extracted sample mass.
 
 #### PFAS quality-control
 
 The control sample consisted of Fontainebleau sand (“technical” grade, VWR International) for sediment matrix, and of freeze-dried and ground whole sole tissue (laboratory sole sample identified as PFC no. 20) for biota matrix.
-The reference sample consisted of a certified material (Lake Michigan Fish Tissue, SMR 1947) for biota matrix. For sediment, it corresponded to control samples (spiked Fontainebleau sand), assuming that the contamination of the sand from Fontainebleau was negligible compared to procedural sensitivity.
+The reference sample consisted of a certified material (Lake Michigan Fish Tissue, SRM 1947) for biota matrix. For sediment, it corresponded to control samples (spiked Fontainebleau sand), assuming that the contamination of the sand from Fontainebleau was negligible compared to procedural sensitivity.
 
-##### Instrumental quality-control
+##### PFAS Instrumental quality-control
 
-Trace amounts of several compounds were occasionally detected in instrumental blanks (10–170 pg). Instrumental limits of quantification ranged from 2 fg injected for FOSA to 4.2 pg injected for 10:2-FTSA. Calibration curves were verified at the beginning of each sequence, and quality-control standards were analyzed every 10–15 samples, with an overall accuracy and precision of 103 ± 15% (n = 14). PFAS extracts were quantified by internal calibration using isotope dilution. For each isomer, quantification and, where applicable, confirmation transitions were required to have a signal-to-noise ratio >3. For each compound, the amount measured in the samples was corrected for the amount measured in the corresponding procedural blank, and then normalized to sample mass.
+Trace amounts of several compounds were occasionally detected in instrumental blanks (10–170 pg). Compound-specific instrumental limits of quantification are summarized in Table \@ref(tab:tab-PFAS-limits-biota), including their mean, standard deviation, median and range across the available analytical determinations. Calibration curves were verified at the beginning of each sequence, and quality-control standards were analyzed every 10–15 samples, with an overall accuracy and precision of 103 ± 15% (n = 14). PFAS extracts were quantified by internal calibration using isotope dilution. For each isomer, quantification and, where applicable, confirmation transitions were required to have a signal-to-noise ratio >3. For each compound, the amount measured in the samples was corrected for the amount measured in the corresponding procedural blank, and then normalized to sample mass.
 
-##### Biota quality-control
+##### Biota PFAS quality-control
 
-For biota, the following compounds were detected in procedural blanks: PFBA, PFPeA, PFHxA, PFHpA, PFOA, PFNA, PFDA, PFUnDA, PFDoDA, PFTrDA, PFTeDA, PFBS, PFHxS, PFHpS, L-PFOS, Br-PFOS, PFDS, FOSA, FOSAA, MeFOSAA, EtFOSAA, 4:2-FTSA, 6:2-FTSA, 8:2-FTSA, 10:2-FTSA, 6:2-diPAP, 8:2-diPAP, HFPO-DA, NaDONA and PFECHS. 
+Method performance in biota was assessed using the spiked sole PFC no. 20 control sample (15 replicates per compound). Compound-specific results are provided in Table \@ref(tab:tab-PFAS-biota-repeatability) while accuracy, assessed using replicates (n = 13) of SRM 1947 (Lake Michigan Fish Tissue), is reported in Table \@ref(tab:tab-PFAS-biota-accuracy). 
 
-In addition, the repeatability of the analytical procedure for biota, assessed using spiked sole PFC no. 20 control sample, was 89 ± 27% across all compounds (n = 15). Compound-specific results are provided in Table \@ref(tab:tab-PFAS-biota-repeatability) while accuracy, assessed using replicates (n = 13) of SRM 1947 (Lake Michigan Fish Tissue), is reported in Table \@ref(tab:tab-PFAS-biota-accuracy). 
+PFBA was not detected in any of the analysed environmental samples. Its analytical results are retained in the distributed dataset for completeness, although this compound was not considered in the interpretation of contamination patterns.
 
-It should be noted that five replicates were below the limit of quantification for PFDA. PFBA is reported here for information only; because it was never detected, it was not considered in the interpretation of the results.
-
-```{r, tab.id="tab-PFAS-biota-repeatability", tab.cap="Repeatability (%) of the experimental PFAS analysis protocol for biota assessed using spiked fish tissue (n = 15, spiked sole PFC no. 20)."}
+```{r, tab.id="tab-PFAS-biota-repeatability", tab.cap="Recovery (%) and repeatability of the experimental PFAS analysis protocol for biota assessed using spiked fish tissue (n = 15, spiked sole PFC no. 20)."}
 PFAS_biota_repeatability <- tribble(
   ~ "Sub-family", ~ "Compound", ~ "Mean (± sd)", ~ "Median (min - max)",
   "PFCA", "PFBA", "-45 (± 217)", "60 (-522 - 118)",
@@ -201,7 +223,11 @@ PFAS_biota_repeatability <- tribble(
 
 flextable(PFAS_biota_repeatability) |>
   fontsize(size = 8, part = "all") |>
-  autofit()
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
 ```
 
 
@@ -217,16 +243,20 @@ PFAS_biota_accuracy <- tribble(
 
 flextable(PFAS_biota_accuracy) |>
   fontsize(size = 8, part = "all") |>
-  autofit()
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
 ```
 
-##### Sediment quality-control
+##### Sediment PFAS quality-control
 
-For sediments, the following compounds were detected in procedural blanks: PFBA, PFPeA, PFHxA, PFHpA, PFOA, PFNA, PFDoDA, PFHxS, L-PFOS, FOSAA, 4:2-FTSA, 6:2-FTSA and NaDONA. 
+Method performance in sediment was assessed using spiked Fontainebleau sand (four replicates per compound; Table \@ref(tab:tab-PFAS-sediment-quality)). FOSAA was the only compound for which the recovery interval did not encompass 100% (73 ± 11%; range: 62–85%).
 
-In addition, the repeatability and accuracy of the analytical procedure (Table \@ref(tab:tab-PFAS-sediment-quality)), assessed using the Fontainebleau sand control sample, was 104 ± 9% across all compounds (n = 4). FOSAA was the only compound for which the recovery interval did not encompass 100% (73 ± 11%; range: 62–85%).
+PFBA was not detected in any of the analysed environmental samples. Its analytical results are retained in the distributed dataset for completeness, although this compound was not considered in the interpretation of contamination patterns.
 
-```{r, tab.id="tab-PFAS-sediment-quality", tab.cap="Accuracy and repeatability (%) of the experimental PFAS analysis protocol for sediment assessed using spiked Fontainebleau sand (n = 4)."}
+```{r, tab.id="tab-PFAS-sediment-quality", tab.cap="Recovery (%) and repeatability of the experimental PFAS analysis protocol for sediment assessed using spiked Fontainebleau sand (n = 4)."}
 
 PFAS_sediment_rep_accu <- tribble(
   ~`Sub-family`, ~Compound, ~`Mean (± sd)`, ~`Median (min - max)`,
@@ -273,53 +303,56 @@ PFAS_sediment_rep_accu <- tribble(
 
 flextable(PFAS_sediment_rep_accu) |>
   fontsize(size = 8, part = "all") |>
-  autofit()
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
 ```
 
-#### PFAS limits of detection and quantification
+#### PFAS limits of quantification
 
-The instrumental limits of quantification, as well as the limits of detection and quantification for PFAS extracts, are presented in Table \@ref(tab:tab-PFAS-limits-biota) for biota and in Table \@ref(tab:tab-PFAS-limits-sediment) for sediments. 
+The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table \@ref(tab:tab-PFAS-limits-biota) for biota and Table \@ref(tab:tab-PFAS-limits-sediment) for sediments. 
 
-```{r tab.id="tab-PFAS-limits-biota", tab.cap="Instrumental limits of quantification (mean, sd, median, min, max), and limits of detection and quantification for PFAS extracts from biota samples in ng/gdw."}
+```{r tab.id="tab-PFAS-limits-biota", tab.cap="Instrumental limits of quantification (mean ± standard deviation, median and range, expressed in pg injected) and matrix-specific limits of quantification (LOQs, expressed in ng g⁻¹ dry weight) for PFAS in biological samples. For compounds detected in procedural blanks (PB), the experimentally determined LOQ was retained. For compounds not detected in procedural blanks, the LOQ was defined as three times the limit of detection (LOD). The reported PFOS LOQ was assigned to both linear and branched PFOS isomers in the distributed dataset."}
 PFAS_limits_biota <- tribble(
   ~`Sub-family`, ~Compound, ~`Mean (± sd)`, ~`Median (min - max)`,
-  ~LD, ~LQ, ~`Presence in protocol blanks`,
+  ~`LOQ`, ~`Presence in PB`,
+  "PFCA", "PFBA",    "0.29 ± 0.46", "0.12 (0.02 - 1.69)", "36.06",  "yes",
+  "PFCA", "PFPeA",    "0.07 ± 0.06", "0.06 (0.01 - 0.24)", "1.17",  "yes",
+  "PFCA", "PFHxA",    "0.06 ± 0.05", "0.05 (0.01 - 0.17)", "0.81",  "yes",
+  "PFCA", "PFHpA",    "0.10 ± 0.09", "0.10 (0.02 - 0.31)", "0.77",  "yes",
+  "PFCA", "PFOA",     "0.28 ± 0.34", "0.14 (0.01 - 1.20)", "1.66",  "yes",
+  "PFCA", "PFNA",     "0.22 ± 0.27", "0.14 (0.00 - 1.02)", "0.17",  "no",
+  "PFCA", "PFDA",     "0.24 ± 0.11", "0.21 (0.07 - 0.51)", "0.56",  "yes",
+  "PFCA", "PFUnDA",   "0.28 ± 0.40", "0.14 (0.00 - 1.42)", "0.17",  "yes",
+  "PFCA", "PFDoDA",   "0.36 ± 0.34", "0.20 (0.06 - 1.14)", "0.07",  "no",
+  "PFCA", "PFTrDA",   "0.31 ± 0.30", "0.18 (0.07 - 1.13)", "0.08",  "no",
+  "PFCA", "PFTeDA",   "0.45 ± 0.49", "0.27 (0.01 - 1.66)", "0.15",  "no",
   
-  "PFCA", "PFBA",     "0.29 ± 0.46", "0.12 (0.02 - 1.69)", "na",   "36.06", "yes",
-  "PFCA", "PFPeA",    "0.07 ± 0.06", "0.06 (0.01 - 0.24)", "0.39", "1.17",  "yes",
-  "PFCA", "PFHxA",    "0.06 ± 0.05", "0.05 (0.01 - 0.17)", "na",   "0.81",  "yes",
-  "PFCA", "PFHpA",    "0.10 ± 0.09", "0.10 (0.02 - 0.31)", "na",   "0.77",  "yes",
-  "PFCA", "PFOA",     "0.28 ± 0.34", "0.14 (0.01 - 1.20)", "na",   "1.66",  "yes",
-  "PFCA", "PFNA",     "0.22 ± 0.27", "0.14 (0.00 - 1.02)", "0.06", "0.17",  "no",
-  "PFCA", "PFDA",     "0.24 ± 0.11", "0.21 (0.07 - 0.51)", "na",   "0.56",  "yes",
-  "PFCA", "PFUnDA",   "0.28 ± 0.40", "0.14 (0.00 - 1.42)", "na",   "0.17",  "yes",
-  "PFCA", "PFDoDA",   "0.36 ± 0.34", "0.20 (0.06 - 1.14)", "0.02", "0.07",  "no",
-  "PFCA", "PFTrDA",   "0.31 ± 0.30", "0.18 (0.07 - 1.13)", "0.03", "0.08",  "no",
-  "PFCA", "PFTeDA",   "0.45 ± 0.49", "0.27 (0.01 - 1.66)", "0.05", "0.15",  "no",
+  "PFSA", "PFBS",     "0.01 ± 0.01", "0.01 (0.00 - 0.03)", "0.55",  "yes",
+  "PFSA", "PFHxS",    "0.01 ± 0.02", "0.01 (0.00 - 0.06)", "1.64",  "no",
+  "PFSA", "PFHpS",    "0.02 ± 0.02", "0.01 (0.00 - 0.08)", "1.21",  "no",
+  "PFSA", "PFOS",     "0.03 ± 0.03", "0.02 (0.00 - 0.09)", "0.73",  "yes",
+  "PFSA", "PFDS",     "0.06 ± 0.08", "0.03 (0.00 - 0.21)", "0.24",  "no",
   
-  "PFSA", "PFBS",     "0.01 ± 0.01", "0.01 (0.00 - 0.03)", "na",   "0.55",  "yes",
-  "PFSA", "PFHxS",    "0.01 ± 0.02", "0.01 (0.00 - 0.06)", "0.55", "1.64",  "no",
-  "PFSA", "PFHpS",    "0.02 ± 0.02", "0.01 (0.00 - 0.08)", "0.40", "1.21",  "no",
-  "PFSA", "PFOS",     "0.03 ± 0.03", "0.02 (0.00 - 0.09)", "0.24", "0.73",  "yes",
-  "PFSA", "PFDS",     "0.06 ± 0.08", "0.03 (0.00 - 0.21)", "0.08", "0.24",  "no",
+  "FOSA", "FOSA",     "0.02 ± 0.04", "0.01 (0.00 - 0.13)", "0.23",  "yes",
   
-  "FOSA", "FOSA",     "0.02 ± 0.04", "0.01 (0.00 - 0.13)", "na",   "0.23",  "yes",
+  "FOSAA", "FOSAA",   "0.37 ± 0.69", "0.01 (0.00 - 1.59)", "0.78",  "yes",
+  "FOSAA", "MeFOSAA", "0.02 ± 0.02", "0.01 (0.00 - 0.06)", "0.15",  "no",
+  "FOSAA", "EtFOSAA", "0.11 ± 0.15", "0.09 (0.00 - 0.56)", "0.10",  "no",
   
-  "FOSAA", "FOSAA",   "0.37 ± 0.69", "0.01 (0.00 - 1.59)", "na",   "0.78",  "yes",
-  "FOSAA", "MeFOSAA", "0.02 ± 0.02", "0.01 (0.00 - 0.06)", "0.05", "0.15",  "no",
-  "FOSAA", "EtFOSAA", "0.11 ± 0.15", "0.09 (0.00 - 0.56)", "0.03", "0.10",  "no",
+  "FTSA", "4:2-FTSA",  "0.01 ± 0.01", "0.01 (0.00 - 0.02)", "0.14", "no",
+  "FTSA", "6:2-FTSA",  "0.05 ± 0.05", "0.04 (0.00 - 0.17)", "0.03", "no",
+  "FTSA", "8:2-FTSA",  "0.09 ± 0.16", "0.02 (0.00 - 0.50)", "0.03", "no",
+  "FTSA", "10:2-FTSA", "0.09 ± 0.13", "0.03 (0.01 - 0.35)", "0.19", "no",
   
-  "FTSA", "4:2-FTSA",  "0.01 ± 0.01", "0.01 (0.00 - 0.02)", "0.05", "0.14", "no",
-  "FTSA", "6:2-FTSA",  "0.05 ± 0.05", "0.04 (0.00 - 0.17)", "0.01", "0.03", "no",
-  "FTSA", "8:2-FTSA",  "0.09 ± 0.16", "0.02 (0.00 - 0.50)", "0.01", "0.03", "no",
-  "FTSA", "10:2-FTSA", "0.09 ± 0.13", "0.03 (0.01 - 0.35)", "0.06", "0.19", "no",
+  "diPAP", "6:2-diPAP", "-", "-", "3.45", "yes",
+  "diPAP", "8:2-diPAP", "-", "-", "0.24", "yes",
   
-  "diPAP", "6:2-diPAP", "-", "-", "na",   "3.45", "yes",
-  "diPAP", "8:2-diPAP", "-", "-", "na",   "0.24", "yes",
-  
-  "Others", "HFPO-DA", "-", "-", "0.26", "0.78", "no",
-  "Others", "NaDONA",  "-", "-", "na",   "0.74", "yes",
-  "Others", "PFECHS",  "-", "-", "0.10", "0.29", "no"
+  "Others", "HFPO-DA", "-", "-", "0.78", "no",
+  "Others", "NaDONA",  "-", "-", "0.74", "yes",
+  "Others", "PFECHS",  "-", "-", "0.29", "no"
 )
 
 flextable(PFAS_limits_biota) |>
@@ -328,68 +361,60 @@ flextable(PFAS_limits_biota) |>
     values = c(
       "",
       "",
-      "Instrumental LOQ (pg injected)",
-      "Matrix-specific limits (ng/gdw)",
+      "Instrumental LOQ",
+      "",
       ""
     ),
-    colwidths = c(1, 1, 2, 2, 1)
+    colwidths = c(1, 1, 2, 1, 1)
   ) |>
-  align(
-    align = "center",
-    part = "header"
-  ) |>
-  valign(
-    valign = "center",
-    part = "header"
-  ) |>
-  bold(
-    part = "header"
-  ) |>
-  autofit()
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
 ```
 
 
-```{r tab.id="tab-PFAS-limits-sediment", tab.cap="Instrumental limits of quantification (mean, sd, median, min, max), and limits of detection and quantification for PFAS extracts from sediment samples in ng/gdw."}
+```{r tab.id="tab-PFAS-limits-sediment", tab.cap="Instrumental limits of quantification (mean ± standard deviation, median and range, expressed in pg injected) and matrix-specific limits of quantification (LOQs, expressed in ng g⁻¹ dry weight) for PFAS in sediment samples. For compounds detected in procedural blanks (PB), the experimentally determined LOQ was retained. For compounds not detected in procedural blanks, the LOQ was defined as three times the limit of detection (LOD). The reported PFOS LOQ was assigned to both linear and branched PFOS isomers in the distributed dataset."}
 PFAS_limits_sediment <- tribble(
-  ~`Sub-family`, ~Compound, ~`Mean (± sd)`, ~`Median (min - max)`, ~LD, ~LQ, ~`Presence in protocol blanks`,
+  ~`Sub-family`, ~Compound, ~`Mean (± sd)`, ~`Median (min - max)`, ~`LOQ`, ~`Presence in PB`,
+  "PFCA", "PFBA",     "0.29 ± 0.46", "0.12 (0.02 - 1.69)", "0.04", "yes",
+  "PFCA", "PFPeA",    "0.07 ± 0.06", "0.06 (0.01 - 0.24)", "0.13", "yes",
+  "PFCA", "PFHxA",    "0.06 ± 0.05", "0.05 (0.01 - 0.17)", "0.02", "yes",
+  "PFCA", "PFHpA",    "0.10 ± 0.09", "0.10 (0.02 - 0.31)", "0.04", "yes",
+  "PFCA", "PFOA",     "0.28 ± 0.34", "0.14 (0.01 - 1.20)", "0.10", "yes",
+  "PFCA", "PFNA",     "0.22 ± 0.27", "0.14 (0.00 - 1.02)", "0.04", "yes", 
+  "PFCA", "PFDA",     "0.24 ± 0.11", "0.21 (0.07 - 0.51)", "0.05", "no",
+  "PFCA", "PFUnDA",   "0.28 ± 0.40", "0.14 (0.00 - 1.42)", "0.08", "no",
+  "PFCA", "PFDoDA",   "0.36 ± 0.34", "0.20 (0.06 - 1.14)", "0.12", "yes",
+  "PFCA", "PFTrDA",   "0.31 ± 0.30", "0.18 (0.07 - 1.13)", "0.10", "no",
+  "PFCA", "PFTeDA",   "0.45 ± 0.49", "0.27 (0.01 - 1.66)", "0.11", "no",
   
-  "PFCA", "PFBA",     "0.29 ± 0.46", "0.12 (0.02 - 1.69)", "na",   "0.04", "yes",
-  "PFCA", "PFPeA",    "0.07 ± 0.06", "0.06 (0.01 - 0.24)", "na",   "0.13", "yes",
-  "PFCA", "PFHxA",    "0.06 ± 0.05", "0.05 (0.01 - 0.17)", "0.01", "0.02", "yes",
-  "PFCA", "PFHpA",    "0.10 ± 0.09", "0.10 (0.02 - 0.31)", "na",   "0.04", "yes",
-  "PFCA", "PFOA",     "0.28 ± 0.34", "0.14 (0.01 - 1.20)", "na",   "0.10", "yes",
-  "PFCA", "PFNA",     "0.22 ± 0.27", "0.14 (0.00 - 1.02)", "0.01", "0.04", "yes",
-  "PFCA", "PFDA",     "0.24 ± 0.11", "0.21 (0.07 - 0.51)", "0.02", "0.05", "no",
-  "PFCA", "PFUnDA",   "0.28 ± 0.40", "0.14 (0.00 - 1.42)", "0.03", "0.08", "no",
-  "PFCA", "PFDoDA",   "0.36 ± 0.34", "0.20 (0.06 - 1.14)", "0.04", "0.12", "yes",
-  "PFCA", "PFTrDA",   "0.31 ± 0.30", "0.18 (0.07 - 1.13)", "0.03", "0.10", "no",
-  "PFCA", "PFTeDA",   "0.45 ± 0.49", "0.27 (0.01 - 1.66)", "0.04", "0.11", "no",
+  "PFSA", "PFBS",     "0.01 ± 0.01", "0.01 (0.00 - 0.03)", "0.01", "no",
+  "PFSA", "PFHxS",    "0.01 ± 0.02", "0.01 (0.00 - 0.06)", "0.02", "yes",
+  "PFSA", "PFHpS",    "0.02 ± 0.02", "0.01 (0.00 - 0.08)", "0.02", "no",
+  "PFSA", "PFOS",     "0.03 ± 0.03", "0.02 (0.00 - 0.09)", "0.04", "yes",
+  "PFSA", "PFDS",     "0.06 ± 0.08", "0.03 (0.00 - 0.21)", "0.02", "no",
   
-  "PFSA", "PFBS",     "0.01 ± 0.01", "0.01 (0.00 - 0.03)", "0.00", "0.01", "no",
-  "PFSA", "PFHxS",    "0.01 ± 0.02", "0.01 (0.00 - 0.06)", "0.01", "0.02", "yes",
-  "PFSA", "PFHpS",    "0.02 ± 0.02", "0.01 (0.00 - 0.08)", "0.01", "0.02", "no",
-  "PFSA", "PFOS",     "0.03 ± 0.03", "0.02 (0.00 - 0.09)", "0.01", "0.04", "yes",
-  "PFSA", "PFDS",     "0.06 ± 0.08", "0.03 (0.00 - 0.21)", "0.01", "0.02", "no",
+  "FOSA", "FOSA",     "0.02 ± 0.04", "0.01 (0.00 - 0.13)", "0.01","no",
+  "FOSA", "MeFOSA",   "-",           "-",                  "0.03","no",
+  "FOSA", "EtFOSA",   "-",           "-",                  "0.04","no",
   
-  "FOSA", "FOSA",     "0.02 ± 0.04", "0.01 (0.00 - 0.13)", "0.00", "0.01", "no",
-  "FOSA", "MeFOSA",   "-",           "-",                  "0.01", "0.03", "no",
-  "FOSA", "EtFOSA",   "-",           "-",                  "0.01", "0.04", "no",
+  "FOSAA", "FOSAA",   "0.37 ± 0.69", "0.01 (0.00 - 1.59)", "0.04","yes",
+  "FOSAA", "MeFOSAA", "0.02 ± 0.02", "0.01 (0.00 - 0.06)", "0.006", "no",
+  "FOSAA", "EtFOSAA", "0.11 ± 0.15", "0.09 (0.00 - 0.56)", "0.11", "no", 
   
-  "FOSAA", "FOSAA",   "0.37 ± 0.69", "0.01 (0.00 - 1.59)", "na",   "0.04", "yes",
-  "FOSAA", "MeFOSAA", "0.02 ± 0.02", "0.01 (0.00 - 0.06)", "0.00", "0.00", "no",
-  "FOSAA", "EtFOSAA", "0.11 ± 0.15", "0.09 (0.00 - 0.56)", "0.04", "0.11", "no",
+  "FTSA", "4:2-FTSA",  "0.01 ± 0.01", "0.01 (0.00 - 0.02)", "0.003", "no",
+  "FTSA", "6:2-FTSA",  "0.05 ± 0.05", "0.04 (0.00 - 0.17)", "0.01", "yes",
+  "FTSA", "8:2-FTSA",  "0.09 ± 0.16", "0.02 (0.00 - 0.50)", "0.05", "no",
+  "FTSA", "10:2-FTSA", "0.09 ± 0.13", "0.03 (0.01 - 0.35)", "0.0006", "no",
   
-  "FTSA", "4:2-FTSA",  "0.01 ± 0.01", "0.01 (0.00 - 0.02)", "0.00", "0.00", "no",
-  "FTSA", "6:2-FTSA",  "0.05 ± 0.05", "0.04 (0.00 - 0.17)", "na",   "0.01", "yes",
-  "FTSA", "8:2-FTSA",  "0.09 ± 0.16", "0.02 (0.00 - 0.50)", "0.02", "0.05", "no",
-  "FTSA", "10:2-FTSA", "0.09 ± 0.13", "0.03 (0.01 - 0.35)", "0.00", "0.00", "no",
+  "diPAP", "6:2-diPAP", "-", "-", "1.01", "no",
+  "diPAP", "8:2-diPAP", "-", "-", "0.02", "no",
   
-  "diPAP", "6:2-diPAP", "-", "-", "0.34", "1.01", "no",
-  "diPAP", "8:2-diPAP", "-", "-", "0.01", "0.02", "no",
-  
-  "Others", "HFPO-DA", "-", "-", "0.03", "0.08", "no",
-  "Others", "NaDONA",  "-", "-", "na",   "0.02", "yes",
-  "Others", "PFECHS",  "-", "-", "0.01", "0.04", "no"
+  "Others", "HFPO-DA", "-", "-", "0.08", "no",
+  "Others", "NaDONA",  "-", "-", "0.02", "yes",
+  "Others", "PFECHS",  "-", "-", "0.04", "no"
 )
 
 flextable(PFAS_limits_sediment) |>
@@ -398,81 +423,286 @@ flextable(PFAS_limits_sediment) |>
     values = c(
       "",
       "",
-      "Instrumental LOQ (pg injected)",
-      "Matrix-specific limits (ng/gdw)",
+      "Instrumental LOQ",
+      "",
       ""
     ),
-    colwidths = c(1, 1, 2, 2, 1)
+    colwidths = c(1, 1, 2, 1, 1)
   ) |>
-  align(
-    align = "center",
-    part = "header"
-  ) |>
-  valign(
-    valign = "center",
-    part = "header"
-  ) |>
-  bold(
-    part = "header"
-  ) |>
-  autofit()
-```
-
-
-#### PCB limits of detection
-
-Detection limits were determined across the different analytical programmes. Using this analytical protocol, detection limits were generally below 0.3 ng/g dry weight in fish, invertebrates, and sediments (see Table \@ref(tab:pcb-lod) for some congeners values in the study from @lauzent_etude_2017). All measured concentrations were above the LOD in the CHOPIN samples.
-
-```{r, tab.id="pcb-lod", tab.cap="Range of detection limits for PCBs and OCPs, expressed as ng/g dw, in the different matrices studied."}
-
-PCB_LOD <- tribble(
-  ~Congener, ~Biota, ~`Sediment`, 
-  "CB 50",    "0.04–0.27", "0.04–0.10", 
-  "CB 28",    "0.03–0.26", "0.03–0.08", 
-  "CB 52",    "0.04–0.24", "0.03–0.08", 
-  "CB 101",   "0.04–0.19", "0.02–0.12", 
-  "CB 118",   "0.04–0.18", "0.02–0.09", 
-  "CB 153",   "0.03–0.19", "0.02–0.10", 
-  "CB 138",   "0.05–0.28", "0.01–0.08", 
-  "CB 180",   "0.05–0.22", "0.01–0.08"
-)
-
-flextable(PCB_LOD) |>
   align(align = "center", part = "all") |>
-  align(j = 1, align = "left", part = "all") |>
-  fontsize(size = 8, part = "all") |>
-  padding(padding = 2, part = "all") |>
-  autofit()
+  valign(valign = "center", part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
 ```
 
 
-#### HBCDD limits of detection
+#### PCB quality control and limits of quantification
 
-Detection limits were defined at the sample level for the three HBCDD isomers. Classically with this analytic protocol, they were below 0.4 ng/g dry weight across the different matrices (see Table \@ref(tab:hbcdd-lod) for values in the study from @lauzent_etude_2017).
+The analytical quality of PCB determinations was assessed using procedural blanks, the CB-198 surrogate recovery standard, repeatability tests, and two certified reference materials (CRMs). All procedural blanks (n = 10) showed PCB responses below the lowest calibration standards and corresponding LOQs, indicating no significant contamination during sample preparation and analysis. Congener-specific instrumental limits of detection (LODi) and quantification (LOQi) were estimated from calibration curves using the residual standard deviation (σ) and slope (a) of the linear regression (LODi = 3.3 × σ/a; LOQi = 10 × σ/a), following analytical validation guidance [@ichQ2R22023; @iso1184352008]. These instrumental limits were converted into matrix-specific limits (ng g⁻¹ dw) based on final extract volumes and sample dry weights (Table \@ref(tab:pcb-limits)).
 
-```{r, tab.id="hbcdd-lod", tab.cap="Range of detection limits for HBCDD isomers, expressed as ng/g dw, in the different matrices studied."}
-HBCDD_LOD <- tribble(
-  ~`HBCDD isomer`, ~Invertebrates, ~Fish, ~`Sediments`,
-  "α-HBCD",        "0.09–0.40",     "0.09", "0.09",
-  "β-HBCD",        "0.10–0.11",     "0.11", "0.11",
-  "γ-HBCD",        "0.08–0.13",     "0.05", "0.05"
+CB-198, added prior to extraction as a surrogate recovery standard, showed a mean recovery of 97 ± 8% (mean ± SD). Repeatability, assessed using ten aliquots of a homogenized fish sample used as an in-house laboratory control material, showed coefficients of variation below 10% for all congeners.
+
+Method accuracy and precision were evaluated using six replicates of SRM 1941b (marine sediment) and SRM 2977 (mussel tissue). Compound-specific recoveries and dispersion are reported in Table \@ref(tab:pcb-crm-recovery). PCB concentrations in field samples were not corrected for recovery rates.
+
+```{r, tab.id="pcb-limits", tab.cap="Instrumental detection and quantification limits and corresponding matrix-specific detection and quantification limits for each PCB congener. Matrix-specific limits are presented as minimum–maximum values according to the dry weight of the extracted samples and the final extract volume."}
+PCB_limits <- tribble(
+  ~Congener, ~LODi, ~LOQi, ~Biota_LOD, ~Biota_LOQ, ~Sediment_LOD, ~Sediment_LOQ,
+  "CB28",  "0.08", "0.24", "0.010–0.03", "0.03–0.08", "0.005–0.01",  "0.015–0.030",
+  "CB31",  "0.06", "0.18", "0.007–0.02", "0.02–0.06", "0.004–0.007", "0.011–0.022",
+  "CB44",  "0.13", "0.41", "0.017–0.04", "0.05–0.14", "0.008–0.017", "0.025–0.051",
+  "CB49",  "0.19", "0.57", "0.024–0.06", "0.07–0.19", "0.012–0.024", "0.036–0.071",
+  "CB52",  "0.23", "0.70", "0.029–0.08", "0.09–0.23", "0.014–0.029", "0.044–0.087",
+  "CB101", "0.63", "1.90", "0.079–0.21", "0.24–0.63", "0.039–0.079", "0.119–0.238",
+  "CB105", "0.15", "0.44", "0.018–0.05", "0.06–0.15", "0.009–0.018", "0.028–0.055",
+  "CB110", "0.42", "1.28", "0.053–0.14", "0.16–0.43", "0.026–0.053", "0.080–0.160",
+  "CB118", "0.43", "1.29", "0.053–0.14", "0.16–0.43", "0.027–0.053", "0.081–0.162",
+  "CB128", "0.13", "0.40", "0.017–0.04", "0.05–0.13", "0.008–0.017", "0.025–0.050",
+  "CB132", "0.16", "0.47", "0.020–0.05", "0.06–0.16", "0.010–0.020", "0.030–0.050",
+  "CB138", "0.54", "1.65", "0.068–0.18", "0.21–0.55", "0.034–0.068", "0.103–0.206",
+  "CB149", "0.41", "1.24", "0.051–0.14", "0.15–0.41", "0.026–0.051", "0.077–0.155",
+  "CB153", "0.84", "2.54", "0.105–0.28", "0.32–0.85", "0.052–0.105", "0.159–0.318",
+  "CB156", "0.13", "0.41", "0.017–0.04", "0.05–0.14", "0.008–0.017", "0.025–0.051",
+  "CB170", "0.58", "1.75", "0.072–0.19", "0.22–0.58", "0.036–0.072", "0.110–0.219",
+  "CB180", "0.37", "1.11", "0.046–0.12", "0.14–0.37", "0.023–0.046", "0.070–0.139",
+  "CB187", "0.27", "0.81", "0.033–0.09", "0.10–0.27", "0.017–0.033", "0.050–0.101",
+  "CB194", "0.25", "0.77", "0.032–0.08", "0.10–0.26", "0.016–0.032", "0.048–0.096"
 )
 
-flextable(HBCDD_LOD) |>
+flextable(PCB_limits) |>
   set_header_labels(
-    `HBCDD isomer` = "HBCDD isomer",
-    Invertebrates = "Invertebrates",
-    Fish = "Fish",
-    `Sediments` = "Sediments"
+    Congener = "Congener",
+    LODi = "LODi", LOQi = "LOQi",
+    Biota_LOD = "LOD", Biota_LOQ = "LOQ",
+    Sediment_LOD = "LOD", Sediment_LOQ = "LOQ"
   ) |>
   add_header_row(
-    values = c("", "LOD (ng/gdw)"),
-    colwidths = c(1, 3)
+    values = c("", "Instrumental (pg/µL)", "Biota (ng g⁻¹ dw)", "Sediment (ng g⁻¹ dw)"),
+    colwidths = c(1, 2, 2, 2)
   ) |>
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
   fontsize(size = 8, part = "all") |>
-  padding(padding = 2, part = "all") |>
-  autofit()
+  autofit() |>
+  si_table_caption()
 ```
+
+```{r, tab.id="pcb-crm-recovery", tab.cap="Recovery rates (%) of PCB congeners in certified reference materials SRM 1941b (marine sediment) and SRM 2977 (mussel tissue), based on six replicate analyses."}
+PCB_CRM_recovery <- tribble(
+  ~Congener, ~SRM1941b_mean, ~SRM1941b_median, ~SRM2977_mean, ~SRM2977_median,
+  "CB28",  "97.3 ± 9.4",  "96.0 (86.3–112.6)",  "94.1 ± 2.9",  "93.6 (90.5–99.0)",
+  "CB31",  "93.0 ± 6.3",  "94.5 (84.3–101.2)",  "105.1 ± 3.4", "104.5 (100.3–109.0)",
+  "CB44",  "96.6 ± 4.5",  "97.4 (88.6–101.2)",  "98.4 ± 8.1",  "95.5 (89.8–109.0)",
+  "CB49",  "94.9 ± 4.1",  "95.2 (89.6–100.9)",  "97.7 ± 12.3", "99.8 (81.6–111.1)",
+  "CB52",  "93.2 ± 4.4",  "93.3 (86.6–97.7)",   "91.2 ± 6.6",  "89.5 (84.5–101.9)",
+  "CB101", "93.9 ± 8.4",  "92.7 (84.0–104.8)",  "94.4 ± 6.0",  "93.6 (88.3–107.7)",
+  "CB105", "93.9 ± 8.0",  "93.9 (81.8–103.0)",  NA_character_,  NA_character_,
+  "CB110", "94.5 ± 3.2",  "94.5 (90.7–98.7)",   NA_character_,  NA_character_,
+  "CB118", "95.7 ± 3.6",  "95.3 (91.3–101.2)",  "99.2 ± 2.7",  "99.3 (94.8–102.2)",
+  "CB128", "104.9 ± 5.3", "105.6 (97.0–112.1)", "86.0 ± 4.6",  "87.6 (78.6–91.2)",
+  "CB138", "95.1 ± 5.1",  "95.1 (87.8–103.0)",  "96.8 ± 5.6",  "95.8 (90.4–104.7)",
+  "CB149", "94.7 ± 2.1",  "95.0 (91.5–97.0)",   "99.1 ± 5.2",  "100.6 (92.1–104.7)",
+  "CB153", "103.5 ± 5.9", "103.9 (96.4–111.0)", "95.8 ± 3.3",  "96.1 (91.5–99.9)",
+  "CB156", "87.0 ± 15.6", "88.9 (63.6–104.8)",  "90.9 ± 5.3",  "90.7 (83.4–98.0)",
+  "CB170", "96.7 ± 9.3",  "94.5 (86.4–110.4)",  "103.2 ± 6.2", "103.1 (92.7–109.9)",
+  "CB180", "91.1 ± 7.3",  "90.7 (81.5–101.2)",  "96.3 ± 5.6",  "94.5 (91.5–106.6)",
+  "CB187", "85.0 ± 5.8",  "85.0 (77.0–93.8)",   "93.1 ± 3.0",  "93.0 (89.0–97.3)",
+  "CB194", "89.0 ± 8.9",  "91.5 (76.0–97.0)",   "86.8 ± 6.9",  "86.8 (78.3–95.3)"
+)
+
+flextable(PCB_CRM_recovery) |>
+  set_header_labels(
+    Congener = "Congener",
+    SRM1941b_mean = "Mean (± SD)",
+    SRM1941b_median = "Median (min–max)",
+    SRM2977_mean = "Mean (± SD)",
+    SRM2977_median = "Median (min–max)"
+  ) |>
+  add_header_row(
+    values = c("", "SRM 1941b", "SRM 2977"),
+    colwidths = c(1, 2, 2)
+  ) |>
+  colformat_char(na_str = "") |>
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  fontsize(size = 8, part = "all") |>
+  autofit() |>
+  si_table_caption()
+```
+
+Only congeners with available certified reference values were included in the recovery assessment. Blank cells indicate congeners for which no certified reference value was available.
+
+#### HBCDD quality control and limits of quantification
+
+
+##### Biota HBCDD QA/QC and LOQ
+
+**Quality assurance and quality control.**
+
+Quality assurance and quality control (QA/QC) procedures, including procedural blanks, in-house quality-control samples, and internal and external labelled standards, were applied to each batch of ten samples.
+
+Procedural blank concentrations (n = 10) averaged 5.6 ± 3.9, 2.3 ± 1.9 and 10.3 ± 8.2 pg g⁻¹ dw for α-, β- and γ-HBCDD, respectively. Corresponding median values were 4.1, 1.3 and 6.9 pg g⁻¹ dw.
+
+Accuracy, expressed as deviation from assigned values determined using the in-house quality-control material, was 5%, 3% and 25% for α-, β- and γ-HBCDD, respectively. Recoveries of the labelled compounds added to each sample prior to extraction were 87 ± 22%, 84 ± 20% and 66 ± 23% for α-, β- and γ-HBCDD, respectively.
+
+**Limits of quantification.**
+
+Limits of quantification (LOQs) were determined using a signal-to-noise ratio of 3 for the least intense monitored ion, or as three times the mean blank value for contaminants detected in procedural blanks, following the analytical criterion described in Commission Regulation (EU) 2017/644 [@europeanCommission2017644].
+
+Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass. Median LOQs (n = 98) were 9.2, 4.7 and 14.7 pg g⁻¹ dw for α-, β- and γ-HBCDD, respectively.
+
+Unlike the matrix-specific reference LOQs used for sediment samples, individual LOQs were available for biological samples with left-censored HBCDD measurements. These thresholds are reported in Table \@ref(tab:hbcdd-biota-limits) and are distributed in the R package as the `hbcdd_loq` dataset. They are also incorporated into the `contaminant_concentrations` dataset to facilitate the statistical treatment of left-censored observations.
+
+All positive HBCDD concentrations reported for biological samples were confirmed to be above their respective sample-specific LOQs. Numerical LOQs for these quantified observations were not available in the source dataset.
+
+```{r, tab.id="hbcdd-biota-limits", tab.cap="Sample-specific limits of quantification (ng g⁻¹ dry weight) for HBCDD diastereoisomers in biological samples with left-censored measurements. Empty cells indicate that no individual LOQ was provided for the corresponding isomer."}
+
+hbcdd_loq_table <- chopin.data::hbcdd_loq |>
+  select(matrix, sample_TAG, sample_type, compound, loq) |>
+  pivot_wider(
+    names_from = compound,
+    values_from = loq
+  ) |>
+  arrange(matrix, sample_TAG, sample_type) |>
+  select(
+    matrix, sample_TAG, sample_type,
+    a.HBCDD, b.HBCDD, g.HBCDD
+  )
+
+flextable(hbcdd_loq_table) |>
+  set_header_labels(
+    matrix = "Matrix",
+    sample_TAG = "Sample ID",
+    sample_type = "Sample type",
+    a.HBCDD = "α-HBCDD",
+    b.HBCDD = "β-HBCDD",
+    g.HBCDD = "γ-HBCDD"
+  ) |>
+  colformat_double(
+    j = c("a.HBCDD", "b.HBCDD", "g.HBCDD"),
+    digits = 5,
+    na_str = "",
+    decimal.mark = "."
+  ) |>
+  align(align = "center", part = "all") |>
+  align(j = "sample_TAG", align = "left", part = "body") |>
+  valign(valign = "center", part = "all") |>
+  fontsize(size = 8, part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
+```
+
+
+##### Sediment HBCDD QA/QC and LOQ
+
+Quality-control procedures and analytical limits for HBCDD isomers in sediment samples were reported by Gallien [@gallienEtudeComparativeLecodynamique2021].
+
+**Instrumental quality control.**
+
+Potential instrumental contamination was monitored at the beginning, during and at the end of each analytical sequence by injecting methanol blanks. None of the three HBCDD diastereoisomers was detected in the instrumental blanks.
+
+Isomer-specific instrumental limits of quantification are summarized in Table \@ref(tab:hbcdd-sediment-limits), based on 24 determinations per diastereoisomer. Calibration curves were checked at the beginning of each analytical sequence, with coefficients of determination (R²) greater than 0.99.
+
+The instrumental response relative to a control solution was 98% (range: 89–113%). Quantification and confirmation transitions were systematically checked for each diastereoisomer.
+
+**Procedural quality control and repeatability.**
+
+None of the HBCDD isomers was detected in procedural blanks. Quantification was performed using internal calibration based on isotope dilution and calibration curves.
+
+Method performance was assessed using spiked Fontainebleau sand (n = 6) and a spiked environmental sediment sample collected at station 06FNproxR8 (n = 5).
+
+Isomer-specific mean recoveries, standard deviations, medians and ranges are presented in Table \@ref(tab:hbcdd-sediment-recovery).
+
+```{r, tab.id="hbcdd-sediment-recovery", tab.cap="Recovery and repeatability of the analytical method for HBCDD diastereoisomers assessed using spiked Fontainebleau sand and a spiked environmental sediment sample (06FNproxR8). Values are expressed as percentages. Adapted from Gallien (2021), Table 20."}
+
+HBCDD_sediment_recovery <- tribble(
+  ~Compound, ~n_sand, ~mean_sand, ~median_sand, ~n_sediment, ~mean_sediment, ~median_sediment,
+  "α-HBCDD", 6, "95 ± 10",  "96 (82–106)", 5, "122 ± 6",  "123 (114–130)",
+  "β-HBCDD", 6, "100 ± 14", "100 (84–117)", 5, "101 ± 15", "100 (82–123)",
+  "γ-HBCDD", 6, "87 ± 10",  "88 (72–99)", 5, "160 ± 48", "143 (116–227)"
+)
+
+flextable(HBCDD_sediment_recovery) |>
+  set_header_labels(
+    Compound = "Compound",
+    n_sand = "n",
+    mean_sand = "Mean ± SD",
+    median_sand = "Median (min–max)",
+    n_sediment = "n",
+    mean_sediment = "Mean ± SD",
+    median_sediment = "Median (min–max)"
+  ) |>
+  add_header_row(
+    values = c(
+      "",
+      "Spiked Fontainebleau sand",
+      "Spiked environmental sediment"
+    ),
+    colwidths = c(1, 3, 3)
+  ) |>
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  fontsize(size = 8, part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
+```
+
+The higher recoveries and greater variability observed for the spiked environmental sediment, particularly for γ-HBCDD, indicate that analytical performance differed between the two control matrices.
+
+**Limits of detection and quantification.**
+
+Instrumental limits of quantification, together with matrix-specific limits of detection (LODs) and quantification (LOQs) applicable to sediment extracts, are presented in Table \@ref(tab:hbcdd-sediment-limits).
+
+No HBCDD diastereoisomers were detected in instrumental or procedural blanks. The matrix-specific LOQs were approximately three times the corresponding LODs, with minor differences attributable to rounding.
+
+Sediment LOQs were 0.34, 0.85 and 0.43 ng g⁻¹ dw for α-, β- and γ-HBCDD, respectively. These isomer-specific values are recorded in the chemical metadata dataset (`contam_info`) and incorporated into the `contaminant_concentrations` dataset as reference LOQs for sediment samples.
+
+```{r, tab.id="hbcdd-sediment-limits", tab.cap="Instrumental limits of quantification (pg injected), matrix-specific limits of detection and quantification (ng g⁻¹ dry weight), and detection in instrumental and procedural blanks for HBCDD diastereoisomers in sediment samples. Adapted from Gallien (2021), Table 21."}
+
+HBCDD_sediment_limits <- tribble(
+  ~Compound, ~mean_inst, ~median_inst, ~n, ~IB, ~LOD, ~LOQ, ~PB,
+  "α-HBCDD", "7.68 ± 12.27", "3.63 (0.80–56.98)", 24, "No", 0.11, 0.34, "No",
+  "β-HBCDD", "6.05 ± 11.30", "2.74 (0.76–56.98)", 24, "No", 0.28, 0.85, "No",
+  "γ-HBCDD", "6.52 ± 16.19", "2.49 (0.49–81.40)", 24, "No", 0.14, 0.43, "No"
+)
+
+flextable(HBCDD_sediment_limits) |>
+  set_header_labels(
+    Compound = "Compound",
+    mean_inst = "Mean ± SD",
+    median_inst = "Median (min–max)",
+    n = "n",
+    IB = "IB",
+    LOD = "LOD",
+    LOQ = "LOQ",
+    PB = "PB"
+  ) |>
+  add_header_row(
+    values = c(
+      "",
+      "Instrumental LOQs (pg injected)",
+      "Sediment limits (ng/g dw)"
+    ),
+    colwidths = c(1, 4, 3)
+  ) |>
+  colformat_double(
+    j = c("LOD", "LOQ"),
+    digits = 2,
+    decimal.mark = "."
+  ) |>
+  add_footer_lines(
+    values = "IB: instrumental blanks; PB: procedural blanks."
+  ) |>
+  align(align = "center", part = "all") |>
+  valign(valign = "center", part = "all") |>
+  fontsize(size = 8, part = "all") |>
+  bold(part = "header") |>
+  autofit() |>
+  si_table_caption()
+```
+
 
 ##### References
 

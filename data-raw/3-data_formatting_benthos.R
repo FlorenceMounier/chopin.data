@@ -1,74 +1,11 @@
-####################################
-##    BENTHOS DATA FORMATTING
-####################################
+# Benthos preparation
+# One analytical unit per pooled sample. Join curated biological traits only after separating measured concentrations.
+# Inputs and outputs are local to the build environment in 00_RUN_ALL_FROM_SCRATCH.R.
 
+benthos_raw <- read_source_sheet(source_path, "benthos", "sample_TAG") |>
+  mutate(matrix = "benthos", sample_type = "pool", season = harmonize_season(season))
 
-
-# Loadings ----------------------------------------------------------------
-
-
-## Load packages
-
-library(chopin.data)
-library(tidyverse)
-library(readxl)
-
-
-## Load data
-
-benthos_contam <- read_excel("inst/extdata/CHOPIN_general_DB.xlsx",
-                           sheet = "benthos")
-
-
-benthos_contam$zone <- as.factor(benthos_contam$zone)
-benthos_contam$species <- as.factor(benthos_contam$species)
-
-
-
-# Replace <LOD/LOQ values to 0 for HBCDD isomers --------------------------
-
-benthos_contam$a.HBCDD_ng_gdw_censored <- benthos_contam$a.HBCDD_ng_gdw
-benthos_contam$a.HBCDD_ng_gdw_censored[which(benthos_contam$sample_TAG=="CP14"|
-                                                 benthos_contam$sample_TAG=="CP06"|
-                                                 benthos_contam$sample_TAG=="CP52"|
-                                                 benthos_contam$sample_TAG=="CP53")] <- 0
-
-benthos_contam$b.HBCDD_ng_gdw_censored <- benthos_contam$b.HBCDD_ng_gdw
-benthos_contam$b.HBCDD_ng_gdw_censored[which(benthos_contam$sample_TAG=="CP12"|
-                                                 benthos_contam$sample_TAG=="CP14"|
-                                                 benthos_contam$sample_TAG=="CP06"|
-                                                 benthos_contam$sample_TAG=="CP52"|
-                                                 benthos_contam$sample_TAG=="CP41"|
-                                                 benthos_contam$sample_TAG=="CP44"|
-                                                 benthos_contam$sample_TAG=="T2 FN8 crevettes"|
-                                                 benthos_contam$sample_TAG=="CP43"|
-                                                 benthos_contam$sample_TAG=="CP53")] <- 0
-
-benthos_contam$g.HBCDD_ng_gdw_censored <- benthos_contam$g.HBCDD_ng_gdw
-benthos_contam$g.HBCDD_ng_gdw_censored[benthos_contam$sample_TAG=="CP14"|
-                                           benthos_contam$sample_TAG=="CP06"|
-                                           benthos_contam$sample_TAG=="CP52"|
-                                           benthos_contam$sample_TAG=="CP41"|
-                                           benthos_contam$sample_TAG=="CP44"|
-                                           benthos_contam$sample_TAG=="T2 FN8 crevettes"|
-                                           benthos_contam$sample_TAG=="CP53"] <- 0
-
-
-# Rename PFAS columns that already correspond to censored data ------------
-
-for(c in 1:length(PFAS)){
-  benthos_contam[,paste(PFAS[c],"_ng_gdw_censored",sep="")] <- benthos_contam[,paste(PFAS[c],"_ng_gdw",sep="")]
-}
-
-# Rename season variable values (june=>Spring, october=> Autumn) ----------
-
-benthos_contam$season <- factor(benthos_contam$season,
-                                labels = c("spring","autumn"))
-
-
-
-# Create taxa variable (grp) and labels and change names in dataset -------
-
+# Curated project-specific functional classification; do not infer missing traits.
 benthos_info <- tribble(
   ~species, ~labels, ~taxa, ~feeding_mode, ~mobility,
   "Abra_alba", "Abra a.", "Bivalves", "Susp.Dep.sur.", "Low mobility",
@@ -89,85 +26,10 @@ benthos_info <- tribble(
   "Crangon_crangon", "Crangon c.", "Crustaceans", "Omnivore", "Mobile"
 )
 
-benthos_contam <- left_join(benthos_contam, benthos_info)
 
-
-
-# Lipid-normalized concentrations for PCBs and HBCDD isomers --------------
-
-benthos_contam <- benthos_contam |>
-
-  chopin.data::convert_conc(
-    contams = PCB,
-    source_unit = "_ng_gdw",
-    target_unit = "_ng_glw",
-    norm_var = "lip_dw_percent",
-    operation = "divide"
-  ) |>
-
-  chopin.data::convert_conc(
-    contams = HBCDD,
-    source_unit = "_ng_gdw",
-    target_unit = "_ng_glw",
-    norm_var = "lip_dw_percent",
-    operation = "divide"
-  ) |>
-
-  chopin.data::convert_conc(
-    contams = HBCDD,
-    source_unit = "_ng_gdw_censored",
-    target_unit = "_ng_glw_censored",
-    norm_var = "lip_dw_percent",
-    operation = "divide"
-  )
-
-
-
-# Compute dry weight sum of concentrations ( ng_gdw ) ---------------------
-
-benthos_contam$sumPCB_ng_gdw <- apply(benthos_contam[,paste(PCB,"_ng_gdw",
-                                                            sep="")],
-                                      MARGIN = 1, FUN = sum)
-benthos_contam$sumPFAS_ng_gdw <- apply(benthos_contam[,paste(PFAS,"_ng_gdw",
-                                                             sep="")],
-                                       MARGIN = 1, FUN = sum)
-benthos_contam$sumPFCA_ng_gdw <- apply(benthos_contam[,paste(PFCAs,"_ng_gdw",
-                                                             sep="")],
-                                       MARGIN = 1, FUN = sum)
-benthos_contam$sumFOSA_ng_gdw <- apply(benthos_contam[,paste(FOSAs,"_ng_gdw",
-                                                             sep="")],
-                                       MARGIN = 1, FUN = sum)
-benthos_contam$sumPFSA_ng_gdw <- apply(benthos_contam[,paste(PFSAs,"_ng_gdw",
-                                                             sep="")],
-                                       MARGIN = 1, FUN = sum)
-benthos_contam$sumHBCDD_ng_gdw <- apply(benthos_contam[,paste(HBCDD,
-                                                              "_ng_gdw_censored",
-                                                              sep="")],
-                                        MARGIN = 1, FUN = sum)
-
-
-
-# Compute dry weight concentration normalized by the sum of concen --------
-
-benthos_contam[, paste(PCB, "normalised_sum_ng_gdw", sep = "_")] <- benthos_contam[, paste(PCB, "_ng_gdw", sep = "")] /
-  benthos_contam$sumPCB_ng_gdw
-
-benthos_contam[, paste(PFAS, "normalised_sum_ng_gdw", sep = "_")] <- benthos_contam[, paste(PFAS, "_ng_gdw", sep = "")] /
-  benthos_contam$sumPFAS_ng_gdw
-
-benthos_contam[, paste(HBCDD, "normalised_sum_ng_gdw", sep = "_")] <- benthos_contam[, paste(HBCDD, "_ng_gdw_censored",
-                                                                                            sep = "")] /
-  benthos_contam$sumHBCDD_ng_gdw
-
-
-# Save complete dataset ---------------------------------------------------
-
-write_csv(x = benthos_contam, file = "inst/benthos_contam.csv")
-
-
-
-# Output data -------------------------------------------------------------
-
-usethis::use_data(benthos_contam,
-                  benthos_info,
-                  overwrite = TRUE)
+# Ensure a many-to-one taxon join; any unmatched taxon is an explicit build failure.
+assert_key(benthos_info, "species", "benthos traits")
+benthos_contam_long <- prepare_contamination_long(benthos_raw, contam_info, "benthos", hbcdd_loq)
+benthos_samples <- sample_metadata(benthos_raw) |>
+  left_join(benthos_info, by = "species", relationship = "many-to-one")
+if (anyNA(benthos_samples$taxa)) stop("Missing benthos traits")

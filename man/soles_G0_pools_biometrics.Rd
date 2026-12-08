@@ -5,7 +5,7 @@
 \alias{soles_G0_pools_biometrics}
 \title{Individual biometrics of age-0 common sole allocated to pooled samples}
 \format{
-A tibble with 303 rows and 15 variables:
+A tibble with 303 rows and 17 variables:
 \describe{
 \item{season}{Character. Sampling season: spring or autumn.}
 
@@ -55,6 +55,8 @@ concerning specimen condition, dissection or mass measurement.}
 \item{otholith}{Character. Original indicator field containing
 "x" or missing values. Its precise meaning should be checked
 against the source metadata.}
+\item{source_sheet}{Excel worksheet.}
+\item{source_row}{Excel row number.}
 }
 }
 \source{

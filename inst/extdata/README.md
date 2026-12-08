@@ -1,0 +1,5 @@
+# Source material
+
+- `CHOPIN_general_DB.xlsx`: exact workbook included in the latest supplied archive. Concentrations and LOQs use ng/g dry weight; positive entries are retained, zeros denote source left-censoring codes, empty cells are missing. Reference LOQs are retained separately; historical censoring thresholds require confirmation where LOD and LOQ differed. `INFO_contam` provides reference thresholds and `INFO_LOQ_HBCDD_biota` provides individual HBCDD thresholds for censored biota records. PCB reference thresholds are upper bounds from the laboratory ranges. The HBCDD worksheet has no explicit unit column in this version; all values are interpreted as ng/g dw, according to the agreed convention.
+- `WoRMS_species_classif_snapshot.rda`: byte-for-byte copy of the `species_classif.rda` supplied with the package archive, 162 prey taxa. The historical retrieval date, AphiaIDs and raw query responses were not available; no new query is performed. Verify or replace the snapshot through a documented, separate taxonomic curation process if necessary.
+- Other documents and image are preserved from the archive.
