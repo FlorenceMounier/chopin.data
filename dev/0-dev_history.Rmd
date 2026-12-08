@@ -1,105 +1,189 @@
 ---
-title: "Development actions history"
+title: "CHOPIN package maintenance and release workflow"
 output: html_document
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
 
-All commands that you use to use when developing packages...
+# Purpose and source of truth
 
-# First time just after creating the project
+The general package architecture, dataset inventory,
+analytical conventions, development guidelines and
+maintenance workflow are documented in the package
+[README](../README.md).
 
-```{r description}
-# Describe your package
-fusen::fill_description(overwrite = TRUE,
-  pkg = here::here(),
-  fields = list(
-    Title = "Data from CHOPIN research project",
-    Description = "Provide well-documented, ready-to-use R data objects.",
-    `Authors@R` = c(
-      person("Florence", "Mounier", email = "florence.mounier42@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-8916-7007"))
-    )
-  )
-)
+In particular, refer to the following sections:
 
-# Define License with use_*_license()
-usethis::use_mit_license("Florence Mounier")
+- [Data architecture](../README.md#data-architecture)
+- [Analytical conventions](../README.md#analytical-conventions)
+- [Fusen-based development](../README.md#fusen-based-development)
+- [Maintenance workflow](../README.md#maintenance-workflow-according-to-modification-type)
+- [Full data rebuild and validation](../README.md#full-data-rebuild-and-validation)
+- [GitHub workflow and releases](../README.md#github-workflow-and-releases)
 
-# Deal with classical files to ignore
-usethis::git_vaccinate()
+This file is an internal operational notebook containing
+the executable commands required for package development,
+maintenance, validation and release preparation.
 
-# Install a first time
-remotes::install_local()
+It is not intended to be rendered.
 
-# README
-usethis::use_readme_rmd()
 
-# Code of Conduct
-usethis::use_code_of_conduct("florence.mounier42@gmail.com")
+# 1. Start a change on the existing Git checkout
 
-# Set Continuous Integration
-# _GitHub (included in `init_share_on_github()`)
-usethis::use_github_action("check-standard")
-usethis::use_github_action("pkgdown")
+Use a clean working tree. In the RStudio Terminal (not the R console):
+
+```{bash, eval=FALSE}
+git status
+git remote -v
+git branch --show-current
+# Replace main with the actual default branch if different.
+git switch main
+git pull --ff-only origin main
+git switch -c review/chopin-maintenance
 ```
 
-**From now, you will need to "inflate" your package at least once to be able to use the following commands. Let's go to your flat template, and come back here later if/when needed.**
+If you have uncommitted changes, review and commit them on the appropriate branch before switching. Never overwrite `.git` with an archive; use the existing clone and copy the changed files into it. Delete the obsolete `data-raw/utils_build.R` explicitly when adopting this migration.
 
-
-# Package development tools
-## Use once
+# 2. Install development tools (once per environment)
 
 ```{r, eval=FALSE}
-# Use roxygen2
+install.packages(c("fusen", "devtools", "roxygen2", "testthat", "pkgdown",
+                   "readxl", "dplyr", "tidyr", "tibble", "readr", "digest", "rlang",
+                   "rmarkdown", "knitr", "officedown", "officer", "flextable", "tidyverse", "renv"))
+```
+
+Check R, Pandoc, and the installed fusen version. Use the actual tested environment, not a fabricated lockfile. If a valid `renv.lock` already exists, use `renv::restore()` instead of upgrading dependencies ad hoc.
+
+# 3. Edit and regenerate function code only when needed
+
+Restart R (Ctrl + Shift + F10). Do not attach `chopin.data` before rebuilding. Edit flat files, and inflate the changed ones. The first inflation of `flat_build.Rmd` may ask to overwrite the supplied generated helper files: inspect the diff and accept only those expected files.
+
+```{r, eval=FALSE}
+fusen::inflate(flat_file = "dev/flat_build.Rmd", vignette_name = NA,
+               check = FALSE, document = FALSE, overwrite = TRUE,
+               open_vignette = FALSE, clean = FALSE)
+fusen::inflate(flat_file = "dev/flat_utils.Rmd", vignette_name = NA,
+               check = FALSE, document = FALSE, overwrite = TRUE,
+               open_vignette = FALSE, clean = FALSE)
+# Check registration; register manually maintained files if necessary.
+fusen::check_not_registered_files()
+# Once the list contains only intended manually maintained files:
+# fusen::register_all_to_config()
+# fusen::check_not_registered_files()
+```
+
+Do not run `inflate_all()` until the configuration has been reviewed and the hand-maintained files are registered. `attachment::att_amend_desc()` is optional: review its proposed changes carefully, because build-only and manuscript-only dependencies must not be silently removed.
+
+# 4. Rebuild and validate
+
+For workbook or data-preparation changes (also for a release), start a fresh session and run:
+
+```{r, eval=FALSE}
+source("00_RUN_ALL_FROM_SCRATCH.R")
 devtools::document()
-# Pipe
-usethis::use_pipe()
-
-# package-level documentation
-# usethis::use_package_doc()
-
-# Untitle R script
-# Ctrl + Shift + R 
-
-# Document table
-sinew::makeOxygen(my_data_table)
-```
-
-## Use everytime needed
-
-```{r, eval=FALSE}
-# Simulate package installation
-pkgload::load_all()
-
-# Generate documentation and deal with dependencies
-attachment::att_amend_desc()
-
-# Check the package
+devtools::test()
 devtools::check()
-
-# Add a new flat template
-fusen::add_flat_template("add")
-
-# Inflate all flat files at once
-fusen::inflate_all()
-
-# Package structure (add this in a dev/Readme.md file)
-fusen::draw_package_structure()
 ```
 
-# Share the package
+If only documentation changed, rebuilding the data is not normally needed, but regenerate documentation and run the checks. Inspect the two CSV diagnostics; positive values below reference LOQ are not automatically errors. Check manifest hashes, sample keys, counts and unresolved isotope conflicts. For release, repeat the rebuild in a separate clean session and compare objects; binary hashes are only expected to agree within the same serialization environment.
+
+
+## 5. Validate and synchronise the R environment
+
+Check whether the project library is consistent with the
+dependency versions recorded in `renv.lock`.
+
+```{r renv-status, eval=FALSE}
+renv::status()
+```
+
+If intentional dependency updates have been validated through
+data rebuilding, automated tests and R CMD check, update
+the lockfile accordingly.
+
+```{r renv-snapshot, eval=FALSE}
+renv::snapshot()
+renv::status()
+```
+
+To reproduce the reference computational environment on
+another computer, restore the recorded dependency versions.
+
+```{r renv-restore, eval=FALSE}
+renv::restore()
+```
+
+The `renv.lock` file must be committed to the Git repository.
+Dependency updates should not be recorded before successful
+validation of the package.
+
+
+# 6. Install and render in a clean process
+
+Restart R again, then:
 
 ```{r, eval=FALSE}
-# set and try pkgdown documentation website locally
-usethis::use_pkgdown()
-pkgdown::build_site()
-
-# build the tar.gz with vignettes to share with others
-devtools::build(vignettes = TRUE)
-
-# Share your package and its documentation on GitHub
-# usethis::create_github_token()
-# gitcreds::gitcreds_set()
-fusen::init_share_on_github()
+devtools::install(upgrade = FALSE, build = TRUE)
 ```
 
+Restart R once more to avoid stale Windows lazy-load databases. Check installed data and render:
+
+```{r, eval=FALSE}
+packageVersion("chopin.data")
+dim(chopin.data::contaminant_concentrations)
+dim(chopin.data::hbcdd_loq)
+source("01_RENDER_MANUSCRIPT.R")
+```
+
+Alternatively run `Rscript 01_RENDER_MANUSCRIPT.R` from the terminal (fresh process). Inspect both Word files: captions, references, page breaks, table widths, figures, author affiliations and outstanding editorial placeholders. Update Word fields if needed. Do not submit a previous render after changing source files.
+
+
+# 7. Update the GitHub README
+
+Whenever changes affect the distributed datasets, package documentation, analytical conventions, examples or maintenance workflow, update README.Rmd and regenerate README.md.
+
+```{r render-readme, eval=FALSE}
+devtools::build_readme()
+```
+
+Both README.Rmd and the generated README.md must be committed to the Git repository.
+
+
+# 8. Prepare the release
+
+When the package and manuscript are stable, set the intended version in DESCRIPTION and NEWS; do not bump after generating the final manifest. Re-run steps 3–6 after any version change.
+
+```{r, eval=FALSE}
+pkgdown::build_site()
+devtools::build(vignettes = FALSE)
+```
+
+# 9. Commit and update GitHub
+
+Review changes before staging. Keep source workbook, frozen taxonomy, final `.rda` objects (needed by standard GitHub installation), source scripts, flat files, generated R/Rd/NAMESPACE, tests and reproducibility information in Git. Do not commit credentials, RStudio cache, temporary build folders, or local compiled manuscripts. Only include figures/reports/templates when redistribution rights are clear.
+
+```{bash, eval=FALSE}
+git status --short
+git diff --check
+git diff --stat
+git diff
+# Stage deliberately after checking new files and deletions.
+git add -A
+git diff --cached --stat
+git diff --cached --check
+git commit -m "Harmonize CHOPIN data and reproducible build"
+git push -u origin review/chopin-maintenance
+```
+
+Open a pull request on GitHub against the actual default branch; wait for R-CMD-check and pkgdown checks to succeed, review the diff, merge. In the terminal:
+
+```{bash, eval=FALSE}
+git switch main
+git pull --ff-only origin main
+git status
+# Only when the version is approved and the tree is clean:
+# git tag -a v0.1.0 -m "CHOPIN data release 0.1.0"
+# git push origin v0.1.0
+```
+
+Use a release tag that matches DESCRIPTION; never overwrite a published tag. Create a GitHub Release from that tag and deposit the versioned data/code in the chosen permanent repository. Record the DOI and data license in the manuscript and package citation. Check the public pkgdown site and test installation from the exact release tag in a fresh R session. Do not release until co-author review, data redistribution rights and DOI/metadata are resolved.

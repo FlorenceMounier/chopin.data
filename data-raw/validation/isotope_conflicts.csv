@@ -1,0 +1,5 @@
+sample_TAG,species,season,zone,site,num_increment,delta13C,delta15N,C_percent,N_percent,source_row,source_sheet,source,matrix,species_raw,labels,taxa,feeding_mode,mobility,class,stade,length_TL_cm,lon,lat,lip_dw_percent,sample_type
+NEPTCIR_12_D1566,Nephtys_sp,spring,Embouchure,EM52,D1566,-15.33565788113232,14.083942823463282,35.96829136112746,9.342712617676785,66,isotopes_benth_CAPES,CAPES,benthos,Nephtys_cirrosa,Nephtys sp.,Polychaetes,Omnivore,Mobile,NA,NA,NA,NA,NA,NA,NA
+NEPTCIR_12_D1566,Nephtys_sp,autumn,Fosse Sud,FS12,D1566,-15.33565788113232,14.083942823463282,35.96829136112746,9.342712617676785,70,isotopes_benth_CAPES,CAPES,benthos,Nephtys_cirrosa,Nephtys sp.,Polychaetes,Omnivore,Mobile,NA,NA,NA,NA,NA,NA,NA
+Solea_solea_CF5-C6_C0806,Solea_solea,spring,Chenal,CF5-C6,C0806,-18.77,12.44,45.08,13.59,96,isotopes_fish_CAPES,CAPES,sole,Solea_solea,Solea s.,Fish,Omnivore,Mobile,G0,Solea_solea.G0.S2,52,0.1534,49.4391,NA,NA
+Solea_solea_CF5-C6_C0806,Solea_solea,spring,Chenal,CF5-C6,C0806,-18.77,12.44,45.08,13.59,121,isotopes_fish_CAPES,CAPES,sole,Solea_solea,Solea s.,Fish,Omnivore,Mobile,G1,Solea_solea.G1.S2,52,0.1534,49.4391,NA,NA

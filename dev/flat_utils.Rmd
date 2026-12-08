@@ -1,211 +1,154 @@
 ---
-title: "flat_utils.Rmd"
+title: "Long-format contamination utilities"
 output: html_document
-editor_options: 
-  chunk_output_type: console
 ---
 
-# wrangle_contam
+# fusen::inflate(flat_file = "dev/flat_utils.Rmd", check = FALSE, vignette_name = NULL)
 
-```{r function-wrangle_contam}
-#' wrangle_contam Get contaminant vectors from table in CHOPIN_general_DB.xlsx
-#'
-#' @param grp_contam character name of contaminant group
-#' @param grp_type character type of contaminant group ("family" or "sub_family_TAG")
-#' @param out_var character column name of output variable
-#'
-#' @return character vector of contaminant names
-#' 
-#' @import dplyr
-#' 
-#' @noRd
-wrangle_contam <- function(data = chopin.data::contam_info,
-                           grp_contam, grp_type, out_var){
-  data |> 
-    filter(!!sym(grp_type) == grp_contam) |> 
-    pull(!!sym(out_var))
+# substitute_censored
+
+```{r function-substitute_censored}
+#' Apply an explicit censoring substitution
+#' @details Positive estimated concentrations below the LOQ
+#' are retained at their original numerical values.
+#' Substitution is applied only to observations identified
+#' as left-censored. Previous sums and profiles are removed; recompute them after substitution.
+#' @param data Long-format contamination data.
+#' @param method Substitution: LB (zero), MB (LOQ/2), or UB (LOQ).
+#' @return Input with concentration_used and substitution_method; source values unchanged.
+#' @export
+substitute_censored <- function(data, method) {
+  method <- match.arg(method, c("LB", "MB", "UB"))
+  required <- c("concentration", "censored", "loq")
+  if (!all(required %in% names(data)) || anyDuplicated(names(data))) stop("Invalid contamination columns")
+  if (!is.logical(data$censored) || !is.numeric(data$concentration) || !is.numeric(data$loq))
+    stop("Invalid concentration, censoring or LOQ type")
+  q <- data$censored %in% FALSE
+  c <- data$censored %in% TRUE
+  if (any(q & (!is.finite(data$concentration) | data$concentration < 0))) stop("Invalid quantified concentration")
+  if (any(!q & !is.na(data$concentration))) stop("Non-quantified observations must have NA concentration")
+  if (method != "LB" && any(c & (!is.finite(data$loq) | data$loq <= 0))) stop("Missing or invalid LOQ")
+  # Previous profiles and sums no longer describe the selected scenario or unit.
+  derived <- c("n_available", "n_expected", "completeness", "sum_partial", "sum_strict", "relative_contribution")
+  data <- data[, setdiff(names(data), derived), drop = FALSE]
+  data$concentration_used <- rep(NA_real_, nrow(data))
+  data$concentration_used[q] <- data$concentration[q]
+  data$concentration_used[c] <- switch(method, LB = rep(0, sum(c)), MB = data$loq[c]/2, UB = data$loq[c])
+  data$substitution_method <- rep(method, nrow(data))
+  data
 }
 ```
 
-# convert_conc
+# convert_conc_long
 
-```{r function-convert_conc}
-#' Compute concentrations in another unit
-#' 
-#' @param data tibble dataset of source concentrations
-#' @param contams character vector of contaminant names
-#' @param source_unit character unit of source concentrations
-#' @param target_unit character unit of target concentrations
-#' @param norm_var character suffix of target concentrations
-#' @param operation character type of operation ("divide", "multiply")
-#'
-#' @return tibble completed contamination data with target concentrations
-#' 
-#' @import dplyr
-#' 
+```{r function-convert_conc_long}
+#' Convert long-format concentrations and analytical thresholds
+#' @param data Long-format table, with a mass percentage already joined.
+#' @param norm_var Name of the mass percentage column (0 to 100, excluding zero).
+#' @param source_unit Source concentration unit.
+#' @param target_unit Target concentration unit.
+#' @param operation Divide or multiply by mass percentage / 100.
+#' @return Converted concentrations, LOQs and analysis values; reported_value remains in reported_unit.
+#' @details Previously derived sums and profiles are removed; recompute them after this operation.
 #' @export
-convert_conc <- function(data, contams, source_unit = NULL,
-                         target_unit, norm_var,
-                         operation = c("divide", "multiply")) {
-  
+convert_conc_long <- function(data, norm_var, source_unit = "ng_gdw", target_unit,
+                              operation = c("divide", "multiply")) {
   operation <- match.arg(operation)
-  
-  for (contam in contams) {
-    
-    source_col <- if (is.null(source_unit)) {
-      contam
-    } else {
-      paste0(contam, source_unit)
-    }
-    
-    target_col <- paste0(contam, target_unit)
-    
-    if (operation == "divide") {
-      data[[target_col]] <- data[[source_col]] / (data[[norm_var]] / 100)
-    }
-    
-    if (operation == "multiply") {
-      data[[target_col]] <- data[[source_col]] * (data[[norm_var]] / 100)
-    }
+  if (length(norm_var) != 1L || length(source_unit) != 1L || length(target_unit) != 1L ||
+      anyNA(c(norm_var, source_unit, target_unit)) || source_unit == target_unit)
+    stop("Invalid normalization or unit argument")
+  rules <- list(
+    ng_glw = list(vars = "lip_dw_percent", forward = "divide", reverse = "multiply"),
+    ng_gww = list(vars = c("dry_content_percent", "mass_dry_percent"), forward = "multiply", reverse = "divide"),
+    ng_gCorg = list(vars = "Corg_percent", forward = "divide", reverse = "multiply")
+  )
+  basis <- if (source_unit == "ng_gdw") target_unit else source_unit
+  rule <- rules[[basis]]
+  if (is.null(rule) || !"ng_gdw" %in% c(source_unit, target_unit) ||
+      !norm_var %in% rule$vars || operation != (if (source_unit == "ng_gdw") rule$forward else rule$reverse))
+    stop("Incompatible concentration basis, mass percentage or operation")
+  if (!all(c("concentration", "loq", "unit", norm_var) %in% names(data))) stop("Missing conversion columns")
+  if (anyDuplicated(names(data)) || anyNA(data$unit) || any(data$unit != source_unit)) stop("Unexpected source unit")
+  pct <- data[[norm_var]]
+  if (!is.numeric(pct)) stop("Normalization percentage must be numeric")
+  invalid <- !is.na(pct) & (!is.finite(pct) | pct <= 0 | pct > 100)
+  if (any(invalid)) warning(sum(invalid), " invalid normalization percentages; converted values set to NA", call. = FALSE)
+  # Previous profiles and sums no longer describe the selected scenario or unit.
+  derived <- c("n_available", "n_expected", "completeness", "sum_partial", "sum_strict", "relative_contribution")
+  data <- data[, setdiff(names(data), derived), drop = FALSE]
+  fraction <- pct / 100
+  fraction[invalid] <- NA_real_
+  cols <- intersect(c("concentration", "loq", "concentration_used"), names(data))
+  if ("reported_value" %in% names(data) && !"reported_unit" %in% names(data)) data$reported_unit <- data$unit
+  for (col in cols) {
+    if (!is.numeric(data[[col]])) stop("Non-numeric conversion variable: ", col)
+    data[[col]] <- if (operation == "divide") data[[col]] / fraction else data[[col]] * fraction
   }
-  
-  return(data)
-}
-```
-  
-```{r example-convert_conc}
-## Add lipid-normalized concentrations for PCBs
-# benthos_contam <- benthos_contam |>
-#   convert_conc(
-#     contams = PCB,
-#     source_unit = "_ng_g-1ps",
-#     target_unit = "_ng_g.1pl",
-#     norm_var = "lip_PS_percent",
-#     operation = "divide"
-#   )
-```
-
-
-# sum_by_family_subfct
-
-```{r function-sum_by_family_subfct}
-#' Compute sum of concentrations by family
-#' 
-#' @param contams R object vector of compounds names
-#' @param data tibble dataset of concentrations
-#' @param unit character unit of concentrations
-#'
-#' @return numeric vector of sum of concentrations by family
-#' 
-#' @import dplyr
-#' 
-#' @noRd
-sum_by_family_subfct <- function(contams, data, unit) {
-  summed_data <- data |>
-    select(contains(contams) & ends_with(paste(unit))) |>
-    rowSums(na.rm = TRUE)
-  
-  return(summed_data)
+  data$unit <- rep(target_unit, nrow(data))
+  data
 }
 ```
 
+# sum_contamination
 
-# sum_by_family
-
-```{r function-sum_by_family}
-#' Complete data with sum of concentrations by family
-#' 
-#' @param family character family of contaminants
-#' @param contams R object vector of compounds names
-#' @param data tibble dataset of concentrations
-#' @param unit character unit of concentrations
-#'
-#' @return tibble completed contamination data with sum of concentrations by family
-#' 
-#' @import dplyr
-#' 
+```{r function-sum_contamination}
+#' Compute strict and partial contaminant sums
+#' @param data Long-format table after explicit substitution.
+#' @param compounds Character vector of expected compounds (one analytical panel).
+#' @param group_vars Grouping columns; must include sample key, unit and substitution method.
+#' @return One row per sample/unit/method, with availability, strict and partial sums.
 #' @export
-sum_by_family <- function(family, contams, data, unit) {
-  completed_data <- data |>
-    mutate(tmp_sum = sum_by_family_subfct(contams, data, unit)) |>
-    rename_with( ~ gsub("tmp_sum", paste("sum", family, unit, sep = "_"), x = .x))
-  
-  return(completed_data)
+sum_contamination <- function(data, compounds, group_vars = c("matrix", "sample_TAG", "sample_type", "unit", "substitution_method")) {
+  data <- dplyr::ungroup(data)
+  mandatory <- c("matrix", "sample_TAG", "sample_type", "unit", "substitution_method")
+  if (!is.character(compounds) || !length(compounds) || anyNA(compounds) || anyDuplicated(compounds)) stop("Invalid compound panel")
+  if (!all(mandatory %in% group_vars) || anyDuplicated(group_vars) ||
+      !all(c(group_vars, "compound", "concentration_used") %in% names(data)) || anyDuplicated(names(data))) stop("Missing or invalid aggregation columns")
+  if (anyNA(data[, group_vars, drop = FALSE])) stop("Missing group identifiers")
+  if (!is.numeric(data$concentration_used) || any(!is.na(data$concentration_used) &
+        (!is.finite(data$concentration_used) | data$concentration_used < 0))) stop("Invalid analysis concentration")
+  if (any(!data$substitution_method %in% c("LB", "MB", "UB"))) stop("Unknown substitution method")
+  selected <- data[data$compound %in% compounds, , drop = FALSE]
+  if (anyDuplicated(selected[, c(group_vars, "compound"), drop = FALSE])) stop("Duplicate analytical records")
+  groups <- dplyr::distinct(data[, group_vars, drop = FALSE])
+  totals <- selected |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(group_vars))) |>
+    dplyr::summarise(n_available = sum(!is.na(.data$concentration_used)),
+      sum_partial = if (sum(!is.na(.data$concentration_used)) > 0) sum(.data$concentration_used, na.rm = TRUE) else NA_real_,
+      .groups = "drop")
+  out <- dplyr::left_join(groups, totals, by = group_vars, relationship = "one-to-one")
+  out$n_available <- dplyr::coalesce(out$n_available, 0L)
+  out$n_expected <- rep(length(compounds), nrow(out))
+  out$completeness <- out$n_available / out$n_expected
+  out$sum_strict <- ifelse(out$n_available == out$n_expected, out$sum_partial, NA_real_)
+  out$sum_strict <- as.numeric(out$sum_strict)
+  out
 }
 ```
 
-# norm_conc_subfct
+# contamination_profile
 
-```{r function-norm_conc_subfct}
-#' Compute sum by family-normalised concentrations
-#' 
-#' @param contam_unit character concentrations unit
-#' @param data tibble dataset of concentrations
-#'
-#' @return numeric vector of normalised concentrations
-#' 
-#' @noRd
-norm_conc_subfct <- function(data, contam_unit, family, unit) {
-  
-  col_sum <- paste("sum", family, unit, sep = "_")
-  
-  sum_unit <- data[[col_sum]]
-  
-  sum_conc <- contam_unit / sum_unit
-  
-  return(sum_conc)
-}
-```
-
-  
-# normalised_conc
-
-```{r function-normalised_conc}
-#' Complete data with sum by family-normalised concentrations
-#' 
-#' @param family character family of contaminants
-#' @param contams R object vector of compounds names
-#' @param data tibble dataset of concentrations
-#' @param unit character unit of concentrations
-#'
-#' @return tibble completed contamination data
-#' 
-#' @import dplyr
+```{r function-contamination_profile}
+#' Compute relative compound contributions from complete positive totals
+#' @param data Long-format table after explicit substitution.
+#' @param compounds Character vector of expected compounds.
+#' @param group_vars Grouping columns as in sum_contamination().
+#' @return Selected records with sums, completeness and relative_contribution (NA for undefined profiles).
 #' @export
-normalised_conc <- function(family, contams, data, unit) {
-  
-  cols_contam <- paste(contams, unit, sep = "_")
-  
-  data |>
-    mutate(
-      across(
-        all_of(cols_contam),
-        ~ norm_conc_subfct(
-          data = data,
-          contam_unit = .x,
-          family = family,
-          unit = unit
-        ),
-        .names = "{.col}_tmp"
-      )
-    ) |>
-    rename_with(
-      .cols = ends_with("_tmp"),
-      ~ sub(
-        paste0("_", unit, "_tmp$"),
-        paste0("_normalised_sum_", unit),
-        .x
-      )
-    )
+contamination_profile <- function(data, compounds, group_vars = c("matrix", "sample_TAG", "sample_type", "unit", "substitution_method")) {
+  if (anyDuplicated(names(data))) stop("Duplicated input columns")
+  data <- dplyr::ungroup(data)
+  # Replace any previous derived columns explicitly; avoid suffixes on repeated calls.
+  derived <- c("n_available", "n_expected", "completeness", "sum_partial", "sum_strict", "relative_contribution")
+  if (any(group_vars %in% derived)) stop("Grouping cannot use derived profile columns")
+  data <- data[, setdiff(names(data), derived), drop = FALSE]
+  totals <- sum_contamination(data, compounds, group_vars)
+  out <- dplyr::left_join(data[data$compound %in% compounds, , drop = FALSE], totals,
+                          by = group_vars, relationship = "many-to-one")
+  out$relative_contribution <- rep(NA_real_, nrow(out))
+  ok <- is.finite(out$sum_strict) & out$sum_strict > 0 & is.finite(out$concentration_used)
+  out$relative_contribution[ok] <- out$concentration_used[ok] / out$sum_strict[ok]
+  out
 }
-```
-
-# Inflate
-
-```{r development-inflate, eval=FALSE}
-# Run but keep eval=FALSE to avoid infinite loop
-# Execute in the console directly
-fusen::inflate(flat_file = "dev/flat_utils.Rmd", 
-               vignette_name = NULL, check = FALSE)
 ```
 

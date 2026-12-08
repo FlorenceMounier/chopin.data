@@ -2,13 +2,13 @@
 % Please edit documentation in R/data_documentation.R
 \name{FOSAs}
 \alias{FOSAs}
-\title{Perfluorooctanesulfonamides analysed in all samples}
+\title{Combined FOSA and FOSAA identifiers for biota}
 \format{
 A character vector.
 }
 \description{
 Character vector containing the internal identifiers of
-perfluorooctanesulfonamides (FOSAs) analysed in all samples.
+the historical combined FOSA and FOSAA group, excluding MeFOSA and EtFOSA. Select sub_family directly in contam_info for FOSAs alone.
 }
 \seealso{
 \code{\link{FOSAs_ALL}}, \code{\link{PFAS}},

@@ -1,21 +1,53 @@
+flat_build.Rmd:
+  path: dev/flat_build.Rmd
+  state: active
+  R:
+  - R/build_keys.R
+  - R/read_source_sheet.R
+  - R/harmonize_sample_type.R
+  - R/harmonize_season.R
+  - R/assert_key.R
+  - R/read_hbcdd_loq.R
+  - R/prepare_contamination_long.R
+  - R/sample_metadata.R
+  tests: []
+  vignettes: vignettes/get-started.Rmd
+  inflate:
+    flat_file: dev/flat_build.Rmd
+    vignette_name: .na
+    open_vignette: false
+    check: false
+    document: false
+    overwrite: 'yes'
+    clean: false
+    codecov: false
 flat_utils.Rmd:
   path: dev/flat_utils.Rmd
   state: active
   R:
-  - R/convert_conc.R
-  - R/norm_conc_subfct.R
-  - R/normalised_conc.R
-  - R/sum_by_family.R
-  - R/sum_by_family_subfct.R
-  - R/wrangle_contam.R
+  - R/substitute_censored.R
+  - R/convert_conc_long.R
+  - R/sum_contamination.R
+  - R/contamination_profile.R
   tests: []
-  vignettes: []
+  vignettes: vignettes/get-started.Rmd
   inflate:
     flat_file: dev/flat_utils.Rmd
-    vignette_name: ~
-    open_vignette: true
+    vignette_name: .na
+    open_vignette: false
     check: false
-    document: true
-    overwrite: ask
-    clean: ask
+    document: false
+    overwrite: 'yes'
+    clean: false
     codecov: false
+keep:
+  path: keep
+  state: active
+  R:
+  - R/chopin-data-package.R
+  - R/data_documentation.R
+  tests:
+  - tests/testthat/test-build-helpers.R
+  - tests/testthat/test-data-integrity.R
+  - tests/testthat/test-long-functions.R
+  vignettes: []

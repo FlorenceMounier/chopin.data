@@ -1,3 +1,7 @@
+# Legacy display palettes
+# Named, intentionally partial plotting palettes. Labels are retained for existing users; not an analytical compound panel.
+# Inputs and outputs are local to the build environment in 00_RUN_ALL_FROM_SCRATCH.R.
+
 ####################################
 ##         COLOR PALETTES
 ####################################
@@ -50,9 +54,3 @@ PALETTE_PFAS_soles <- c("PFNA" = "#4d194d",
                        "otherPFASs" = "#990000")
 
 
-usethis::use_data(PALETTE_PFAS_sed,
-                  PALETTE_PFAS_benthos,
-                  PALETTE_PFAS_soles,
-                  overwrite = TRUE)
-
-# See R/data_documentation.R for .Rda documentation

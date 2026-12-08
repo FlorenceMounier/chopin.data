@@ -1,0 +1,240 @@
+---
+title: "Internal data-build helpers"
+output: html_document
+---
+
+These internal helpers are the canonical source for the data-build functions. They are inflated into `R/` without exports or a vignette. The rebuild sources these files directly, without loading an installed package or fusen. `data-raw/` contains only data transformation scripts.
+
+# fusen::inflate(flat_file = "dev/flat_build.Rmd", check = FALSE, vignette_name = NULL)
+
+# build_keys
+
+```{r function-build_keys}
+#' Analytical and sampling keys
+#'
+#' Keep keys centralized; no package installation or global objects required.
+#' @noRd
+build_keys <- function() {
+  # The tissue/sample type is essential: a G2 fish has up to three tissues.
+  sample <- c("matrix", "sample_TAG", "sample_type")
+  list(sample = sample, analytical = c(sample, "compound"))
+}
+```
+
+# read_source_sheet
+
+```{r function-read_source_sheet}
+#' Read an Excel source sheet with provenance
+#'
+#' Reject ambiguous headers and nonempty orphan rows; keep physical Excel row numbers.
+#' @noRd
+read_source_sheet <- function(path, sheet, key) {
+  x <- readxl::read_excel(path, sheet = sheet, trim_ws = TRUE,
+                         .name_repair = "minimal", guess_max = 100000L,
+                         na = c("", "NA"))
+  names(x) <- trimws(names(x))
+  blank <- names(x) == ""
+  if (any(blank)) {
+    if (any(vapply(x[which(blank)], function(z) any(!is.na(z)), logical(1))))
+      stop("Unnamed nonempty column in ", sheet)
+    x <- x[, !blank, drop = FALSE]
+  }
+  if (anyDuplicated(names(x)) || !key %in% names(x)) stop("Invalid headers in ", sheet)
+  # Retain exact Excel row numbers (header at row 1).
+  x$source_row <- seq_len(nrow(x)) + 1L
+  x$source_sheet <- sheet
+  has_id <- !is.na(x[[key]]) & trimws(as.character(x[[key]])) != ""
+  if (any(!has_id)) {
+    cols <- setdiff(names(x), c("source_row", "source_sheet"))
+    if (any(vapply(x[!has_id, cols, drop = FALSE], function(z) any(!is.na(z)), logical(1))))
+      stop("Nonempty source row without identifier in ", sheet)
+  }
+  x <- x[has_id, , drop = FALSE]
+  x[[key]] <- trimws(as.character(x[[key]]))
+  x
+}
+```
+
+# harmonize_sample_type
+
+```{r function-harmonize_sample_type}
+#' Harmonize source sample type labels
+#'
+#' Only standardize the known whole-body aliases; keep tissue categories unchanged.
+#' @noRd
+harmonize_sample_type <- function(x) {
+  x <- trimws(as.character(x))
+  x[x %in% c("WB", "whole body")] <- "whole body"
+  x
+}
+```
+
+# harmonize_season
+
+```{r function-harmonize_season}
+#' Harmonize campaign season labels
+#'
+#' Map June and October to spring and autumn without changing other labels.
+#' @noRd
+harmonize_season <- function(x) {
+  dplyr::recode(as.character(x), june = "spring", october = "autumn")
+}
+```
+
+# assert_key
+
+```{r function-assert_key}
+#' Validate a required unique key
+#'
+#' Fail on absent, missing or duplicated key columns.
+#' @noRd
+assert_key <- function(x, keys, label) {
+  if (!all(keys %in% names(x)) || anyNA(x[, keys, drop = FALSE]) ||
+      anyDuplicated(x[, keys, drop = FALSE])) stop("Missing or duplicate keys: ", label)
+  invisible(x)
+}
+```
+
+# read_hbcdd_loq
+
+```{r function-read_hbcdd_loq}
+#' Read individual HBCDD limits for biological samples
+#'
+#' Reshape the three isomers, retaining only supplied positive thresholds and their provenance.
+#' @noRd
+read_hbcdd_loq <- function(path) {
+  keys <- build_keys()
+  sample_key <- keys$sample
+  analytical_key <- keys$analytical
+  x <- read_source_sheet(path, "INFO_LOQ_HBCDD_biota", "sample_TAG")
+  # Current workbook declares the harmonized ng/g dw convention globally;
+  # older versions with an explicit unit column are also checked.
+  if ("unit" %in% names(x) && any(is.na(x$unit) | x$unit != "ng_gdw"))
+    stop("HBCDD LOQs must be in ng_gdw")
+  x <- x |>
+    dplyr::mutate(matrix = dplyr::recode(trimws(.data$matrix), soles = "sole"),
+                  sample_type = harmonize_sample_type(.data$sample_type))
+  assert_key(x, sample_key, "HBCDD source samples")
+  x <- x |>
+    tidyr::pivot_longer(dplyr::all_of(c("a.HBCDD", "b.HBCDD", "g.HBCDD")),
+                        names_to = "compound", values_to = "loq") |>
+    dplyr::filter(!is.na(.data$loq))
+  assert_key(x, analytical_key, "HBCDD LOQ")
+  if (!is.numeric(x$loq) || any(!is.finite(x$loq) | x$loq <= 0) ||
+      any(!x$matrix %in% c("sole", "benthos"))) stop("Invalid HBCDD LOQ")
+  x$unit <- "ng_gdw"
+  x
+}
+```
+
+# prepare_contamination_long
+
+```{r function-prepare_contamination_long}
+#' Build the canonical long analytical table
+#'
+#' Preserve reported values and missingness; attach reference or individual LOQs; never substitute censored concentrations.
+#' @noRd
+prepare_contamination_long <- function(data, contam_info, matrix, hbcdd_loq) {
+  keys <- build_keys()
+  sample_key <- keys$sample
+  analytical_key <- keys$analytical
+  # Check the sample identifiers and analytical panel before reshaping.
+  assert_key(data, sample_key, matrix)
+  if (!all(data$matrix == matrix)) stop("Unexpected matrix in input")
+  if (any(grepl("_pg_gdw$", names(data)))) stop("Unexpected pg/g dw column")
+  cols <- grep("_ng_gdw$", names(data), value = TRUE)
+  expected <- contam_info$chemical
+  if (matrix != "sediment") expected <- setdiff(expected, c("MeFOSA", "EtFOSA"))
+  if (!setequal(sub("_ng_gdw$", "", cols), expected))
+    stop("Unexpected analytical panel in ", matrix)
+  # All-missing readxl columns can be logical; convert those only.
+  for (col in cols) {
+    if (all(is.na(data[[col]]))) data[[col]] <- as.numeric(data[[col]])
+    if (!is.numeric(data[[col]]) || any(!is.na(data[[col]]) &
+        (!is.finite(data[[col]]) | data[[col]] < 0))) stop("Invalid concentration: ", col)
+  }
+  x <- data |>
+    dplyr::select(dplyr::all_of(c(sample_key, "source_sheet", "source_row", cols))) |>
+    tidyr::pivot_longer(dplyr::all_of(cols), names_to = "compound",
+                        names_pattern = "(.*)_ng_gdw$", values_to = "reported_value") |>
+    dplyr::left_join(dplyr::select(contam_info, dplyr::all_of(c("chemical", "family", "sub_family",
+                                 "LOQ_sediment", "LOQ_biote"))),
+                     by = c("compound" = "chemical"), relationship = "many-to-one") |>
+    dplyr::mutate(unit = "ng_gdw",
+                  loq = dplyr::case_when(.data$matrix == "sediment" ~ .data$LOQ_sediment,
+                    .data$family != "HBCDD" ~ .data$LOQ_biote, TRUE ~ NA_real_),
+                  loq_source = dplyr::if_else(!is.na(.data$loq), "INFO_contam", NA_character_))
+  if (matrix != "sediment") {
+    ref <- hbcdd_loq[hbcdd_loq$matrix == matrix, , drop = FALSE] |>
+      dplyr::select(dplyr::all_of(analytical_key), loq_sample = dplyr::all_of("loq"))
+    if (nrow(dplyr::anti_join(ref, x, by = analytical_key))) stop("Unmatched HBCDD LOQ in ", matrix)
+    x <- x |>
+      dplyr::left_join(ref, by = analytical_key, relationship = "one-to-one") |>
+      dplyr::mutate(loq = dplyr::coalesce(.data$loq_sample, .data$loq),
+                    loq_source = dplyr::if_else(!is.na(.data$loq_sample), "INFO_LOQ_HBCDD_biota", .data$loq_source)) |>
+      dplyr::select(-dplyr::all_of("loq_sample"))
+  }
+  x <- x |>
+    dplyr::mutate(
+      censored = dplyr::case_when(
+        is.na(.data$reported_value) ~ NA,
+        .data$reported_value == 0 ~ TRUE,
+        TRUE ~ FALSE
+      ),
+
+      concentration = dplyr::if_else(
+        .data$censored %in% FALSE,
+        .data$reported_value,
+        NA_real_
+      ),
+
+      estimated = dplyr::case_when(
+
+        # Missing observations
+        is.na(.data$reported_value) ~ NA,
+
+        # Left-censored observations
+        .data$censored %in% TRUE ~ FALSE,
+
+        # Biological HBCDD confirmed above LOQ
+        .data$matrix %in% c("benthos", "sole") &
+          .data$family == "HBCDD" &
+          .data$reported_value > 0 ~ FALSE,
+
+        # Unknown estimation status
+        !is.finite(.data$loq) ~ NA,
+
+        # Positive concentrations below reference LOQ
+        .data$concentration < .data$loq ~ TRUE,
+
+        # Quantified concentrations
+        TRUE ~ FALSE
+      )
+    )
+  bad <- x$censored %in% TRUE & (!is.finite(x$loq) | x$loq <= 0)
+  if (any(bad)) { print(x[bad, ]); stop("Censored record without valid LOQ") }
+  bad <- x$loq_source %in% "INFO_LOQ_HBCDD_biota" & !(x$censored %in% TRUE)
+  if (any(bad)) { print(x[bad, ]); stop("Sample-specific LOQ without zero source value") }
+  assert_key(x, analytical_key, "analytical observations")
+  x |>
+    dplyr::select(
+      dplyr::all_of(sample_key),
+      dplyr::all_of(c("compound", "family", "sub_family", "unit",
+                      "reported_value", "concentration", "censored", "estimated",
+                      "loq", "loq_source", "source_sheet", "source_row"))
+    )
+}
+```
+
+# sample_metadata
+
+```{r function-sample_metadata}
+#' Separate sample metadata from chemical measurements
+#'
+#' Remove exact dry-weight concentration suffixes, retaining other source variables.
+#' @noRd
+sample_metadata <- function(x) {
+  dplyr::select(x, -dplyr::all_of(grep("_ng_gdw$", names(x), value = TRUE)))
+}
+```
+

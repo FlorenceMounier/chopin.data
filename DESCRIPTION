@@ -1,25 +1,32 @@
 Package: chopin.data
 Title: Data from CHOPIN Research Project
-Version: 0.0.1
+Version: 0.1.0
 Authors@R: 
     person("Florence", "Mounier", , "florence.mounier42@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-8916-7007"))
-Description: Provides well-documented, ready-to-use R data objects containing data acquired during the CHOPIN research project, commissioned by GIP Seine-Aval and coordinated by Pierre Labadie.
+Description: Provides well-documented, ready-to-use R data objects
+    containing data acquired during the CHOPIN research project,
+    commissioned by GIP Seine-Aval and coordinated by Pierre Labadie.
 License: MIT + file LICENSE
+URL: https://github.com/FlorenceMounier/chopin.data
+BugReports: https://github.com/FlorenceMounier/chopin.data/issues
 Depends: 
     R (>= 4.1)
 Imports: 
-    dplyr
-Config/fusen/version: 0.7.2
-Config/roxygen2/version: 8.1.0
-Encoding: UTF-8
-LazyData: true
-Roxygen: list(markdown = TRUE)
+    dplyr (>= 1.1.1),
+    readxl,
+    rlang,
+    tidyr
 Suggests:
     knitr,
     rmarkdown,
-    officedown,
-    officer,
-    flextable,
-    ggplot2
-VignetteBuilder: knitr
+    testthat (>= 3.0.0),
+    tibble
+VignetteBuilder: 
+    knitr
+Config/fusen/version: 0.7.2
+Config/roxygen2/version: 8.1.2
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)

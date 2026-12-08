@@ -7,3 +7,14 @@
 ^\.github$
 ^data-raw$
 ^manuscript$
+
+^00_RUN_ALL_FROM_SCRATCH\.R$
+^01_RENDER_MANUSCRIPT\.R$
+^REBUILD_NOTES\.md$
+^renv$
+^renv\.lock$
+^MIGRATION_FILES\.md$
+^REVIEW_2026-12-08\.md$
+^docs$
+^.*\.Rcheck$
+^.*\.tar\.gz$
