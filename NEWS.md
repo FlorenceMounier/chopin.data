@@ -16,3 +16,25 @@ Maintenance and analytical updates:
 - Added the `estimated` reference-LOQ flag while retaining source concentrations.
 - Internal data-build helpers migrated to `dev/flat_build.Rmd`; rebuild uses generated local R files.
 - Updated reproducibility, manuscript checks, and Git maintenance instructions.
+- Confirmed that all source zeros for PFAS and HBCDD represent observations left-censored at their applicable LOQs. 
+Complete numerical censoring thresholds are available for all 2,936 left-censored analytical records.
+- Corrected the source unit of CAPES sole total lengths from cm to mm.
+- Harmonised total lengths in the `isotopes` dataset to cm, while retaining original numerical values and units for analytical traceability.
+- Harmonised individual G0 sole wet mass measurements to grams.
+- Standardised missing biometric measurements to numeric NA.
+- Harmonised individual sampling programme identifiers in `soles_G0_pools_biometrics`.
+- Clarified otolith collection and storage status and corrected the corresponding variable name to `otolith`.
+- Clarified age-specific biological sample preparation for common sole.
+- Added explicit sample preparation metadata to `soles_samples`.
+- Added reconstructed individual and pool-level eviscerated wet masses for G0 sole, with completeness indicators and no imputation of missing component masses.
+- Added reconstructed individual eviscerated wet masses for G2 females based on measured tissue wet masses.
+- Clarified the analytical coverage of G2 liver, gonad and remaining body samples.
+- Harmonised individual G0 eviscerated wet masses according to whether the liver was weighed separately or already included in the recorded eviscerated mass.
+- Added reconstructed G0 pool wet masses with completeness indicators and no imputation of missing measurements.
+- Corrected the sediment organic carbon concentration variable name from `Corg_ng_g` to `Corg_mg_g`.
+- Renamed `Corg_mol` and `Norg_mol` to `Corg_mol_g` and `Norg_mol_g` to clarify their units.
+- Preserved all original numerical values and added automated checks of carbon and nitrogen mass and molar concentration relationships.
+- Expanded documentation of compound- and matrix-specific analytical quality-control results.
+- Clarified analytical limitations affecting PFBA and gamma-HBCDD.
+- Improved documentation of reference and sample-specific limits of quantification.
+- Preserved original analytical concentrations without additional recovery-based correction.

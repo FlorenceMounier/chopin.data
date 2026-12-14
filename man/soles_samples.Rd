@@ -14,19 +14,24 @@ A data frame with the following variables:
 \item{species}{Harmonized taxonomic identifier.}
 \item{class}{Sole age class (G0, G1, G2).}
 \item{cohort}{Birth cohort year.}
-\item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
+\item{sample_type}{Analytical sampling unit: pool, whole body, rest, liver or gonads.
+The whole body label refers to an eviscerated individual fish. Rest refers to the eviscerated
+body excluding the liver and gonads.}
 \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-\item{sex}{Recorded sex code.}
+\item{sex}{Recorded sex code. All G2 individuals are females (F).}
 \item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
 \item{length_TL_cm_sd}{Standard deviation of individual total lengths in G0 pools (cm).}
 \item{length_SL_cm}{Standard length (cm; pool mean where applicable).}
-\item{mass_tot_gww}{Total wet mass of an individual fish (g); NA for G0 pooled samples and where unavailable.}
+\item{mass_tot_gww}{Recorded total wet mass of an individual fish (g ww);
+NA for G0 pools and where unavailable. This field is distinct
+from reconstructed eviscerated wet mass.}
 \item{mass_tot_gww_sd}{Source standard deviation of individual wet masses (g), where available.}
 \item{dry_content_percent}{Dry mass as a percentage of wet mass.}
 \item{lip_dw_percent}{Lipid content (percent of dry mass).}
 \item{delta13C}{Carbon stable isotope signature (per mille).}
 \item{delta15N}{Nitrogen stable isotope signature (per mille).}
-\item{mass_tissue_gww}{Measured tissue wet mass (g).}
+\item{mass_tissue_gww}{Measured wet mass of the
+corresponding G2 tissue compartment (g ww).}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
 \item{matrix}{Analytical compartment (sediment, benthos or sole).}
@@ -37,8 +42,32 @@ A data frame with the following variables:
 \item{feeding_mode}{Functional feeding mode.}
 \item{mobility}{Functional mobility category.}
 \item{n_fish}{Number of individual records assigned to a G0 pool.}
-\item{mass_sum_fish_gww}{Sum of wet masses of the individuals listed in the G0 biometric worksheet (g); not a measured extracted mass.}
+\item{mass_sum_fish_gww}{Sum of recorded individual wet masses before
+for a G0 pool (g ww); not the measured homogenate or extraction mass.}
 \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
+\item{sample_preparation}{Character. Description
+of the biological material prepared for chemical
+analysis, including evisceration, pooling and
+tissue separation where applicable.}
+
+\item{n_fish_eviscerated_mass}{Number of individuals
+within a G0 pool with available reconstructed
+eviscerated wet mass including the liver.}
+
+\item{eviscerated_mass_completeness}{Proportion of
+individuals in a G0 pool for which eviscerated
+wet mass can be reconstructed (0 to 1).}
+
+\item{mass_pool_eviscerated_gww}{Reconstructed G0
+pool wet mass excluding the digestive tract but
+including the liver (g ww). NA when any required
+individual component mass is missing.}
+
+\item{mass_G2_eviscerated_gww}{Reconstructed individual
+G2 eviscerated wet mass (g ww), calculated as the
+sum of liver, gonad and remaining body wet masses.
+Repeated across the three tissue records of each
+individual.}
 }
 }
 \source{
@@ -48,6 +77,63 @@ CHOPIN/CAPES source workbook and data-raw scripts.
 soles_samples
 }
 \description{
-74 sampling units: 16 G0 pools, 25 G1 whole-body samples, and 33 G2 tissue samples from 11 fish. G0 source mass is a mean individual mass, not pool mass. No contaminant burdens or organosomatic indices are inferred. Join using the three-column sample key.
+Sampling and biological metadata for 74 analytical units:
+16 G0 pools of eviscerated fish, 25 individually
+analysed eviscerated G1 fish, and 33 tissue samples
+from 11 G2 females.
+
+The digestive tract was excluded from the biological
+material prepared for chemical analysis in all age classes.
+G0 and G1 preparations included the liver, whereas
+G2 liver, gonads and the remaining eviscerated body
+were analysed separately.
+
+Measured biometric masses and reconstructed eviscerated
+wet masses are distinguished.
+Join to contaminant_concentrations using matrix,
+sample_TAG and sample_type.
+}
+\details{
+\strong{G0 pooled samples:}
+
+Source mean individual wet mass and the sum of recorded
+individual wet masses describe fish before dissection.
+
+Individual eviscerated wet masses including the liver
+are harmonised according to whether the liver was
+weighed separately or included in the recorded
+eviscerated fish mass.
+
+Pool-level eviscerated wet mass is reconstructed only
+when harmonised eviscerated wet masses are available
+for all individuals assigned to the pool.
+
+\strong{G1 individual samples:}
+
+The sample_type label "whole body" refers to an
+eviscerated individual homogenate rather than an
+intact whole fish. Recorded total wet mass is
+retained as provided in the source workbook.
+
+\strong{G2 tissue samples:}
+
+All G2 fish are females. Liver, gonads and the remaining
+eviscerated body were analysed separately.
+Concentrations for the remaining body (rest) were
+measured directly.
+
+Individual eviscerated wet mass is reconstructed as
+the sum of the three recorded tissue wet masses.
+This individual-level mass is repeated across the
+three corresponding analytical tissue records.
+
+Limited tissue availability prevented complete
+contaminant analysis in some liver and gonad samples.
+Missing measurements are retained as missing values.
+
+Reconstructed wet masses do not represent measured
+homogenate masses or analytical extraction masses.
+No reconstructed whole-body contaminant concentration,
+contaminant burden or organosomatic index is provided.
 }
 \keyword{datasets}

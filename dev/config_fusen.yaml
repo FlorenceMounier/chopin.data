@@ -11,7 +11,7 @@ flat_build.Rmd:
   - R/prepare_contamination_long.R
   - R/sample_metadata.R
   tests: []
-  vignettes: vignettes/get-started.Rmd
+  vignettes: []
   inflate:
     flat_file: dev/flat_build.Rmd
     vignette_name: .na
@@ -30,7 +30,7 @@ flat_utils.Rmd:
   - R/sum_contamination.R
   - R/contamination_profile.R
   tests: []
-  vignettes: vignettes/get-started.Rmd
+  vignettes: []
   inflate:
     flat_file: dev/flat_utils.Rmd
     vignette_name: .na

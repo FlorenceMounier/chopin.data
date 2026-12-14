@@ -7,7 +7,10 @@
 \format{
 A data frame with the following variables:
 \describe{
-\item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
+\item{sample_TAG}{Character. Original sample identifier
+within the corresponding study programme.
+This identifier should not be used alone as a
+universal key across datasets.}
 \item{species}{Harmonized taxonomic identifier.}
 \item{season}{Harmonized sampling season (spring/autumn where applicable).}
 \item{zone}{Sampling sector.}
@@ -19,13 +22,26 @@ A data frame with the following variables:
 \item{N_percent}{Nitrogen mass percentage on dry weight.}
 \item{class}{Sole age class (G0, G1, G2).}
 \item{stade}{Recorded developmental stage.}
-\item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
+\item{length_TL_cm}{Harmonised total length in cm.
+CAPES sole lengths were converted from mm to cm.
+CHOPIN lengths were already expressed in cm and may
+represent a mean individual length for G0 pools.}
+\item{length_TL_source}{Original numerical total length
+as recorded in the source workbook, before unit
+harmonisation.}
+\item{length_TL_source_unit}{Original unit of total length
+(mm for CAPES and cm for CHOPIN).
+NA when length information is unavailable.}
 \item{lon}{Recorded longitude (source notation).}
 \item{lat}{Recorded latitude (source notation).}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
-\item{source}{Study programme (CAPES or CHOPIN).}
-\item{matrix}{Analytical compartment (sediment, benthos or sole).}
+\item{source}{Character. Sampling programme from
+which the biological sample originated (CAPES
+or CHOPIN). Stable isotope analyses for both
+sources were conducted within the CAPES project.}
+\item{matrix}{Character. Biological matrix:
+benthos or sole.}
 \item{species_raw}{Taxonomic identifier as provided in the source workbook.}
 \item{labels}{Display label for species.}
 \item{taxa}{Broad taxonomic group.}
@@ -42,6 +58,51 @@ CHOPIN/CAPES source workbook and data-raw scripts.
 isotopes
 }
 \description{
-Records from CAPES and CHOPIN are concatenated without implicit joins or deduplication. CHOPIN records are retained if either isotope is available. The source worksheet and row uniquely identify each observation. Two repeated CAPES identifiers have conflicting metadata and are retained for laboratory/source review.
+Carbon and nitrogen stable isotope records for benthic
+organisms and common sole sampled within the CAPES
+and CHOPIN projects in the Seine estuary.
+
+Stable isotope analyses of biological samples from
+both projects were conducted within the CAPES project
+during the same analytical period.
+
+The dataset combines the dedicated CAPES isotope
+worksheets with CHOPIN biological samples for which
+at least one stable isotope signature is available.
+
+Sediment stable isotope measurements are not included.
+}
+\details{
+Total lengths recorded in the CAPES sole worksheet were
+expressed in millimetres and have been converted to
+centimetres to ensure consistency with CHOPIN biometric
+measurements.
+
+Original numerical values and their associated units
+are retained for traceability. The length_TL_cm variable
+should be used for analyses requiring harmonised total
+lengths.
+
+\strong{Sample identification and traceability:}
+
+Each observation is traceable to its source worksheet
+and row number in the corresponding version of the
+source workbook.
+
+Sample identifiers should be interpreted in combination
+with the study programme and biological matrix.
+Isotope records do not necessarily correspond to
+samples analysed for contaminants.
+
+\strong{Analytical origin:}
+
+Stable isotope measurements of CAPES and CHOPIN
+biological samples were performed within the CAPES
+project during the same analytical period.
+The source variable distinguishes sample origin
+rather than analytical programme.
+
+Original stable isotope signatures are retained
+without numerical correction.
 }
 \keyword{datasets}

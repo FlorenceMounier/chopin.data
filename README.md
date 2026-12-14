@@ -215,12 +215,10 @@ reference threshold.
 
 | Variable | Meaning |
 |:---|:---|
-| `reported_value` | Numerical value in the harmonised source workbook; zero is a censoring code, not a measured zero concentration. |
-| `concentration` | Positive numerical source value, unchanged; `NA` for censored and missing observations. |
-| `censored` | `TRUE` for source zeros, `FALSE` for positive source values, `NA` for missing measurements. |
-| `estimated` | `TRUE` for positive values below the applicable reference LOQ; `FALSE` for other positive or censored observations; `NA` for missing or unknown status. Positive biological HBCDD records are confirmed above their individual LOQs. |
-| `loq` | Available matrix/compound reference LOQ or sample-specific HBCDD LOQ. |
-| `loq_source` | Worksheet supplying the numerical threshold. |
+| `reported_value` | Numerical value in the harmonised source workbook; zero denotes a measurement below its applicable LOQ, not a measured zero concentration. |
+| `censored` | `TRUE` for observations below their applicable LOQ and coded as zero in the source workbook, `FALSE` for positive source values, and `NA` for missing measurements. |
+| `loq` | Compound- and matrix-specific reference LOQ or sample-specific HBCDD LOQ. For left-censored observations, this value is the applicable censoring threshold. |
+| `loq_source` | Worksheet supplying the numerical LOQ and, for left-censored observations, the corresponding censoring threshold. |
 | `unit` | Concentration basis; `ng_gdw` in the canonical table. |
 | `source_sheet`, `source_row` | Original worksheet and row identifiers for traceability. |
 
@@ -257,11 +255,18 @@ substitution.
 PFAS matrix-specific LOQs follow the procedural-blank rule documented in
 the SI: when a compound was detected in procedural blanks, the reported
 LOQ was retained; otherwise, the LOQ was defined as three times the LOD.
-The numerical LOD applicable to each observation is not available in the
-distributed dataset. The threshold originally used to code zeros may
-differ from the available reference LOQ and should be confirmed before
-likelihood-based censored-data modelling. A reference LOQ must not be
-presented as a verified sample-specific detection limit.
+
+The data producers confirmed that all source zeros for PFAS and HBCDD
+represent concentrations below their applicable LOQs. These censoring
+thresholds are available for every left-censored observation: compound-
+and matrix-specific LOQs for PFAS and sediment HBCDD measurements, and
+sample-specific LOQs for biological HBCDD measurements.
+
+The 2,936 left-censored observations therefore have complete numerical
+censoring-threshold information, allowing their direct use in
+likelihood-based censored-data models. Observation-specific LODs are not
+available, and reference LOQs should not be interpreted as verified
+individual analytical limits for all positive observations.
 
 PFBA is retained despite having no positive records (134 censored
 observations and 14 missing). PFECHS is also retained, with a single
@@ -639,9 +644,10 @@ associations with biological or environmental characteristics. Users
 should account for differences in sampling coverage, age classes, pooled
 and individual samples, and the availability of analytical measurements.
 
-- Positive values below reference LOQs and original censoring thresholds
-  require careful interpretation. The substitution utilities do not
-  perform maximum-likelihood estimation or infer individual LODs.
+- All original left-censored observations have an applicable numerical
+  LOQ. Positive values flagged below reference LOQs require separate
+  consideration. The substitution utilities do not perform
+  maximum-likelihood estimation or infer individual LODs.
 - Mean individual G0 mass is not measured pool mass; missing total G2
   mass should not be inferred without complete and appropriate tissue
   information.

@@ -9,22 +9,36 @@ A data frame with the following variables:
 \describe{
 \item{matrix}{Analytical compartment (sediment, benthos or sole).}
 \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-\item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
+\item{sample_type}{Analytical sampling unit:
+sediment, pool, whole body, rest, liver or gonads.
+For sole, whole body refers to an eviscerated individual fish and rest
+refers to the eviscerated body excluding liver and gonads.
+Detailed sole sample preparation is provided in soles_samples.}
 \item{compound}{Chemical identifier linked to contam_info$chemical.}
 \item{family}{Contaminant family: PCB, HBCDD or PFAS.}
 \item{sub_family}{Chemical subclass where available.}
 \item{unit}{Concentration and LOQ unit, ng_gdw (ng/g dry weight).}
-\item{reported_value}{Unchanged source numerical entry; 0 source censoring code, NA for missing/unavailable result.}
+\item{reported_value}{Unchanged source numerical entry.
+Zero indicates a concentration below its applicable LOQ;
+NA indicates a missing or unavailable measurement.}
 \item{concentration}{Quantified or estimated positive concentration; NA for censored or missing results.}
-\item{censored}{TRUE if source value is zero, FALSE if positive, NA if missing.}
+\item{censored}{TRUE for observations below their applicable
+LOQ and coded as zero in the source workbook, FALSE for
+positive source values, and NA for missing measurements.}
 \item{estimated}{Logical flag for a positive concentration below the reference LOQ. TRUE for positive
 concentrations identified below the reference LOQ, FALSE for other positive or left-censored observations, and NA
 when the estimation status is unknown or the measurement is missing. Quantified status may be
 established independently of numerical LOQ availability.}
-\item{loq}{Numerical limit of quantification in ng/g dry weight. Compound- and matrix-specific reference
-LOQs or sample-specific analytical LOQs are provided when available. Missing LOQs may occur for concentrations
-confirmed to be above their analytical LOQ.}
-\item{loq_source}{Worksheet from which LOQ was obtained; NA if unavailable.}
+\item{loq}{Numerical limit of quantification in ng/g dry weight.
+For left-censored observations, this value is the applicable
+censoring threshold. Compound- and matrix-specific LOQs
+are used for PFAS and sediment HBCDD observations.
+Sample-specific LOQs are used for censored biological HBCDD
+observations. Missing numerical LOQs may occur for positive
+concentrations confirmed to be above their analytical LOQ.}
+\item{loq_source}{Worksheet supplying the numerical LOQ
+and, for left-censored observations, the corresponding
+censoring threshold; NA if unavailable.}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
 }
@@ -36,9 +50,37 @@ CHOPIN/CAPES source workbook and data-raw scripts.
 contaminant_concentrations
 }
 \description{
-One row per matrix, sample_TAG, sample_type and compound. The expected panels are 54 compounds in
-sediments and 52 in biological samples. Zeros are source censoring codes, not measured concentrations.
-Positive concentrations below reference LOQs are retained and flagged; this is not a sample-specific laboratory qualifier. No numerical substitution
-or conversion is performed.
+One row per matrix, sample_TAG, sample_type and compound.
+The expected panels are 54 compounds in sediments and 52
+in biological samples.
+Zeros are source censoring codes indicating concentrations
+below their applicable limits of quantification (LOQs),
+not measured zero concentrations.
+All left-censored observations have an associated numerical LOQ.
+Positive concentrations below reference LOQs are retained
+and flagged; this flag is not necessarily a sample-specific
+laboratory qualifier.
+No numerical substitution or conversion is performed.
+}
+\details{
+The data producers confirmed that source zeros for PFAS
+and HBCDD represent concentrations below their applicable
+LOQs. All left-censored observations have finite and
+strictly positive censoring thresholds.
+
+No PCB observations are left-censored in the source database.
+PCB reference LOQs correspond to the upper bounds of the
+laboratory-reported LOQ ranges.
+
+Positive concentrations flagged below reference LOQs are
+retained as numerical observations and are not automatically
+treated as left-censored.
+
+Observation-specific limits of detection are not available.
+}
+\seealso{
+\code{\link{contam_info}},
+\code{\link{hbcdd_loq}},
+\code{\link{substitute_censored}}
 }
 \keyword{datasets}

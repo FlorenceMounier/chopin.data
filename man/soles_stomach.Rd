@@ -24,29 +24,41 @@ in grams.}
 \item{mass_gut_content_g}{Numeric. Mass of the gut contents, expressed in grams.}
 \item{observations_tutorial}{Character. Additional observations recorded during the examination
 of the digestive tract.}
-\item{species}{Taxonomic identifier or item label as recorded in the source workbook.}
-\item{status}{Character. Status assigned to the identified item, used to
-distinguish prey from other recorded material.}
-\item{N_stomach}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
-\item{degradation_stage_stomach}{Degradation stage of the prey material found in the stomach.}
-\item{N_gut}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
-\item{degradation_stage_gut}{Degradation stage of the prey material found in the gut.}
-\item{N_tract}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
+\item{species}{Character. Taxonomic identifier or item label recorded
+during digestive tract examination. Ponte_nd denotes fish eggs of
+undetermined species.}
+\item{status}{Character. Classification of the recorded observation as
+prey, waste, parasite or empty. Empty denotes an empty digestive tract.}
+\item{N_stomach}{Number of individuals of the recorded taxon in the
+stomach. The code "+" indicates the presence of waste material without a
+numerical count.}
+\item{degradation_stage_stomach}{Observer-assessed
+degradation stage of prey material in the stomach.
+See Details for score definitions.}
+\item{N_gut}{Number of individuals of the recorded taxon in the intestine.
+The code "+" indicates the presence of waste material without a numerical count.}
+\item{degradation_stage_gut}{Observer-assessed
+degradation stage of prey material in the intestine.
+See Details for score definitions.}
+\item{N_tract}{Total number of individuals of the
+recorded taxon in the digestive tract, calculated as the sum of stomach
+and intestinal counts when numerical counts are available.}
 \item{observations}{Character. Optional field and laboratory notes
 concerning specimen condition, dissection or mass measurement.}
 \item{length_TL_cm}{Individual total length (cm).}
 \item{length_SL_cm}{Individual standard length (cm).}
 \item{mass_tot_gww}{Total wet mass of the individual fish (g), repeated across observations.}
-\item{mass_liver_mgww}{Numeric. Liver wet mass, expressed in milligrams wet weight
-(mg ww).}
-\item{mass_tractus_mgww}{Numeric. Digestive tract wet mass, expressed in milligrams
-wet weight (mg ww).}
-\item{mass_gonads_gww}{Numeric. Gonad wet mass, expressed in grams wet weight
-(g ww).}
-\item{mass_eviscerated_mgww}{Original source field; refer to workbook INFO_BDD and confirm units before quantitative reuse.}
+\item{mass_liver_gww}{Numeric. Liver wet mass, expressed in grams of wet weight (g ww).}
+\item{mass_tractus_gww}{Numeric. Digestive tract wet mass, expressed in grams of wet weight (g ww).}
+\item{mass_gonads_gww}{Numeric. Gonad wet mass, expressed in grams wet weight (g ww).}
+\item{mass_eviscerated_gww}{Numeric. Eviscerated fish wet mass, expressed in grams of wet weight (g ww).}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
-\item{eligible_prey}{TRUE for records with status prey and a non-missing species other than Ponte_nd; reproduces the historical filtering criterion.}
+\item{eligible_prey}{Logical. TRUE for observations
+classified as prey with a non-missing taxonomic
+identifier other than Ponte_nd.
+Reproduces the historical selection used for
+diet reconstruction.}
 }
 }
 \source{
@@ -56,6 +68,76 @@ CHOPIN/CAPES source workbook and data-raw scripts.
 soles_stomach
 }
 \description{
-All 3,373 source records from 568 fish are retained, including non-prey and unidentified items. Filter eligible_prey for the historical prey-only selection (2,373 records, 552 fish); fish-level measurements are repeated across prey observations. Source worksheet and row identify individual records. N_stomach, N_gut and N_tract may contain counts or semiquantitative codes, not biomass. The source values are retained without arbitrary numeric conversion.
+Digestive tract observations from 568 individual common
+sole, including prey, waste, parasites and empty
+digestive tracts.
+
+All source observations are retained. The eligible_prey
+variable reproduces the historical prey selection used
+for diet reconstruction.
+
+Fish-level biometric measurements are repeated across
+digestive tract observations. Source worksheet and row
+number identify individual observation records.
+}
+\details{
+\strong{Digestive tract observation categories:}
+
+Recorded observations distinguish prey, waste, parasites
+and empty digestive tracts.
+
+Waste includes non-prey material such as plastic,
+threads and other debris. The presence of waste
+material may be indicated by the code "+" rather
+than a numerical count.
+
+\strong{Prey abundance:}
+
+Prey counts were recorded separately for the stomach
+and intestine. Total digestive tract abundance
+corresponds to the sum of these two counts.
+
+Non-numerical presence codes are retained without
+numerical substitution.
+
+\strong{Prey degradation stages:}
+
+Prey degradation was assessed visually using a
+semiquantitative ordinal scale based on the
+observer's experience:
+\itemize{
+\item 1: slightly degraded;
+\item 2: moderately degraded;
+\item 3: highly degraded;
+\item 4: unidentifiable material (not observed in the dataset).
+}
+
+Combined degradation scores indicate heterogeneous
+degradation stages among prey items of the same
+recorded taxon.
+
+Degradation scores represent qualitative assessments
+rather than quantitative measurements of digestion.
+They are not applicable to non-degradable waste.
+
+\strong{Prey selection:}
+
+All digestive tract observations are retained,
+including records from fish with empty digestive tracts.
+
+The eligible_prey variable reproduces the historical
+selection used for diet reconstruction.
+Waste, parasites, empty digestive tracts and fish eggs
+of undetermined species (Ponte_nd) are excluded from
+this selection.
+
+Fish eggs remain classified as prey in the original
+status variable and may be included in alternative
+dietary analyses.
+
+The complete dataset should be used for analyses
+requiring all examined individuals, such as digestive
+tract vacuity or occurrence frequencies relative to
+the total number of fish examined.
 }
 \keyword{datasets}

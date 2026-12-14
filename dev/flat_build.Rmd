@@ -132,7 +132,14 @@ read_hbcdd_loq <- function(path) {
 ```{r function-prepare_contamination_long}
 #' Build the canonical long analytical table
 #'
-#' Preserve reported values and missingness; attach reference or individual LOQs; never substitute censored concentrations.
+#' Preserve source concentration values and missingness.
+#' Identify source zeros as observations left-censored
+#' at their applicable LOQs.
+#' Attach compound- and matrix-specific LOQs or individual
+#' biological HBCDD LOQs, and preserve their provenance.
+#' Flag positive concentrations below reference LOQs without
+#' changing their original analytical status.
+#' Never substitute censored concentrations during data preparation.
 #' @noRd
 prepare_contamination_long <- function(data, contam_info, matrix, hbcdd_loq) {
   keys <- build_keys()
@@ -176,6 +183,8 @@ prepare_contamination_long <- function(data, contam_info, matrix, hbcdd_loq) {
   }
   x <- x |>
     dplyr::mutate(
+      # Source zeros represent confirmed observations below the applicable LOQ for PFAS and HBCDD.
+      # Missing analytical results must remain distinct from  left-censored observations.
       censored = dplyr::case_when(
         is.na(.data$reported_value) ~ NA,
         .data$reported_value == 0 ~ TRUE,

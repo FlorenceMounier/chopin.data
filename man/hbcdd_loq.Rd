@@ -29,12 +29,17 @@ for HBCDD isomers in biological samples with
 left-censored concentration records.
 }
 \details{
-Numerical LOQs are provided only for left-censored
-HBCDD observations in biological samples.
-All positive biological HBCDD concentrations were
-confirmed to be above their respective analytical LOQs.
-The same sample-specific LOQs are incorporated into
-the contaminant_concentrations dataset.
+Individual numerical LOQs are available for all 125
+left-censored HBCDD observations in biological samples.
+These values represent the applicable censoring thresholds
+for the corresponding analytical observations.
+
+All positive biological HBCDD concentrations were confirmed
+to be above their respective analytical LOQs, although their
+numerical thresholds were not available.
+
+The sample-specific censoring thresholds are also incorporated
+into the contaminant_concentrations dataset.
 }
 \seealso{
 \code{\link{contaminant_concentrations}}

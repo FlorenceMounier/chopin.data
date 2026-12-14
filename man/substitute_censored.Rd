@@ -18,8 +18,23 @@ Input with concentration_used and substitution_method; source values unchanged.
 Apply an explicit censoring substitution
 }
 \details{
-Positive estimated concentrations below the LOQ
-are retained at their original numerical values.
 Substitution is applied only to observations identified
-as left-censored. Previous sums and profiles are removed; recompute them after substitution.
+as left-censored. In the canonical CHOPIN concentration
+dataset, the loq variable provides the applicable censoring
+threshold for every left-censored observation.
+
+Lower-bound, middle-bound and upper-bound substitutions
+correspond to zero, LOQ/2 and LOQ, respectively.
+They represent alternative analytical scenarios rather
+than estimates of the true unobserved concentrations.
+
+Positive concentrations flagged below reference LOQs
+are retained at their original numerical values.
+Missing measurements remain missing.
+
+No likelihood-based estimation of censored concentrations
+is performed.
+
+Previous sums and profiles are removed; recompute them
+after substitution.
 }

@@ -36,18 +36,633 @@ test_that("G0 and G2 metadata preserve sampling units", {
   expect_false(any(grepl("_ng_gdw$", names(s))))
 })
 
-test_that("all source dietary records and isotope conflicts are retained", {
+test_that("all source dietary records and isotope identifiers are retained", {
   s <- chopin.data::soles_stomach
   expect_equal(nrow(s), 3373L)
   expect_equal(length(unique(s$sample_TAG)), 568L)
   expect_equal(sum(s$eligible_prey), 2373L)
   expect_equal(length(unique(s$sample_TAG[s$eligible_prey])), 552L)
   expect_setequal(unique(s$species[s$eligible_prey]), chopin.data::species_classif$scientific_name)
+
   i <- chopin.data::isotopes
-  expect_equal(nrow(i), 285L)
+  expect_equal(nrow(i), 283L)
   expect_equal(anyDuplicated(i[, c("source_sheet", "source_row")]), 0L)
-  expect_equal(sum(i$sample_TAG == "NEPTCIR_12_D1566"), 2L)
-  expect_equal(sum(i$sample_TAG == "Solea_solea_CF5-C6_C0806"), 2L)
+  expect_equal(sum(i$sample_TAG == "NEPTCIR_12_D1566"), 1L)
+  expect_equal(sum(i$sample_TAG == "Solea_solea_CF5-C6_C0806"), 1L)
+  expect_equal(anyDuplicated(i[, c("source", "matrix", "sample_TAG")]), 0L)
+})
+
+test_that("Digestive tract status and prey eligibility are consistent", {
+
+  x <- chopin.data::soles_stomach
+
+  # All observations have an explicitly recorded status
+  expect_false(anyNA(x$status))
+
+  expect_setequal(
+    unique(x$status),
+    c("prey", "waste", "parasite", "empty")
+  )
+
+  # Historical prey selection
+  expected <- x$status %in% "prey" &
+    !is.na(x$species) &
+    x$species != "Ponte_nd"
+
+  expect_equal(x$eligible_prey, expected)
+
+  # Empty digestive tracts are excluded
+  expect_false(any(
+    x$eligible_prey[x$status == "empty"]
+  ))
+
+  # Fish eggs remain prey but are not eligible
+  eggs <- x$species %in% "Ponte_nd"
+
+  expect_true(all(x$status[eggs] == "prey"))
+  expect_false(any(x$eligible_prey[eggs]))
+
+})
+
+test_that("Digestive tract counts are internally consistent", {
+
+  x <- chopin.data::soles_stomach
+
+  # Convert only for validation purposes.
+  # Original observation codes remain unchanged.
+
+  n_stomach <- suppressWarnings(as.numeric(x$N_stomach))
+  n_gut <- suppressWarnings(as.numeric(x$N_gut))
+  n_tract <- suppressWarnings(as.numeric(x$N_tract))
+
+  # Select records with three available numerical counts
+
+  valid <- is.finite(n_stomach) &
+    is.finite(n_gut) &
+    is.finite(n_tract)
+
+  expect_gt(sum(valid), 0L)
+
+  expect_equal(
+    n_tract[valid],
+    n_stomach[valid] + n_gut[valid]
+  )
+
+  # Numerical counts cannot be negative
+
+  for (counts in list(n_stomach, n_gut, n_tract)) {
+
+    expect_true(all(counts[!is.na(counts)] >= 0))
+
+  }
+
+})
+
+test_that("Digestive tract content masses are non-negative", {
+
+  x <- chopin.data::soles_stomach
+
+  for (col in c(
+    "mass_stomach_content_g",
+    "mass_gut_content_g"
+  )) {
+
+    values <- x[[col]]
+
+    expect_true(all(values[!is.na(values)] >= 0))
+
+  }
+
+})
+
+test_that("Non-numerical abundance codes are restricted to waste", {
+
+  x <- chopin.data::soles_stomach
+
+  for (col in c("N_stomach", "N_gut", "N_tract")) {
+
+    values <- as.character(x[[col]])
+
+    numeric_values <- suppressWarnings(
+      as.numeric(values)
+    )
+
+    non_numeric <- !is.na(values) &
+      is.na(numeric_values)
+
+    # The only non-numerical count code is "+"
+    expect_true(all(
+      values[non_numeric] == "+"
+    ))
+
+    # Presence codes apply only to waste
+    expect_true(all(
+      x$status[non_numeric] == "waste"
+    ))
+
+  }
+
+})
+
+test_that("Degradation scores follow the documented coding system", {
+
+  x <- chopin.data::soles_stomach
+
+  for (col in c(
+    "degradation_stage_stomach",
+    "degradation_stage_gut"
+  )) {
+
+    values <- as.character(x[[col]])
+
+    values <- trimws(values[!is.na(values)])
+
+    # Allow single scores or combined scores
+    expect_true(all(
+      grepl("^[1-3]([/-][1-3])*$", values)
+    ))
+
+  }
+
+})
+
+test_that("G0 individual biometrics are consistently recorded", {
+
+  x <- chopin.data::soles_G0_pools_biometrics
+
+  expect_equal(nrow(x), 303L)
+  # ---- Wet mass variables ----
+
+  mass_cols <- c(
+    "mass_tot_gww",
+    "mass_liver_gww",
+    "mass_tract_gww",
+    "mass_eviscerated_gww"
+  )
+
+  for (col in mass_cols) {
+
+    expect_type(x[[col]], "double")
+
+    values <- x[[col]][!is.na(x[[col]])]
+
+    expect_true(all(is.finite(values)))
+    expect_true(all(values > 0))
+
+  }
+
+  # Total wet masses are available for all individuals
+
+  expect_false(anyNA(x$mass_tot_gww))
+
+  # Expected number of available organ measurements
+
+  expect_equal(
+    sum(!is.na(x$mass_liver_gww)),
+    184L
+  )
+
+  expect_equal(
+    sum(!is.na(x$mass_tract_gww)),
+    269L
+  )
+
+  expect_equal(
+    sum(!is.na(x$mass_eviscerated_gww)),
+    269L
+  )
+
+  # ---- Sampling programmes ----
+
+  expect_false(anyNA(x$program))
+
+  expect_setequal(
+    unique(x$program),
+    c("CHOPIN", "CAPES+", "P2000")
+  )
+
+  expect_equal(sum(x$program == "CHOPIN"), 230L)
+  expect_equal(sum(x$program == "CAPES+"), 66L)
+  expect_equal(sum(x$program == "P2000"), 7L)
+
+  # Autumn programme assignments
+
+  autumn <- x |>
+    dplyr::filter(season == "autumn")
+
+  expect_equal(nrow(autumn), 98L)
+  expect_equal(sum(autumn$program == "CAPES+"), 33L)
+  expect_equal(sum(autumn$program == "CHOPIN"), 65L)
+
+  # ---- Otolith collection and storage status ----
+
+  expect_type(x$otolith, "character")
+
+  expect_false(anyNA(x$otolith))
+
+  expect_setequal(
+    unique(x$otolith),
+    c("stored", "not collected")
+  )
+
+  expect_equal(
+    sum(x$otolith == "stored"),
+    61L
+  )
+
+  expect_equal(
+    sum(x$otolith == "not collected"),
+    242L
+  )
+
+})
+
+
+test_that("Sole sample preparation is explicitly documented", {
+
+  x <- chopin.data::soles_samples
+
+  expect_false(anyNA(x$sample_preparation))
+
+  g0 <- dplyr::filter(x, class == "G0")
+  g1 <- dplyr::filter(x, class == "G1")
+  g2 <- dplyr::filter(x, class == "G2")
+
+  expect_equal(nrow(g0), 16L)
+  expect_equal(nrow(g1), 25L)
+  expect_equal(nrow(g2), 33L)
+
+  expect_true(all(g0$sample_type == "pool"))
+  expect_true(all(g1$sample_type == "whole body"))
+
+  expect_true(all(
+    g0$sample_preparation == "pooled eviscerated fish"
+  ))
+
+  expect_true(all(
+    g1$sample_preparation == "individual eviscerated fish"
+  ))
+
+  expect_setequal(
+    unique(g2$sample_preparation),
+    c(
+      "eviscerated body excluding liver and gonads",
+      "isolated liver",
+      "isolated gonads"
+    )
+  )
+
+  expect_true(all(g2$sex == "F"))
+
+})
+
+
+test_that("G0 biometric quality-control decisions are preserved", {
+
+  x <- chopin.data::soles_G0_pools_biometrics
+
+  # ---- Corrected total wet mass ----
+
+  corrected <- x |>
+    dplyr::filter(
+      fish_TAG == "06-17/CC1-FS5-Sole-G0/3"
+    )
+
+  expect_equal(nrow(corrected), 1L)
+
+  expect_equal(corrected$mass_tot_gww, 1.2671)
+
+  expect_false(is.na(corrected$observations))
+
+  # ---- Invalid eviscerated wet mass ----
+
+  excluded <- x |>
+    dplyr::filter(
+      fish_TAG == "4-10-17/FN1-Sole-G0/5"
+    )
+
+  expect_equal(nrow(excluded), 1L)
+
+  expect_true(is.na(excluded$mass_eviscerated_gww))
+
+  # Other measurements must be retained
+
+  expect_equal(excluded$mass_tot_gww, 10.1215)
+  expect_equal(excluded$mass_liver_gww, 0.310)
+  expect_equal(excluded$mass_tract_gww, 1.385)
+
+  expect_false(is.na(excluded$observations))
+
+  # ---- Verify preservation of the original invalid value ----
+
+  path <- system.file(
+    "extdata",
+    "CHOPIN_general_DB.xlsx",
+    package = "chopin.data",
+    mustWork = TRUE
+  )
+
+  raw <- readxl::read_excel(
+    path,
+    sheet = "solesG0pools"
+  ) |>
+    dplyr::filter(
+      fish_TAG == "4-10-17/FN1-Sole-G0/5"
+    )
+
+  expect_equal(nrow(raw), 1L)
+
+  expect_equal(raw$mass_eviscerated_gww, 30.4)
+
+})
+
+test_that("G0 eviscerated wet masses are correctly reconstructed", {
+
+  b <- chopin.data::soles_G0_pools_biometrics
+
+  g0 <- chopin.data::soles_samples |>
+    dplyr::filter(class == "G0")
+
+  # ---- Individual mass harmonisation ----
+
+  # Liver weighed separately
+  separate_liver <- !is.na(b$mass_liver_gww) &
+    !is.na(b$mass_eviscerated_gww)
+
+  expect_equal(
+    b$mass_eviscerated_with_liver_gww[separate_liver],
+    b$mass_eviscerated_gww[separate_liver] +
+      b$mass_liver_gww[separate_liver]
+  )
+
+  # Liver already included in the eviscerated mass
+  included_liver <- is.na(b$mass_liver_gww) &
+    !is.na(b$mass_eviscerated_gww)
+
+  expect_equal(
+    b$mass_eviscerated_with_liver_gww[included_liver],
+    b$mass_eviscerated_gww[included_liver]
+  )
+
+  # Missing eviscerated mass cannot be reconstructed
+  missing_mass <- is.na(b$mass_eviscerated_gww)
+
+  expect_true(all(
+    is.na(b$mass_eviscerated_with_liver_gww[missing_mass])
+  ))
+
+  # Harmonisation must not change mass availability
+  expect_equal(
+    sum(!is.na(b$mass_eviscerated_with_liver_gww)),
+    sum(!is.na(b$mass_eviscerated_gww))
+  )
+
+  # Independently reconstruct pool-level metadata
+  ref <- b |>
+    dplyr::group_by(sample_TAG) |>
+    dplyr::summarise(
+
+      n_expected = dplyr::n(),
+
+      n_available = sum(
+        !is.na(mass_eviscerated_with_liver_gww)
+      ),
+
+      mass_expected = if (
+        anyNA(mass_eviscerated_with_liver_gww)
+      ) {
+        NA_real_
+      } else {
+        sum(mass_eviscerated_with_liver_gww)
+      },
+
+      .groups = "drop"
+    )
+
+  matched <- g0 |>
+    dplyr::left_join(
+      ref,
+      by = "sample_TAG",
+      relationship = "one-to-one"
+    )
+
+  expect_equal(nrow(matched), 16L)
+
+  expect_equal(
+    matched$n_fish,
+    matched$n_expected
+  )
+
+  expect_equal(
+    matched$n_fish_eviscerated_mass,
+    matched$n_available
+  )
+
+  expect_equal(
+    matched$eviscerated_mass_completeness,
+    matched$n_available / matched$n_expected
+  )
+
+  expect_equal(
+    matched$mass_pool_eviscerated_gww,
+    matched$mass_expected
+  )
+
+  # No partial pool mass is reported as a complete pool mass
+  incomplete_pool <- matched$n_available < matched$n_expected
+
+  expect_true(all(
+    is.na(matched$mass_pool_eviscerated_gww[incomplete_pool])
+  ))
+
+  # Harmonised eviscerated mass cannot exceed total wet mass
+
+  valid <- !is.na(b$mass_eviscerated_with_liver_gww) &
+    !is.na(b$mass_tot_gww)
+
+  expect_true(all(
+    b$mass_eviscerated_with_liver_gww[valid] <=
+      b$mass_tot_gww[valid]
+  ))
+
+})
+
+
+test_that("Individual organ masses do not exceed total wet mass", {
+
+  x <- chopin.data::soles_G0_pools_biometrics
+
+  for (col in c(
+    "mass_liver_gww",
+    "mass_tract_gww",
+    "mass_eviscerated_gww"
+  )) {
+
+    valid <- !is.na(x[[col]]) &
+      !is.na(x$mass_tot_gww)
+
+    expect_true(
+      all(x[[col]][valid] <= x$mass_tot_gww[valid])
+    )
+
+  }
+
+})
+
+test_that("G2 eviscerated wet masses are correctly reconstructed", {
+
+  x <- chopin.data::soles_samples |>
+    dplyr::filter(class == "G2")
+
+  expect_equal(nrow(x), 33L)
+
+  expect_equal(
+    dplyr::n_distinct(x$sample_TAG),
+    11L
+  )
+
+  expect_true(all(x$sex == "F"))
+
+  expect_true(all(
+    is.finite(x$mass_tissue_gww) &
+      x$mass_tissue_gww > 0
+  ))
+
+  ref <- x |>
+    dplyr::group_by(sample_TAG) |>
+    dplyr::summarise(
+
+      n_tissue = dplyr::n(),
+
+      complete_panel = setequal(
+        sample_type,
+        c("rest", "liver", "gonads")
+      ),
+
+      mass_expected = sum(mass_tissue_gww),
+
+      n_mass_values = dplyr::n_distinct(
+        mass_G2_eviscerated_gww
+      ),
+
+      mass_reconstructed = dplyr::first(
+        mass_G2_eviscerated_gww
+      ),
+
+      .groups = "drop"
+    )
+
+  expect_equal(nrow(ref), 11L)
+
+  expect_true(all(ref$n_tissue == 3L))
+  expect_true(all(ref$complete_panel))
+  expect_true(all(ref$n_mass_values == 1L))
+
+  expect_false(anyNA(ref$mass_reconstructed))
+
+  expect_equal(
+    ref$mass_reconstructed,
+    ref$mass_expected
+  )
+
+  expect_equal(
+    range(ref$mass_reconstructed),
+    c(145.290, 256.863),
+    tolerance = 1e-6
+  )
+
+})
+
+test_that("CAPES and CHOPIN total lengths are correctly harmonised", {
+
+  x <- chopin.data::isotopes
+
+  # Expected dataset dimensions
+  expect_equal(nrow(x), 283L)
+  expect_equal(ncol(x), 28L)
+
+  # CAPES sole measurements
+  capes <- x |>
+    dplyr::filter(
+      source == "CAPES",
+      matrix == "sole"
+    )
+
+  expect_equal(nrow(capes), 174L)
+
+  expect_true(all(capes$length_TL_source_unit == "mm"))
+
+  expect_equal(
+    capes$length_TL_cm,
+    capes$length_TL_source / 10
+  )
+
+  expect_equal(
+    range(capes$length_TL_source),
+    c(36, 253)
+  )
+
+  expect_equal(
+    range(capes$length_TL_cm),
+    c(3.6, 25.3)
+  )
+
+  # Age-specific length ranges
+  expect_equal(
+    range(capes$length_TL_cm[capes$class == "G0"]),
+    c(3.6, 16.5)
+  )
+
+  expect_equal(
+    range(capes$length_TL_cm[capes$class == "G1"]),
+    c(12.5, 25.3)
+  )
+
+  # CHOPIN lengths were already expressed in cm
+  chopin <- x |>
+    dplyr::filter(
+      source == "CHOPIN",
+      !is.na(length_TL_cm)
+    )
+
+  expect_gt(nrow(chopin), 0L)
+
+  expect_true(all(chopin$length_TL_source_unit == "cm"))
+
+  expect_equal(
+    chopin$length_TL_cm,
+    chopin$length_TL_source
+  )
+
+  # Original CAPES values must match the source workbook
+  path <- system.file(
+    "extdata",
+    "CHOPIN_general_DB.xlsx",
+    package = "chopin.data",
+    mustWork = TRUE
+  )
+
+  raw <- readxl::read_excel(
+    path,
+    sheet = "isotopes_fish_CAPES"
+  ) |>
+    dplyr::mutate(source_row = dplyr::row_number() + 1L)
+
+  expect_equal(
+    capes$length_TL_source,
+    raw$length_TL_mm[
+      match(capes$source_row, raw$source_row)
+    ]
+  )
+
+  # Length measurements are not applicable to benthic records
+  benthos <- x |>
+    dplyr::filter(matrix == "benthos")
+
+  expect_true(all(is.na(benthos$length_TL_cm)))
+  expect_true(all(is.na(benthos$length_TL_source)))
+  expect_true(all(is.na(benthos$length_TL_source_unit)))
+
 })
 
 test_that("all current analytical panels can be aggregated without invalid profiles", {
@@ -84,6 +699,64 @@ test_that("reported values equal all source concentration cells", {
   }
 })
 
+test_that("Sediment carbon and nitrogen units are consistent", {
+
+  x <- chopin.data::sediment_samples
+
+  # Expected number of sediment samples
+  expect_equal(nrow(x), 24L)
+
+  # Expected harmonised variable names
+  expect_true(all(
+    c(
+      "Corg_percent",
+      "N_percent",
+      "Corg_mg_g",
+      "Norg_mg_g",
+      "Corg_mol_g",
+      "Norg_mol_g",
+      "C_over_N_mol"
+    ) %in% names(x)
+  ))
+
+  # Obsolete variable names
+  expect_false(any(
+    c(
+      "Corg_ng_g",
+      "Corg_mol",
+      "Norg_mol"
+    ) %in% names(x)
+  ))
+
+  # Mass concentrations: percent to mg/g
+  expect_equal(
+    x$Corg_mg_g,
+    x$Corg_percent * 10
+  )
+
+  expect_equal(
+    x$Norg_mg_g,
+    x$N_percent * 10
+  )
+
+  # Molar concentrations: mg/g to mol/g
+  expect_equal(
+    x$Corg_mol_g,
+    x$Corg_mg_g / 1000 / 12
+  )
+
+  expect_equal(
+    x$Norg_mol_g,
+    x$Norg_mg_g / 1000 / 14
+  )
+
+  # Molar carbon-to-nitrogen ratio
+  expect_equal(
+    x$C_over_N_mol,
+    x$Corg_mol_g / x$Norg_mol_g
+  )
+
+})
 
 test_that("Estimated concentrations preserve source information", {
 
@@ -252,4 +925,90 @@ test_that("each analytical sample has the expected matrix panel", {
   expect_equal(nrow(meta), 54L)
   expect_setequal(unique(x$compound), meta$chemical)
   expect_true(all(x$loq[x$compound %in% c("L.PFOS", "Br.PFOS") & x$matrix != "sediment"] == 0.73))
+})
+
+test_that("Censoring thresholds are complete and correctly assigned", {
+
+  x <- chopin.data::contaminant_concentrations
+
+  z <- x |>
+    dplyr::filter(censored %in% TRUE)
+
+  # All source non-quantifications are left-censored at LOQ
+  expect_equal(nrow(z), 2936L)
+  expect_true(all(z$reported_value == 0))
+  expect_true(all(is.na(z$concentration)))
+  expect_true(all(z$estimated %in% FALSE))
+
+  # Every censored observation has a valid numerical threshold
+  expect_true(all(is.finite(z$loq) & z$loq > 0))
+  expect_false(anyNA(z$loq_source))
+
+  # No left-censored PCB observations
+  expect_setequal(unique(z$family), c("PFAS", "HBCDD"))
+
+  # PFAS: compound- and matrix-specific LOQs
+  pfas <- z |>
+    dplyr::filter(family == "PFAS")
+
+  expect_equal(nrow(pfas), 2780L)
+  expect_true(all(pfas$loq_source == "INFO_contam"))
+
+  # HBCDD: sediment-specific reference LOQs
+  hbcdd_sed <- z |>
+    dplyr::filter(
+      family == "HBCDD",
+      matrix == "sediment"
+    )
+
+  expect_equal(nrow(hbcdd_sed), 31L)
+  expect_true(all(hbcdd_sed$loq_source == "INFO_contam"))
+
+  # HBCDD: sample-specific biological LOQs
+  hbcdd_biota <- z |>
+    dplyr::filter(
+      family == "HBCDD",
+      matrix %in% c("benthos", "sole")
+    )
+
+  expect_equal(nrow(hbcdd_biota), 125L)
+
+  expect_true(all(
+    hbcdd_biota$loq_source == "INFO_LOQ_HBCDD_biota"
+  ))
+
+  # Compare matrix-specific censoring thresholds
+  # with the chemical metadata
+  ref <- dplyr::bind_rows(pfas, hbcdd_sed) |>
+    dplyr::left_join(
+      chopin.data::contam_info |>
+        dplyr::select(
+          chemical,
+          LOQ_sediment,
+          LOQ_biote
+        ),
+      by = c("compound" = "chemical"),
+      relationship = "many-to-one"
+    ) |>
+    dplyr::mutate(
+      expected_loq = dplyr::if_else(
+        matrix == "sediment",
+        LOQ_sediment,
+        LOQ_biote
+      )
+    )
+
+  expect_equal(nrow(ref), 2811L)
+  expect_false(anyNA(ref$expected_loq))
+  expect_equal(ref$loq, ref$expected_loq)
+
+  # Verify substitution scenarios
+  lb <- substitute_censored(z, method = "LB")
+  mb <- substitute_censored(z, method = "MB")
+  ub <- substitute_censored(z, method = "UB")
+
+  expect_equal(lb$concentration_used, rep(0, nrow(z)))
+  expect_equal(mb$concentration_used, z$loq / 2)
+  expect_equal(ub$concentration_used, z$loq)
+
 })

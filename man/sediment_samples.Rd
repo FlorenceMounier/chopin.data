@@ -17,13 +17,18 @@ A data frame with the following variables:
 \item{lon}{Recorded longitude (source notation).}
 \item{date}{Sampling date (as imported by readxl).}
 \item{hour}{Recorded sampling time (as imported by readxl).}
-\item{Corg_percent}{Organic carbon mass percentage on dry weight.}
-\item{N_percent}{Nitrogen mass percentage on dry weight.}
-\item{Corg_ng_g}{Source organic carbon concentration field. Its values equal Corg_percent multiplied by 10, consistent with mg/g rather than ng/g. The original name is retained pending unit confirmation; use Corg_percent for conversions.}
-\item{Norg_mg_g}{Organic nitrogen mass concentration as named in source (mg/g).}
-\item{Corg_mol}{Source molar organic carbon field; exact basis requires confirmation.}
-\item{Norg_mol}{Source molar organic nitrogen field; exact basis requires confirmation.}
-\item{C_over_N_mol}{Molar carbon-to-nitrogen ratio.}
+\item{Corg_percent}{Numeric. Organic carbon mass percentage relative to sediment dry mass.}
+\item{N_percent}{Numeric. Nitrogen mass percentage
+relative to sediment dry mass.}
+\item{Corg_mg_g}{Numeric. Organic carbon mass concentration (mg/g dw), calculated as
+Corg_percent multiplied by 10.}
+\item{Norg_mg_g}{Numeric. Nitrogen mass concentration (mg/g dw), calculated as N_percent multiplied by 10.}
+\item{Corg_mol_g}{Numeric. Organic carbon molar
+concentration (mol/g dw), calculated from Corg_mg_g using a molar mass of 12 g/mol.}
+\item{Norg_mol_g}{Numeric. Nitrogen molar concentration (mol/g dw), calculated from Norg_mg_g using
+a molar mass of 14 g/mol.}
+\item{C_over_N_mol}{Numeric. Molar carbon-to-nitrogen ratio (mol/mol), calculated as Corg_mol_g
+divided by Norg_mol_g.}
 \item{0-63}{Source grain-size class (0-63 µm), percentage.}
 \item{63_125}{Source grain-size class (63–125 µm), percentage.}
 \item{125_250}{Source grain-size class (125–250 µm), percentage.}
@@ -50,5 +55,18 @@ sediment_samples
 }
 \description{
 One row per sediment sampling unit; no contaminant concentration columns. Join to contaminant_concentrations using matrix, sample_TAG and sample_type.
+}
+\details{
+\strong{Carbon and nitrogen concentrations:}
+
+Mass and molar concentrations of carbon and nitrogen
+are derived from the recorded elemental mass percentages.
+These derived variables retain the calculations performed
+in the original source workbook, using molar masses
+of 12 g/mol for carbon and 14 g/mol for nitrogen.
+
+The original numerical values are retained without
+recalculation. Organic carbon normalisation of
+contaminant concentrations uses Corg_percent.
 }
 \keyword{datasets}

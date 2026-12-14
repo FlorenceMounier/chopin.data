@@ -9,3 +9,17 @@ The 8 December workbook and the 152-row below-LOQ diagnostic were checked indepe
 - Two unresolved isotope identifiers (four rows) are retained.
 
 No concentration or LOQ was changed during this review. A reference LOQ is not necessarily the historical censoring threshold. R execution is still required after the refactor.
+
+### Resolution of the historical censoring-threshold issue
+
+The data producers subsequently confirmed that all source
+zeros for PFAS and HBCDD represent concentrations below
+their applicable LOQs.
+
+Independent verification of the source workbook confirmed
+that all 2,936 left-censored records have finite and strictly
+positive numerical censoring thresholds, including 125
+sample-specific HBCDD LOQs for biological samples.
+
+The issue is therefore resolved without modifying the
+original concentration values or analytical thresholds.

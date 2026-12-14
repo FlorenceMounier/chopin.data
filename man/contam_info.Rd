@@ -25,6 +25,15 @@ CHOPIN/CAPES source workbook and data-raw scripts.
 contam_info
 }
 \description{
-Reference LOQs are not necessarily individual analytical limits. No LOQ is invented. HBCDD biota LOQs are taken from INFO_LOQ_HBCDD_biota.
+Chemical characteristics and compound- and matrix-specific
+limits of quantification (LOQs).
+For PFAS and sediment HBCDD, the reported LOQs are the
+applicable thresholds for left-censored observations.
+PCB reference LOQs correspond to the upper bounds of
+laboratory-reported LOQ ranges.
+Reference LOQs are not necessarily individual analytical
+limits for positive concentration records.
+Sample-specific biological HBCDD LOQs are distributed
+separately in the hbcdd_loq dataset.
 }
 \keyword{datasets}

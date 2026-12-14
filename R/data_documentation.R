@@ -44,10 +44,6 @@
 # 1-data_formatting_contaminants.R ----------------------------------------
 
 
-
-
-
-
 #' PCB compounds analysed in all samples
 #'
 #' Character vector containing the internal identifiers of the
@@ -326,9 +322,10 @@ NULL
 #' Individual biometrics of age-0 common sole allocated to pooled samples
 #'
 #' @description
-#' Individual-level biometric and sampling records for young-of-the-year
-#' (G0) common sole (*Solea solea*) allocated to pooled biological samples
-#' during the 2017 CHOPIN sampling campaigns in the Seine estuary, France.
+#' Individual-level biometric and sampling records for
+#' young-of-the-year (G0) common sole (*Solea solea*)
+#' allocated to pooled biological samples in the Seine estuary, France, during 2017.
+#' Fish originate from the CHOPIN, CAPES+ and P2000 sampling programmes.
 #' Each row represents one fish, not one pooled chemical measurement.
 #'
 #' @details
@@ -342,24 +339,48 @@ NULL
 #' should therefore not be interpreted as independent replicate pools
 #' when linking biometric characteristics to pool-level chemical data.
 #'
-#' **Data-quality and unit precautions:**
+#' **Biometric measurements and sampling information:**
 #'
-#' - `mass_tot_gww` contains numeric total wet masses in grams.
-#' - `mass_liver_gww` and `mass_tract_gww` are stored as character
-#'   variables, including missing or non-numeric entries. Their values
-#'   appear consistent with milligrams rather than grams; the original
-#'   measurement units should be verified before conversion.
-#' - `mass_eviscerated_gww` appears to contain measurements expressed
-#'   in different units across campaigns: spring values are consistent
-#'   with milligrams, whereas autumn values are consistent with grams.
-#'   Unit harmonisation is required before quantitative comparisons.
-#' - `program` is not consistently coded: spring records include
-#'   sampling programme names, whereas several autumn records contain
-#'   strings resembling individual fish identifiers.
-#' - The source field `otholith` is preserved under its original name.
-#'   Its exact operational meaning requires confirmation.
+#' - All wet mass measurements are expressed in grams
+#'   of wet weight (g ww).
+#' - Unavailable biometric measurements are represented
+#'   by missing values (NA).
+#' - Sampling programmes are recorded at the individual
+#'   fish level. Programme assignments for autumn records
+#'   were harmonised using the naming conventions of the
+#'   associated pool identifiers.
+#' - Otoliths recorded as "stored" were collected and
+#'   preserved but were not analysed within the CHOPIN
+#'   or CAPES+ projects.
 #'
-#' @format A tibble with 303 rows and 17 variables:
+#' **Biological material used for chemical analysis:**
+#'
+#' G0 individuals were eviscerated before pooling and
+#' homogenisation. The digestive tract was excluded,
+#' whereas the liver was retained in the biological
+#' material prepared for chemical analysis.
+#'
+#' When the liver was weighed separately, its mass was
+#' excluded from the recorded eviscerated fish mass.
+#' Otherwise, the recorded eviscerated fish mass already
+#' included the liver.
+#'
+#' Individual eviscerated wet masses including the liver
+#' were harmonised according to these two weighing
+#' procedures. No mass imputation was performed.
+#'
+#' **Biometric quality control:**
+#'
+#' - One individual total wet mass was corrected from
+#'   0.7671 to 1.2671 g, assuming a transcription error.
+#'   The corrected value could not be independently
+#'   verified and is identified in the observations field.
+#' - One eviscerated wet mass exceeding the corresponding
+#'   total wet mass was considered invalid and set to NA
+#'   in the distributed dataset. The original measurement
+#'   is retained in the source workbook.
+#'
+#' @format A tibble with 303 rows and 18 variables:
 #' \describe{
 #'   \item{season}{Character. Sampling season: spring or autumn.}
 #'
@@ -376,8 +397,10 @@ NULL
 #'   \item{traits}{Character. Field sampling or trawl-haul identifier,
 #'     rather than a biological trait.}
 #'
-#'   \item{program}{Character. Recorded sampling programme or associated
-#'     identifier; coding varies among sampling campaigns.}
+#'   \item{program}{Character. Sampling programme
+#'     associated with the individual fish: CHOPIN,
+#'     CAPES+ or P2000. A pooled sample may contain
+#'     individuals from more than one programme.}
 #'
 #'   \item{length_TL_cm}{Numeric. Total length of the individual fish,
 #'     expressed in centimetres (cm).}
@@ -385,36 +408,42 @@ NULL
 #'   \item{length_SL_cm}{Numeric. Standard length of the individual fish,
 #'     expressed in centimetres (cm).}
 #'
-#'   \item{mass_tot_gww}{Numeric. Total individual wet mass,
-#'     expressed in grams of wet weight (g ww).}
+#'   \item{mass_tot_gww}{Numeric. Total individual wet mass (g ww).}
 #'
-#'   \item{mass_liver_gww}{Character. Recorded liver wet mass.
-#'     Values appear to be expressed in milligrams (mg ww), despite
-#'     the variable suffix; source units require verification.
-#'     Includes missing values and non-numeric codes such as "ND".}
+#'   \item{mass_liver_gww}{Numeric. Individual liver wet mass (g ww).
+#'   NA when the liver was not weighed separately.}
 #'
-#'   \item{mass_tract_gww}{Character. Recorded digestive-tract wet mass.
-#'     Values appear to be expressed in milligrams (mg ww), despite
-#'     the variable suffix; source units require verification.
-#'     Includes missing values and the character code "NA".}
+#'   \item{mass_tract_gww}{Numeric. Individual digestive tract wet mass (g ww).}
 #'
-#'   \item{mass_eviscerated_gww}{Numeric. Recorded wet mass of the
-#'     eviscerated fish. Spring and autumn observations appear to use
-#'     different measurement scales (mg and g, respectively).
-#'     Values have not been harmonised in this dataset.}
+#'   \item{mass_eviscerated_gww}{Numeric. Recorded individual eviscerated fish
+#'   wet mass (g ww). Excludes the liver when it was weighed separately and
+#'   includes it otherwise.}
 #'
-#'   \item{observations}{Character. Optional field and laboratory notes
-#'     concerning specimen condition, dissection or mass measurement.}
+#'   \item{mass_eviscerated_with_liver_gww}{Numeric.
+#'     Harmonised individual eviscerated wet mass including the liver but
+#'     excluding the digestive tract (g ww). Calculated by adding liver mass
+#'     to the recorded eviscerated mass when the liver was weighed separately,
+#'     or by retaining the recorded eviscerated mass otherwise.
+#'     NA when the recorded eviscerated mass is missing.}
 #'
-#'   \item{otholith}{Character. Original indicator field containing
-#'     "x" or missing values. Its precise meaning should be checked
-#'     against the source metadata.}
+#'   \item{observations}{Character. Optional field and
+#'     laboratory notes concerning specimen condition,
+#'     dissection, mass measurement and subsequent
+#'     data-quality decisions.}
+#'
+#'   \item{otolith}{Character. "stored" indicates that
+#'     otoliths were collected and preserved but were
+#'     not analysed within the CHOPIN or CAPES+ projects.
+#'     "not collected" indicates that otoliths were not
+#'     collected during dissection.}
+#'
 #'   \item{source_sheet}{Excel worksheet.}
 #'   \item{source_row}{Excel row number.}
 #' }
 #'
-#' @source CHOPIN programme, Seine estuary, France.
-#' Juvenile common sole sampling and individual biometric records, 2017.
+#' @source CHOPIN, CAPES+ and P2000 sampling programmes,
+#' Seine estuary, France. Juvenile common sole sampling
+#' and individual biometric records, 2017.
 #'
 #' @md
 #' @docType data
@@ -482,9 +511,6 @@ NULL
 
 
 # 6-data_formatting_stomach_content.R -------------------------------------
-
-
-
 
 
 #' Taxonomic classification of prey identified in common sole
@@ -611,33 +637,74 @@ NULL
 
 #' Long-format contaminant concentrations
 #'
-#' @description One row per matrix, sample_TAG, sample_type and compound. The expected panels are 54 compounds in
-#' sediments and 52 in biological samples. Zeros are source censoring codes, not measured concentrations.
-#' Positive concentrations below reference LOQs are retained and flagged; this is not a sample-specific laboratory qualifier. No numerical substitution
-#' or conversion is performed.
+#' @description
+#' One row per matrix, sample_TAG, sample_type and compound.
+#' The expected panels are 54 compounds in sediments and 52
+#' in biological samples.
+#' Zeros are source censoring codes indicating concentrations
+#' below their applicable limits of quantification (LOQs),
+#' not measured zero concentrations.
+#' All left-censored observations have an associated numerical LOQ.
+#' Positive concentrations below reference LOQs are retained
+#' and flagged; this flag is not necessarily a sample-specific
+#' laboratory qualifier.
+#' No numerical substitution or conversion is performed.
 #' @format A data frame with the following variables:
 #' \describe{
 #'   \item{matrix}{Analytical compartment (sediment, benthos or sole).}
 #'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-#'   \item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
+#'   \item{sample_type}{Analytical sampling unit:
+#'     sediment, pool, whole body, rest, liver or gonads.
+#'     For sole, whole body refers to an eviscerated individual fish and rest
+#'     refers to the eviscerated body excluding liver and gonads.
+#'     Detailed sole sample preparation is provided in soles_samples.}
 #'   \item{compound}{Chemical identifier linked to contam_info$chemical.}
 #'   \item{family}{Contaminant family: PCB, HBCDD or PFAS.}
 #'   \item{sub_family}{Chemical subclass where available.}
 #'   \item{unit}{Concentration and LOQ unit, ng_gdw (ng/g dry weight).}
-#'   \item{reported_value}{Unchanged source numerical entry; 0 source censoring code, NA for missing/unavailable result.}
+#'   \item{reported_value}{Unchanged source numerical entry.
+#'   Zero indicates a concentration below its applicable LOQ;
+#'   NA indicates a missing or unavailable measurement.}
 #'   \item{concentration}{Quantified or estimated positive concentration; NA for censored or missing results.}
-#'   \item{censored}{TRUE if source value is zero, FALSE if positive, NA if missing.}
+#'   \item{censored}{TRUE for observations below their applicable
+#'   LOQ and coded as zero in the source workbook, FALSE for
+#'   positive source values, and NA for missing measurements.}
 #'   \item{estimated}{Logical flag for a positive concentration below the reference LOQ. TRUE for positive
 #'   concentrations identified below the reference LOQ, FALSE for other positive or left-censored observations, and NA
 #'   when the estimation status is unknown or the measurement is missing. Quantified status may be
 #'   established independently of numerical LOQ availability.}
-#'   \item{loq}{Numerical limit of quantification in ng/g dry weight. Compound- and matrix-specific reference
-#'   LOQs or sample-specific analytical LOQs are provided when available. Missing LOQs may occur for concentrations
-#'   confirmed to be above their analytical LOQ.}
-#'   \item{loq_source}{Worksheet from which LOQ was obtained; NA if unavailable.}
+#'   \item{loq}{Numerical limit of quantification in ng/g dry weight.
+#'   For left-censored observations, this value is the applicable
+#'   censoring threshold. Compound- and matrix-specific LOQs
+#'   are used for PFAS and sediment HBCDD observations.
+#'   Sample-specific LOQs are used for censored biological HBCDD
+#'   observations. Missing numerical LOQs may occur for positive
+#'   concentrations confirmed to be above their analytical LOQ.}
+#'   \item{loq_source}{Worksheet supplying the numerical LOQ
+#'   and, for left-censored observations, the corresponding
+#'   censoring threshold; NA if unavailable.}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
 #' }
+#' @details
+#' The data producers confirmed that source zeros for PFAS
+#' and HBCDD represent concentrations below their applicable
+#' LOQs. All left-censored observations have finite and
+#' strictly positive censoring thresholds.
+#'
+#' No PCB observations are left-censored in the source database.
+#' PCB reference LOQs correspond to the upper bounds of the
+#' laboratory-reported LOQ ranges.
+#'
+#' Positive concentrations flagged below reference LOQs are
+#' retained as numerical observations and are not automatically
+#' treated as left-censored.
+#'
+#' Observation-specific limits of detection are not available.
+#'
+#' @seealso \code{\link{contam_info}},
+#' \code{\link{hbcdd_loq}},
+#' \code{\link{substitute_censored}}
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "contaminant_concentrations"
@@ -657,13 +724,18 @@ NULL
 #'   \item{lon}{Recorded longitude (source notation).}
 #'   \item{date}{Sampling date (as imported by readxl).}
 #'   \item{hour}{Recorded sampling time (as imported by readxl).}
-#'   \item{Corg_percent}{Organic carbon mass percentage on dry weight.}
-#'   \item{N_percent}{Nitrogen mass percentage on dry weight.}
-#'   \item{Corg_ng_g}{Source organic carbon concentration field. Its values equal Corg_percent multiplied by 10, consistent with mg/g rather than ng/g. The original name is retained pending unit confirmation; use Corg_percent for conversions.}
-#'   \item{Norg_mg_g}{Organic nitrogen mass concentration as named in source (mg/g).}
-#'   \item{Corg_mol}{Source molar organic carbon field; exact basis requires confirmation.}
-#'   \item{Norg_mol}{Source molar organic nitrogen field; exact basis requires confirmation.}
-#'   \item{C_over_N_mol}{Molar carbon-to-nitrogen ratio.}
+#'   \item{Corg_percent}{Numeric. Organic carbon mass percentage relative to sediment dry mass.}
+#'   \item{N_percent}{Numeric. Nitrogen mass percentage
+#'     relative to sediment dry mass.}
+#'   \item{Corg_mg_g}{Numeric. Organic carbon mass concentration (mg/g dw), calculated as
+#'     Corg_percent multiplied by 10.}
+#'   \item{Norg_mg_g}{Numeric. Nitrogen mass concentration (mg/g dw), calculated as N_percent multiplied by 10.}
+#'   \item{Corg_mol_g}{Numeric. Organic carbon molar
+#'     concentration (mol/g dw), calculated from Corg_mg_g using a molar mass of 12 g/mol.}
+#'   \item{Norg_mol_g}{Numeric. Nitrogen molar concentration (mol/g dw), calculated from Norg_mg_g using
+#'     a molar mass of 14 g/mol.}
+#'   \item{C_over_N_mol}{Numeric. Molar carbon-to-nitrogen ratio (mol/mol), calculated as Corg_mol_g
+#'     divided by Norg_mol_g.}
 #'   \item{0-63}{Source grain-size class (0-63 µm), percentage.}
 #'   \item{63_125}{Source grain-size class (63–125 µm), percentage.}
 #'   \item{125_250}{Source grain-size class (125–250 µm), percentage.}
@@ -681,6 +753,18 @@ NULL
 #'   \item{matrix}{Analytical compartment (sediment, benthos or sole).}
 #'   \item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
 #' }
+#' @details
+#' **Carbon and nitrogen concentrations:**
+#'
+#' Mass and molar concentrations of carbon and nitrogen
+#' are derived from the recorded elemental mass percentages.
+#' These derived variables retain the calculations performed
+#' in the original source workbook, using molar masses
+#' of 12 g/mol for carbon and 14 g/mol for nitrogen.
+#'
+#' The original numerical values are retained without
+#' recalculation. Organic carbon normalisation of
+#' contaminant concentrations uses Corg_percent.
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "sediment_samples"
@@ -717,7 +801,65 @@ NULL
 
 #' Common sole sampling and biological metadata
 #'
-#' @description 74 sampling units: 16 G0 pools, 25 G1 whole-body samples, and 33 G2 tissue samples from 11 fish. G0 source mass is a mean individual mass, not pool mass. No contaminant burdens or organosomatic indices are inferred. Join using the three-column sample key.
+#' @description
+#' Sampling and biological metadata for 74 analytical units:
+#' 16 G0 pools of eviscerated fish, 25 individually
+#' analysed eviscerated G1 fish, and 33 tissue samples
+#' from 11 G2 females.
+#'
+#' The digestive tract was excluded from the biological
+#' material prepared for chemical analysis in all age classes.
+#' G0 and G1 preparations included the liver, whereas
+#' G2 liver, gonads and the remaining eviscerated body
+#' were analysed separately.
+#'
+#' Measured biometric masses and reconstructed eviscerated
+#' wet masses are distinguished.
+#' Join to contaminant_concentrations using matrix,
+#' sample_TAG and sample_type.
+#' @details
+#'
+#' **G0 pooled samples:**
+#'
+#' Source mean individual wet mass and the sum of recorded
+#' individual wet masses describe fish before dissection.
+#'
+#' Individual eviscerated wet masses including the liver
+#' are harmonised according to whether the liver was
+#' weighed separately or included in the recorded
+#' eviscerated fish mass.
+#'
+#' Pool-level eviscerated wet mass is reconstructed only
+#' when harmonised eviscerated wet masses are available
+#' for all individuals assigned to the pool.
+#'
+#' **G1 individual samples:**
+#'
+#' The sample_type label "whole body" refers to an
+#' eviscerated individual homogenate rather than an
+#' intact whole fish. Recorded total wet mass is
+#' retained as provided in the source workbook.
+#'
+#' **G2 tissue samples:**
+#'
+#' All G2 fish are females. Liver, gonads and the remaining
+#' eviscerated body were analysed separately.
+#' Concentrations for the remaining body (rest) were
+#' measured directly.
+#'
+#' Individual eviscerated wet mass is reconstructed as
+#' the sum of the three recorded tissue wet masses.
+#' This individual-level mass is repeated across the
+#' three corresponding analytical tissue records.
+#'
+#' Limited tissue availability prevented complete
+#' contaminant analysis in some liver and gonad samples.
+#' Missing measurements are retained as missing values.
+#'
+#' Reconstructed wet masses do not represent measured
+#' homogenate masses or analytical extraction masses.
+#' No reconstructed whole-body contaminant concentration,
+#' contaminant burden or organosomatic index is provided.
 #' @format A data frame with the following variables:
 #' \describe{
 #'   \item{year}{Sampling year.}
@@ -727,19 +869,24 @@ NULL
 #'   \item{species}{Harmonized taxonomic identifier.}
 #'   \item{class}{Sole age class (G0, G1, G2).}
 #'   \item{cohort}{Birth cohort year.}
-#'   \item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
+#'   \item{sample_type}{Analytical sampling unit: pool, whole body, rest, liver or gonads.
+#'     The whole body label refers to an eviscerated individual fish. Rest refers to the eviscerated
+#'     body excluding the liver and gonads.}
 #'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-#'   \item{sex}{Recorded sex code.}
+#'   \item{sex}{Recorded sex code. All G2 individuals are females (F).}
 #'   \item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
 #'   \item{length_TL_cm_sd}{Standard deviation of individual total lengths in G0 pools (cm).}
 #'   \item{length_SL_cm}{Standard length (cm; pool mean where applicable).}
-#'   \item{mass_tot_gww}{Total wet mass of an individual fish (g); NA for G0 pooled samples and where unavailable.}
+#'   \item{mass_tot_gww}{Recorded total wet mass of an individual fish (g ww);
+#'     NA for G0 pools and where unavailable. This field is distinct
+#'     from reconstructed eviscerated wet mass.}
 #'   \item{mass_tot_gww_sd}{Source standard deviation of individual wet masses (g), where available.}
 #'   \item{dry_content_percent}{Dry mass as a percentage of wet mass.}
 #'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
 #'   \item{delta13C}{Carbon stable isotope signature (per mille).}
 #'   \item{delta15N}{Nitrogen stable isotope signature (per mille).}
-#'   \item{mass_tissue_gww}{Measured tissue wet mass (g).}
+#'   \item{mass_tissue_gww}{Measured wet mass of the
+#'     corresponding G2 tissue compartment (g ww).}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
 #'   \item{matrix}{Analytical compartment (sediment, benthos or sole).}
@@ -750,8 +897,32 @@ NULL
 #'   \item{feeding_mode}{Functional feeding mode.}
 #'   \item{mobility}{Functional mobility category.}
 #'   \item{n_fish}{Number of individual records assigned to a G0 pool.}
-#'   \item{mass_sum_fish_gww}{Sum of wet masses of the individuals listed in the G0 biometric worksheet (g); not a measured extracted mass.}
+#'   \item{mass_sum_fish_gww}{Sum of recorded individual wet masses before
+#'     for a G0 pool (g ww); not the measured homogenate or extraction mass.}
 #'   \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
+#'   \item{sample_preparation}{Character. Description
+#'     of the biological material prepared for chemical
+#'     analysis, including evisceration, pooling and
+#'     tissue separation where applicable.}
+#'
+#'   \item{n_fish_eviscerated_mass}{Number of individuals
+#'     within a G0 pool with available reconstructed
+#'     eviscerated wet mass including the liver.}
+#'
+#'   \item{eviscerated_mass_completeness}{Proportion of
+#'     individuals in a G0 pool for which eviscerated
+#'     wet mass can be reconstructed (0 to 1).}
+#'
+#'   \item{mass_pool_eviscerated_gww}{Reconstructed G0
+#'     pool wet mass excluding the digestive tract but
+#'     including the liver (g ww). NA when any required
+#'     individual component mass is missing.}
+#'
+#'   \item{mass_G2_eviscerated_gww}{Reconstructed individual
+#'     G2 eviscerated wet mass (g ww), calculated as the
+#'     sum of liver, gonad and remaining body wet masses.
+#'     Repeated across the three tissue records of each
+#'     individual.}
 #' }
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
@@ -759,7 +930,17 @@ NULL
 
 #' Contaminant characteristics and analytical thresholds
 #'
-#' @description Reference LOQs are not necessarily individual analytical limits. No LOQ is invented. HBCDD biota LOQs are taken from INFO_LOQ_HBCDD_biota.
+#' @description
+#' Chemical characteristics and compound- and matrix-specific
+#' limits of quantification (LOQs).
+#' For PFAS and sediment HBCDD, the reported LOQs are the
+#' applicable thresholds for left-censored observations.
+#' PCB reference LOQs correspond to the upper bounds of
+#' laboratory-reported LOQ ranges.
+#' Reference LOQs are not necessarily individual analytical
+#' limits for positive concentration records.
+#' Sample-specific biological HBCDD LOQs are distributed
+#' separately in the hbcdd_loq dataset.
 #' @format A data frame with the following variables:
 #' \describe{
 #'   \item{chemical}{Chemical identifier (unique).}
@@ -778,10 +959,26 @@ NULL
 
 #' Carbon and nitrogen stable isotope records
 #'
-#' @description Records from CAPES and CHOPIN are concatenated without implicit joins or deduplication. CHOPIN records are retained if either isotope is available. The source worksheet and row uniquely identify each observation. Two repeated CAPES identifiers have conflicting metadata and are retained for laboratory/source review.
+#' @description
+#' Carbon and nitrogen stable isotope records for benthic
+#' organisms and common sole sampled within the CAPES
+#' and CHOPIN projects in the Seine estuary.
+#'
+#' Stable isotope analyses of biological samples from
+#' both projects were conducted within the CAPES project
+#' during the same analytical period.
+#'
+#' The dataset combines the dedicated CAPES isotope
+#' worksheets with CHOPIN biological samples for which
+#' at least one stable isotope signature is available.
+#'
+#' Sediment stable isotope measurements are not included.
 #' @format A data frame with the following variables:
 #' \describe{
-#'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
+#'   \item{sample_TAG}{Character. Original sample identifier
+#'     within the corresponding study programme.
+#'     This identifier should not be used alone as a
+#'     universal key across datasets.}
 #'   \item{species}{Harmonized taxonomic identifier.}
 #'   \item{season}{Harmonized sampling season (spring/autumn where applicable).}
 #'   \item{zone}{Sampling sector.}
@@ -793,13 +990,26 @@ NULL
 #'   \item{N_percent}{Nitrogen mass percentage on dry weight.}
 #'   \item{class}{Sole age class (G0, G1, G2).}
 #'   \item{stade}{Recorded developmental stage.}
-#'   \item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
+#'   \item{length_TL_cm}{Harmonised total length in cm.
+#'   CAPES sole lengths were converted from mm to cm.
+#'   CHOPIN lengths were already expressed in cm and may
+#'   represent a mean individual length for G0 pools.}
+#'   \item{length_TL_source}{Original numerical total length
+#'   as recorded in the source workbook, before unit
+#'   harmonisation.}
+#'   \item{length_TL_source_unit}{Original unit of total length
+#'   (mm for CAPES and cm for CHOPIN).
+#'   NA when length information is unavailable.}
 #'   \item{lon}{Recorded longitude (source notation).}
 #'   \item{lat}{Recorded latitude (source notation).}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
-#'   \item{source}{Study programme (CAPES or CHOPIN).}
-#'   \item{matrix}{Analytical compartment (sediment, benthos or sole).}
+#'   \item{source}{Character. Sampling programme from
+#'     which the biological sample originated (CAPES
+#'     or CHOPIN). Stable isotope analyses for both
+#'     sources were conducted within the CAPES project.}
+#'   \item{matrix}{Character. Biological matrix:
+#'     benthos or sole.}
 #'   \item{species_raw}{Taxonomic identifier as provided in the source workbook.}
 #'   \item{labels}{Display label for species.}
 #'   \item{taxa}{Broad taxonomic group.}
@@ -808,13 +1018,57 @@ NULL
 #'   \item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
 #'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
 #' }
+#' @details
+#' Total lengths recorded in the CAPES sole worksheet were
+#' expressed in millimetres and have been converted to
+#' centimetres to ensure consistency with CHOPIN biometric
+#' measurements.
+#'
+#' Original numerical values and their associated units
+#' are retained for traceability. The length_TL_cm variable
+#' should be used for analyses requiring harmonised total
+#' lengths.
+#'
+#' **Sample identification and traceability:**
+#'
+#' Each observation is traceable to its source worksheet
+#' and row number in the corresponding version of the
+#' source workbook.
+#'
+#' Sample identifiers should be interpreted in combination
+#' with the study programme and biological matrix.
+#' Isotope records do not necessarily correspond to
+#' samples analysed for contaminants.
+#'
+#' **Analytical origin:**
+#'
+#' Stable isotope measurements of CAPES and CHOPIN
+#' biological samples were performed within the CAPES
+#' project during the same analytical period.
+#' The source variable distinguishes sample origin
+#' rather than analytical programme.
+#'
+#' Original stable isotope signatures are retained
+#' without numerical correction.
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "isotopes"
 
 #' Common sole digestive-tract observations
 #'
-#' @description All 3,373 source records from 568 fish are retained, including non-prey and unidentified items. Filter eligible_prey for the historical prey-only selection (2,373 records, 552 fish); fish-level measurements are repeated across prey observations. Source worksheet and row identify individual records. N_stomach, N_gut and N_tract may contain counts or semiquantitative codes, not biomass. The source values are retained without arbitrary numeric conversion.
+#' @description
+#' Digestive tract observations from 568 individual common
+#' sole, including prey, waste, parasites and empty
+#' digestive tracts.
+#'
+#' All source observations are retained. The eligible_prey
+#' variable reproduces the historical prey selection used
+#' for diet reconstruction.
+#'
+#' Fish-level biometric measurements are repeated across
+#' digestive tract observations. Source worksheet and row
+#' number identify individual observation records.
+#'
 #' @format A data frame with the following variables:
 #' \describe{
 #'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
@@ -834,30 +1088,102 @@ NULL
 #'   \item{mass_gut_content_g}{Numeric. Mass of the gut contents, expressed in grams.}
 #'   \item{observations_tutorial}{Character. Additional observations recorded during the examination
 #'   of the digestive tract.}
-#'   \item{species}{Taxonomic identifier or item label as recorded in the source workbook.}
-#'   \item{status}{Character. Status assigned to the identified item, used to
-#'   distinguish prey from other recorded material.}
-#'   \item{N_stomach}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
-#'   \item{degradation_stage_stomach}{Degradation stage of the prey material found in the stomach.}
-#'   \item{N_gut}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
-#'   \item{degradation_stage_gut}{Degradation stage of the prey material found in the gut.}
-#'   \item{N_tract}{Source count or semiquantitative observation code; retained as recorded, not necessarily numeric.}
+#'   \item{species}{Character. Taxonomic identifier or item label recorded
+#'   during digestive tract examination. Ponte_nd denotes fish eggs of
+#'   undetermined species.}
+#'   \item{status}{Character. Classification of the recorded observation as
+#'   prey, waste, parasite or empty. Empty denotes an empty digestive tract.}
+#'   \item{N_stomach}{Number of individuals of the recorded taxon in the
+#'   stomach. The code "+" indicates the presence of waste material without a
+#'   numerical count.}
+#'   \item{degradation_stage_stomach}{Observer-assessed
+#'     degradation stage of prey material in the stomach.
+#'     See Details for score definitions.}
+#'   \item{N_gut}{Number of individuals of the recorded taxon in the intestine.
+#'   The code "+" indicates the presence of waste material without a numerical count.}
+#'   \item{degradation_stage_gut}{Observer-assessed
+#'     degradation stage of prey material in the intestine.
+#'     See Details for score definitions.}
+#'   \item{N_tract}{Total number of individuals of the
+#'     recorded taxon in the digestive tract, calculated as the sum of stomach
+#'     and intestinal counts when numerical counts are available.}
 #'   \item{observations}{Character. Optional field and laboratory notes
 #'   concerning specimen condition, dissection or mass measurement.}
 #'   \item{length_TL_cm}{Individual total length (cm).}
 #'   \item{length_SL_cm}{Individual standard length (cm).}
 #'   \item{mass_tot_gww}{Total wet mass of the individual fish (g), repeated across observations.}
-#'   \item{mass_liver_mgww}{Numeric. Liver wet mass, expressed in milligrams wet weight
-#'   (mg ww).}
-#'   \item{mass_tractus_mgww}{Numeric. Digestive tract wet mass, expressed in milligrams
-#'   wet weight (mg ww).}
-#'   \item{mass_gonads_gww}{Numeric. Gonad wet mass, expressed in grams wet weight
-#'   (g ww).}
-#'   \item{mass_eviscerated_mgww}{Original source field; refer to workbook INFO_BDD and confirm units before quantitative reuse.}
+#'   \item{mass_liver_gww}{Numeric. Liver wet mass, expressed in grams of wet weight (g ww).}
+#'   \item{mass_tractus_gww}{Numeric. Digestive tract wet mass, expressed in grams of wet weight (g ww).}
+#'   \item{mass_gonads_gww}{Numeric. Gonad wet mass, expressed in grams wet weight (g ww).}
+#'   \item{mass_eviscerated_gww}{Numeric. Eviscerated fish wet mass, expressed in grams of wet weight (g ww).}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
-#'   \item{eligible_prey}{TRUE for records with status prey and a non-missing species other than Ponte_nd; reproduces the historical filtering criterion.}
+#'   \item{eligible_prey}{Logical. TRUE for observations
+#'     classified as prey with a non-missing taxonomic
+#'     identifier other than Ponte_nd.
+#'     Reproduces the historical selection used for
+#'     diet reconstruction.}
 #' }
+#' @details
+#'
+#' **Digestive tract observation categories:**
+#'
+#' Recorded observations distinguish prey, waste, parasites
+#' and empty digestive tracts.
+#'
+#' Waste includes non-prey material such as plastic,
+#' threads and other debris. The presence of waste
+#' material may be indicated by the code "+" rather
+#' than a numerical count.
+#'
+#' **Prey abundance:**
+#'
+#' Prey counts were recorded separately for the stomach
+#' and intestine. Total digestive tract abundance
+#' corresponds to the sum of these two counts.
+#'
+#' Non-numerical presence codes are retained without
+#' numerical substitution.
+#'
+#' **Prey degradation stages:**
+#'
+#' Prey degradation was assessed visually using a
+#' semiquantitative ordinal scale based on the
+#' observer's experience:
+#'
+#' - 1: slightly degraded;
+#' - 2: moderately degraded;
+#' - 3: highly degraded;
+#' - 4: unidentifiable material (not observed in the dataset).
+#'
+#' Combined degradation scores indicate heterogeneous
+#' degradation stages among prey items of the same
+#' recorded taxon.
+#'
+#' Degradation scores represent qualitative assessments
+#' rather than quantitative measurements of digestion.
+#' They are not applicable to non-degradable waste.
+#'
+#' **Prey selection:**
+#'
+#' All digestive tract observations are retained,
+#' including records from fish with empty digestive tracts.
+#'
+#' The eligible_prey variable reproduces the historical
+#' selection used for diet reconstruction.
+#' Waste, parasites, empty digestive tracts and fish eggs
+#' of undetermined species (Ponte_nd) are excluded from
+#' this selection.
+#'
+#' Fish eggs remain classified as prey in the original
+#' status variable and may be included in alternative
+#' dietary analyses.
+#'
+#' The complete dataset should be used for analyses
+#' requiring all examined individuals, such as digestive
+#' tract vacuity or occurrence frequencies relative to
+#' the total number of fish examined.
+#'
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "soles_stomach"
@@ -881,12 +1207,17 @@ NULL
 #'   \item{source_row}{Source Excel row number.}
 #' }
 #' @details
-#' Numerical LOQs are provided only for left-censored
-#' HBCDD observations in biological samples.
-#' All positive biological HBCDD concentrations were
-#' confirmed to be above their respective analytical LOQs.
-#' The same sample-specific LOQs are incorporated into
-#' the contaminant_concentrations dataset.
+#' Individual numerical LOQs are available for all 125
+#' left-censored HBCDD observations in biological samples.
+#' These values represent the applicable censoring thresholds
+#' for the corresponding analytical observations.
+#'
+#' All positive biological HBCDD concentrations were confirmed
+#' to be above their respective analytical LOQs, although their
+#' numerical thresholds were not available.
+#'
+#' The sample-specific censoring thresholds are also incorporated
+#' into the contaminant_concentrations dataset.
 #'
 #' @source CHOPIN_general_DB.xlsx, INFO_LOQ_HBCDD_biota.
 #' @seealso \code{\link{contaminant_concentrations}}

@@ -1,5 +1,5 @@
 ---
-title: "Supplementary Information - An integrated dataset of organohalogenated contaminants and trophic interactions in the Seine estuary common sole nursery"
+title: "Supplementary Information - Organohalogenated contaminants and trophic data from the Seine estuary common sole nursery"
 documentclass: article
 link-citations: yes
 author:
@@ -120,7 +120,7 @@ si_table_caption <- function(ft) {
 }
 ```
 
-## Stable isotope measurements
+## Stable isotope analysis of biological samples
 
 Sample preparation and analytical protocols were previously published (@lauzent_etude_2017) and are summarized below. 
 
@@ -185,9 +185,9 @@ Trace amounts of several compounds were occasionally detected in instrumental bl
 
 Method performance in biota was assessed using the spiked sole PFC no. 20 control sample (15 replicates per compound). Compound-specific results are provided in Table \@ref(tab:tab-PFAS-biota-repeatability) while accuracy, assessed using replicates (n = 13) of SRM 1947 (Lake Michigan Fish Tissue), is reported in Table \@ref(tab:tab-PFAS-biota-accuracy). 
 
-PFBA was not detected in any of the analysed environmental samples. Its analytical results are retained in the distributed dataset for completeness, although this compound was not considered in the interpretation of contamination patterns.
+PFBA exhibited particularly poor analytical performance in fortified biological control samples, with a reported mean recovery of −45 ± 217%. This result indicates substantial uncertainty in recovery estimation. Together with the relatively high biota LOQ, these limitations preclude reliable interpretation of PFBA non-detections in biological samples. The corresponding quality-control results and censored analytical records are nevertheless retained for transparency.
 
-```{r, tab.id="tab-PFAS-biota-repeatability", tab.cap="Recovery (%) and repeatability of the experimental PFAS analysis protocol for biota assessed using spiked fish tissue (n = 15, spiked sole PFC no. 20)."}
+```{r, tab.id="tab-PFAS-biota-repeatability", tab.cap="Recovery (%) of PFAS in fortified biological control samples (sole PFC no. 20, n = 15)."}
 PFAS_biota_repeatability <- tribble(
   ~ "Sub-family", ~ "Compound", ~ "Mean (± sd)", ~ "Median (min - max)",
   "PFCA", "PFBA", "-45 (± 217)", "60 (-522 - 118)",
@@ -312,7 +312,11 @@ flextable(PFAS_sediment_rep_accu) |>
 
 #### PFAS limits of quantification
 
-The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table \@ref(tab:tab-PFAS-limits-biota) for biota and Table \@ref(tab:tab-PFAS-limits-sediment) for sediments. 
+The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table \@ref(tab:tab-PFAS-limits-biota) for biota and Table \@ref(tab:tab-PFAS-limits-sediment) for sediments.
+
+The sediment LOQs for MeFOSAA, 4:2-FTSA and 10:2-FTSA are reported using their non-rounded values to preserve numerical accuracy and avoid reporting zero-valued quantification limits. These values were derived from the corresponding non-rounded detection limits using the laboratory-specific LOQ calculation procedure.
+
+For both sediment and biological matrices, PFAS observations coded as zero in the source database correspond to concentrations below the applicable LOQs. The matrix-specific LOQs reported in these tables are used as censoring thresholds in the distributed concentration dataset. Missing analytical results are distinguished from left-censored observations and are not assigned a numerical concentration.
 
 ```{r tab.id="tab-PFAS-limits-biota", tab.cap="Instrumental limits of quantification (mean ± standard deviation, median and range, expressed in pg injected) and matrix-specific limits of quantification (LOQs, expressed in ng g⁻¹ dry weight) for PFAS in biological samples. For compounds detected in procedural blanks (PB), the experimentally determined LOQ was retained. For compounds not detected in procedural blanks, the LOQ was defined as three times the limit of detection (LOD). The reported PFOS LOQ was assigned to both linear and branched PFOS isomers in the distributed dataset."}
 PFAS_limits_biota <- tribble(
@@ -487,6 +491,8 @@ flextable(PCB_limits) |>
   si_table_caption()
 ```
 
+Where PCB limits of quantification were reported as ranges rather than sample-specific values, the upper bounds of these ranges were retained as conservative reference LOQs in the distributed dataset. These reference values should not be interpreted as individually determined quantification thresholds.
+
 ```{r, tab.id="pcb-crm-recovery", tab.cap="Recovery rates (%) of PCB congeners in certified reference materials SRM 1941b (marine sediment) and SRM 2977 (mussel tissue), based on six replicate analyses."}
 PCB_CRM_recovery <- tribble(
   ~Congener, ~SRM1941b_mean, ~SRM1941b_median, ~SRM2977_mean, ~SRM2977_median,
@@ -530,6 +536,8 @@ flextable(PCB_CRM_recovery) |>
   si_table_caption()
 ```
 
+Recovery was calculated as the ratio of the measured concentration to the corresponding certified reference concentration, expressed as a percentage. Compound-specific recovery statistics were calculated only for congeners with available certified reference values.
+
 Only congeners with available certified reference values were included in the recovery assessment. Blank cells indicate congeners for which no certified reference value was available.
 
 #### HBCDD quality control and limits of quantification
@@ -547,11 +555,11 @@ Accuracy, expressed as deviation from assigned values determined using the in-ho
 
 **Limits of quantification.**
 
-Limits of quantification (LOQs) were determined using a signal-to-noise ratio of 3 for the least intense monitored ion, or as three times the mean blank value for contaminants detected in procedural blanks, following the analytical criterion described in Commission Regulation (EU) 2017/644 [@europeanCommission2017644].
+Limits of quantification (LOQs) were determined using a signal-to-noise ratio of 3 for the least intense monitored ion, applying an analytical criterion adapted from Commission Regulation (EU) 2017/644 [@europeanCommission2017644]. For compounds detected in procedural blanks, LOQs were determined as three times the mean blank value, according to the laboratory's analytical protocol. Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass.
 
 Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass. Median LOQs (n = 98) were 9.2, 4.7 and 14.7 pg g⁻¹ dw for α-, β- and γ-HBCDD, respectively.
 
-Unlike the matrix-specific reference LOQs used for sediment samples, individual LOQs were available for biological samples with left-censored HBCDD measurements. These thresholds are reported in Table \@ref(tab:hbcdd-biota-limits) and are distributed in the R package as the `hbcdd_loq` dataset. They are also incorporated into the `contaminant_concentrations` dataset to facilitate the statistical treatment of left-censored observations.
+For biological HBCDD measurements, observations coded as zero in the source database correspond to concentrations below their respective sample-specific LOQs. The distributed dataset provides sample- and diastereoisomer-specific LOQs for 125 left-censored HBCDD observations in biological samples. This number refers to individual analytical records rather than independent biological samples. Individual numerical LOQs are not available in the distributed dataset for positive biological HBCDD concentrations. These thresholds are distributed in the R package as the `hbcdd_loq` dataset and are incorporated into the `contaminant_concentrations` dataset as the corresponding censoring thresholds.
 
 All positive HBCDD concentrations reported for biological samples were confirmed to be above their respective sample-specific LOQs. Numerical LOQs for these quantified observations were not available in the source dataset.
 
@@ -614,6 +622,8 @@ Method performance was assessed using spiked Fontainebleau sand (n = 6) and a sp
 
 Isomer-specific mean recoveries, standard deviations, medians and ranges are presented in Table \@ref(tab:hbcdd-sediment-recovery).
 
+Recovery was dependent on both the HBCDD diastereoisomer and the control material. In fortified environmental sediment, γ-HBCDD showed particularly high and variable recovery compared with α- and β-HBCDD. These results indicate a potential matrix-related positive bias and should be considered when interpreting sediment concentrations.
+
 ```{r, tab.id="hbcdd-sediment-recovery", tab.cap="Recovery and repeatability of the analytical method for HBCDD diastereoisomers assessed using spiked Fontainebleau sand and a spiked environmental sediment sample (06FNproxR8). Values are expressed as percentages. Adapted from Gallien (2021), Table 20."}
 
 HBCDD_sediment_recovery <- tribble(
@@ -657,7 +667,7 @@ Instrumental limits of quantification, together with matrix-specific limits of d
 
 No HBCDD diastereoisomers were detected in instrumental or procedural blanks. The matrix-specific LOQs were approximately three times the corresponding LODs, with minor differences attributable to rounding.
 
-Sediment LOQs were 0.34, 0.85 and 0.43 ng g⁻¹ dw for α-, β- and γ-HBCDD, respectively. These isomer-specific values are recorded in the chemical metadata dataset (`contam_info`) and incorporated into the `contaminant_concentrations` dataset as reference LOQs for sediment samples.
+Sediment LOQs were 0.34, 0.85 and 0.43 ng g⁻¹ dw for α-, β- and γ-HBCDD, respectively. All sediment HBCDD observations coded as zero in the source database correspond to concentrations below these isomer-specific LOQs. These values are recorded in the chemical metadata dataset (`contam_info`) and incorporated into the `contaminant_concentrations` dataset as the applicable censoring thresholds.
 
 ```{r, tab.id="hbcdd-sediment-limits", tab.cap="Instrumental limits of quantification (pg injected), matrix-specific limits of detection and quantification (ng g⁻¹ dry weight), and detection in instrumental and procedural blanks for HBCDD diastereoisomers in sediment samples. Adapted from Gallien (2021), Table 21."}
 

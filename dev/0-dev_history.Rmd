@@ -59,12 +59,24 @@ Check R, Pandoc, and the installed fusen version. Use the actual tested environm
 Restart R (Ctrl + Shift + F10). Do not attach `chopin.data` before rebuilding. Edit flat files, and inflate the changed ones. The first inflation of `flat_build.Rmd` may ask to overwrite the supplied generated helper files: inspect the diff and accept only those expected files.
 
 ```{r, eval=FALSE}
-fusen::inflate(flat_file = "dev/flat_build.Rmd", vignette_name = NA,
-               check = FALSE, document = FALSE, overwrite = TRUE,
-               open_vignette = FALSE, clean = FALSE)
-fusen::inflate(flat_file = "dev/flat_utils.Rmd", vignette_name = NA,
-               check = FALSE, document = FALSE, overwrite = TRUE,
-               open_vignette = FALSE, clean = FALSE)
+fusen::inflate(
+  flat_file = "dev/flat_build.Rmd",
+  vignette_name = NA,
+  check = FALSE,
+  document = FALSE,
+  overwrite = TRUE,
+  open_vignette = FALSE,
+  clean = FALSE
+)
+fusen::inflate(
+  flat_file = "dev/flat_utils.Rmd",
+  vignette_name = NA,
+  check = FALSE,
+  document = FALSE,
+  overwrite = TRUE,
+  open_vignette = FALSE,
+  clean = FALSE
+)
 # Check registration; register manually maintained files if necessary.
 fusen::check_not_registered_files()
 # Once the list contains only intended manually maintained files:
