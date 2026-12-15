@@ -16,8 +16,6 @@ output:
 
 ## Associated scientific documentation
 
-## Associated scientific documentation
-
 The datasets distributed through `chopin.data` are described
 in an associated Data Descriptor and its Supplementary Information.
 
@@ -44,7 +42,7 @@ The dataset covers three contaminant families: polychlorinated biphenyls (PCBs),
 
 Sampling was conducted during three main campaigns (June 2017, October 2017 and October–November 2018), with coverage varying among compartments. The dataset includes juvenile sole from three age classes (G0, G1 and G2), pooled G0 samples, and tissue-specific measurements in G2 fish.
 
-The package is designed to support research on contaminant occurrence, accumulation and trophic exposure while preserving the original numerical observations and their analytical context. **It distributes source observations and supporting metadata, rather than a single analytical interpretation.** The companion research package [`chopin.BMF`](https://github.com/FlorenceMounier/chopin.BMF) uses these observations to investigate field-based predator-to-diet concentration ratios and methodological sensitivity.
+The package is designed to support research on contaminant occurrence, accumulation and trophic exposure while preserving the original numerical observations and their analytical context. **It distributes source observations and supporting metadata, rather than a single analytical interpretation.** 
 
 The repository also contains the complete data-preparation workflow and the source documents for the associated Data Descriptor and Supplementary Information (SI).
 
@@ -76,7 +74,7 @@ The datasets distributed through `chopin.data` originate primarily from two comp
 Previous scientific applications of CAPES data are described in:
 
 - Brind'Amour et al. (2021). [CAPES final research report](https://archimer.ifremer.fr/doc/00710/82164/).
-- Day (2020). [Fonctionnement et capacité trophique des nourriceries côtières et estuariennes : exemple de la Seine](https://halieutique.institut-agro.fr/files/fichiers/pdf/5988.pdf). PhD thesis.
+- Day (2020). [Fonctionnement et capacité trophique des nourriceries côtières et estuariennes : exemple de la Seine](https://theses.fr/2020AGROH115). PhD thesis.
 - Day et al. (2021). Contribution of Estuarine and Coastal Habitats Within Nursery to the Diets of Juvenile Fish in Spring and Autumn. *Estuaries and Coasts*, 44, 1100–1117. [DOI](https://doi.org/10.1007/s12237-020-00823-z).
 
 The package provides a harmonised data resource integrating complementary observations from both programmes. It does not constitute an exhaustive release of the original CAPES datasets.
@@ -517,16 +515,17 @@ The data support investigations of contamination across matrices, benthic organi
 
 Refer to the Data Descriptor and SI for detailed sampling design, analytical methods, QA/QC and the scope of the distributed data. Outstanding analytical and editorial questions should be resolved before archival release.
 
+Study-specific compound selection criteria, modelling assumptions, prey-mass estimates and trophic-transfer calculations belong to individual research workflows rather than the canonical dataset. Users are encouraged to document their analytical choices and record the exact version and Git commit of `chopin.data` used in their analyses.
+
 ## Open-format data and metadata
 
 The machine-readable variable dictionary is provided in `inst/extdata/data_dictionary.csv`. The `archive-data/` directory contains candidate UTF-8 CSV exports of all 29 R data objects, with a record inventory, missingness and coverage summaries. These are preparation files, not a published data deposit. Regenerate the exports from the current `.rda` objects using `Rscript data-raw/validation/export_archive.R` after any rebuild, and review the data-use licence and redistribution permissions before release. See `archive-data/README.md` for the format and missing-value conventions.
 
 ## Citation and availability
 
-The associated Data Descriptor and the companion BMF study are in preparation. Final bibliographic references, permanent archive DOI, exact release tag and data reuse terms should be added once established. For the development version, use `citation("chopin.data")` to retrieve package citation metadata and record the exact Git commit; the package citation does not replace the forthcoming data-paper citation.
+The associated Data Descriptor is currently in preparation. Final bibliographic references, permanent archive DOI, exact release tag and data reuse terms will be provided once established. For the development version, use `citation("chopin.data")` to retrieve package citation metadata and record the exact Git commit. The package citation does not replace the forthcoming Data Descriptor citation.
 
 - Data package: <https://github.com/FlorenceMounier/chopin.data>
-- Companion research package: <https://github.com/FlorenceMounier/chopin.BMF>
 - Data Descriptor and SI: [`manuscript/`](manuscript/)
 
 ## License, funding and contact

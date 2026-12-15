@@ -10,6 +10,26 @@
 MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE.md)
 <!-- badges: end -->
 
+## Associated scientific documentation
+
+The datasets distributed through `chopin.data` are described in an
+associated Data Descriptor and its Supplementary Information.
+
+| Document | Description | Download |
+|----|----|----|
+| **Data Descriptor** | Dataset description, sampling design, data processing, technical validation and usage notes. | [Word (.docx)](manuscript/CHOPIN_data_paper.docx?raw=true) |
+| **Supplementary Information** | Detailed analytical protocols, quality-control results and complementary tables. | [Word (.docx)](manuscript/CHOPIN_data_paper_SI.docx?raw=true) |
+
+> **Manuscript status — Pre-peer-review versions**
+>
+> These documents are working versions prepared for submission to
+> *Scientific Data*. They have not yet undergone peer review and may be
+> updated following editorial assessment and reviewer comments. They
+> should not be considered final published versions.
+>
+> Links to the final peer-reviewed publication and its Supplementary
+> Information will be provided upon publication.
+
 ## Overview
 
 `chopin.data` is an R data package providing **an integrated, documented
@@ -36,10 +56,7 @@ The package is designed to support research on contaminant occurrence,
 accumulation and trophic exposure while preserving the original
 numerical observations and their analytical context. **It distributes
 source observations and supporting metadata, rather than a single
-analytical interpretation.** The companion research package
-[`chopin.BMF`](https://github.com/FlorenceMounier/chopin.BMF) uses these
-observations to investigate field-based predator-to-diet concentration
-ratios and methodological sensitivity.
+analytical interpretation.**
 
 The repository also contains the complete data-preparation workflow and
 the source documents for the associated Data Descriptor and
@@ -85,8 +102,7 @@ Previous scientific applications of CAPES data are described in:
   report](https://archimer.ifremer.fr/doc/00710/82164/).
 - Day (2020). [Fonctionnement et capacité trophique des nourriceries
   côtières et estuariennes : exemple de la
-  Seine](https://halieutique.institut-agro.fr/files/fichiers/pdf/5988.pdf).
-  PhD thesis.
+  Seine](https://theses.fr/2020AGROH115). PhD thesis.
 - Day et al. (2021). Contribution of Estuarine and Coastal Habitats
   Within Nursery to the Diets of Juvenile Fish in Spring and Autumn.
   *Estuaries and Coasts*, 44, 1100–1117.
@@ -429,22 +445,6 @@ units removes previously calculated sums and profiles; recalculate them
 after either operation. Do not mix units, compound panels or
 substitution scenarios inadvertently.
 
-## Relationship with chopin.BMF
-
-The two repositories have complementary objectives:
-
-| Repository | Role |
-|:---|:---|
-| [`chopin.data`](https://github.com/FlorenceMounier/chopin.data) | Data curation, documented source observations, reference metadata, reproducible data preparation and general-purpose chemistry utilities. |
-| [`chopin.BMF`](https://github.com/FlorenceMounier/chopin.BMF) | Study-specific data selection, diet reconstruction, statistical treatment of censored data, field-based BMF estimation and methodological sensitivity analyses. |
-
-Study-specific exclusions (e.g. low detection frequencies), modelling
-assumptions, prey-mass estimates and trophic-transfer calculations
-belong to the analysis workflow, not the canonical data table. Record
-the exact `chopin.data` version and commit used by `chopin.BMF`.
-Compatibility with older BMF scripts using the former wide-format tables
-is not implied by this migration.
-
 ## Package development and maintenance
 
 ### Repository contents
@@ -748,6 +748,12 @@ analytical methods, QA/QC and the scope of the distributed data.
 Outstanding analytical and editorial questions should be resolved before
 archival release.
 
+Study-specific compound selection criteria, modelling assumptions,
+prey-mass estimates and trophic-transfer calculations belong to
+individual research workflows rather than the canonical dataset. Users
+are encouraged to document their analytical choices and record the exact
+version and Git commit of `chopin.data` used in their analyses.
+
 ## Open-format data and metadata
 
 The machine-readable variable dictionary is provided in
@@ -763,16 +769,14 @@ conventions.
 
 ## Citation and availability
 
-The associated Data Descriptor and the companion BMF study are in
-preparation. Final bibliographic references, permanent archive DOI,
-exact release tag and data reuse terms should be added once established.
-For the development version, use `citation("chopin.data")` to retrieve
-package citation metadata and record the exact Git commit; the package
-citation does not replace the forthcoming data-paper citation.
+The associated Data Descriptor is currently in preparation. Final
+bibliographic references, permanent archive DOI, exact release tag and
+data reuse terms will be provided once established. For the development
+version, use `citation("chopin.data")` to retrieve package citation
+metadata and record the exact Git commit. The package citation does not
+replace the forthcoming Data Descriptor citation.
 
 - Data package: <https://github.com/FlorenceMounier/chopin.data>
-- Companion research package:
-  <https://github.com/FlorenceMounier/chopin.BMF>
 - Data Descriptor and SI: [`manuscript/`](manuscript/)
 
 ## License, funding and contact
