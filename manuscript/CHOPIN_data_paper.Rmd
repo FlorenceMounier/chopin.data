@@ -133,7 +133,9 @@ The project integrated measurements from several environmental and biological co
 
 These observations provide several complementary perspectives on contaminant dynamics. Chemical concentrations can be used to characterize exposure and accumulation across compartments, while dietary information supports the investigation of trophic transfer. Tissue-specific measurements provide information on contaminant distribution within individual fish, and biological measurements allow associations between contaminant exposure and organism condition to be explored.
 
-The CHOPIN project generated chemical and biological observations previously used in project reporting [@labadieCHOPIN2020] and in investigations of organohalogenated contaminant dynamics in the Seine estuary [@gallienEtudeComparativeLecodynamique2021]. This Data Descriptor complements those works by documenting integrated sample-level data, harmonised identifiers, analytical censoring, individual HBCDD thresholds and reproducible preparation code. The present publication describes the data resources assembled from the CHOPIN and CAPES projects and distributed through a dedicated R package. Its purpose is to document their origin, structure, analytical scope, quality-control procedures and potential applications, rather than to test individual hypotheses regarding contaminant biomagnification or effects on fish populations.
+The CHOPIN project generated chemical and biological observations previously used in project reporting [@labadieCHOPIN2020] and in investigations of organohalogenated contaminant dynamics in the Seine estuary [@gallienEtudeComparativeLecodynamique2021]. Complementary trophic data originate from the CAPES project (*CApacité trophique des nourriceries de Poissons de l'Estuaire de Seine*), which investigated the trophic functioning and carrying capacity of juvenile fish nursery habitats. Stable isotope and dietary data generated within CAPES have previously contributed to the doctoral research of Louise Day [@day_fonctionnement_2020], the CAPES final research report [@brindamour_capes_2021], and investigations of the seasonal contribution of estuarine and coastal habitats to juvenile fish diets [@day_contribution_2021]. The CAPES project also contributed biological material to the CHOPIN research programme.
+
+The present Data Descriptor complements these previous studies by integrating chemical, biological and trophic observations from both research programmes into a harmonised and documented data resource. Its contribution lies in the provision of structured sample-level data, harmonised metadata, explicit analytical censoring conventions, available individual quantification thresholds, and reproducible data preparation workflows. The purpose of this publication is to document the origin, structure, analytical scope, quality and potential reuse of these datasets rather than to reassess previously investigated ecological hypotheses.
 
 The package brings together environmental, trophic, chemical and biological observations in a documented format, enabling researchers to access the different components of the dataset and combine them for further analyses.
 
@@ -238,6 +240,8 @@ Contaminant concentrations are distributed in `contaminant_concentrations`, and 
 
 ## Common sole stomach content and dietary composition
 
+Digestive tract observations originate from the CAPES project, within which dietary data were combined with stable isotope measurements to investigate juvenile fish feeding strategies and the trophic contribution of nursery habitats [@day_fonctionnement_2020; @brindamour_capes_2021; @day_contribution_2021]. The present data release provides the common sole digestive tract records available in the CHOPIN source database, including prey and non-prey observations, together with the corresponding biological metadata.
+
 To provide additional information on feeding ecology, digestive tract observations from the CAPES project are distributed in `soles_stomach`. All recorded items are retained, including those not classified as prey. The `eligible_prey` variable reproduces the historical selection of prey records (status = prey, excluding Ponte_nd). Analyses of particular age classes or seasons require explicit filtering.
 
 Stomach content data were obtained from the examination of juvenile common sole digestive tracts. Digestive tract contents were examined to identify prey consumed by juvenile common sole and characterize their relative contribution to the diet. Biometric and stomach content information was shared between the CAPES and CHOPIN projects to provide complementary information on the feeding ecology of juvenile sole and the identity of potential benthic prey. The `soles_stomach` dataset contains individual fish characteristics, identified prey taxa, prey counts and observations associated with prey identification. 
@@ -251,6 +255,8 @@ Digestive tract observations were available for 568 individual sole, of which 55
 ## Stable isotope measurements
 
 Carbon and nitrogen stable isotope signatures were measured in sediment, benthic organisms and common sole collected within the CAPES and CHOPIN projects in the Seine estuary. Stable isotope analyses of biological samples from both projects were conducted within the CAPES project during the same analytical period.
+
+The CAPES isotope records included in the present dataset originate from a broader research programme investigating trophic interactions, habitat use and nursery carrying capacity in the Seine estuary [@brindamour_capes_2021; @day_fonctionnement_2020]. Previous applications of CAPES stable isotope and dietary data include the assessment of seasonal habitat contributions to juvenile fish feeding [@day_contribution_2021]. The present data release focuses on sediment, benthic organisms and common sole in relation to the scientific objectives of CHOPIN and does not constitute a comprehensive release of all data collected within CAPES.
 
 The distributed dataset combines dedicated CAPES isotope records with measurements performed on CHOPIN sediment and biological samples. The original sampling programme is retained to ensure sample provenance and traceability. The isotope dataset comprises 100 CAPES benthic records and 174 CAPES sole records, together with 24 CHOPIN sediment records, eight CHOPIN benthic records and one CHOPIN sole record.
 
@@ -390,7 +396,7 @@ contaminant_concentrations |>
 
 The integrated dataset can support investigations of contaminant occurrence across environmental compartments, chemical accumulation in benthic organisms, trophic exposure of juvenile common sole and variation in contaminant distribution among fish tissues.
 
-The combination of stomach content and stable isotope information enables comparisons between observed diet composition and broader trophic patterns. Together with contaminant concentrations, these data can support the estimation of sediment-to-biota accumulation factors, biomagnification factors and trophic magnification factors, subject to the assumptions of each approach.
+The combination of stomach content and stable isotope information enables comparisons between observed diet composition and broader trophic patterns. Users interested in the broader ecological context, sampling design and previous trophic analyses of the CAPES project are encouraged to consult the original research report, doctoral thesis and associated scientific publications [@brindamour_capes_2021; @day_fonctionnement_2020; @day_contribution_2021]. The CAPES-derived records distributed here represent the subset available for integration with the CHOPIN dataset and should not be assumed to reproduce the complete datasets used in previous CAPES publications. Together with contaminant concentrations, these data can support the estimation of sediment-to-biota accumulation factors, biomagnification factors and trophic magnification factors, subject to the assumptions of each approach. 
 
 Tissue-specific measurements from G2 female sole provide opportunities to investigate contaminant partitioning among the liver, gonads and remaining eviscerated body. Reconstructed eviscerated wet masses may support further calculations of tissue mass fractions and contaminant burdens, provided that tissue-specific concentrations and appropriate mass-normalisation factors are available. Missing or left-censored concentration records should be explicitly accounted for in these calculations.
 
@@ -431,6 +437,8 @@ https://florencemounier.github.io/chopin.data/
 # Acknowledgements
 
 [To be completed with the participating institutions, laboratories, technical staff, funders and contributors to data collection and preparation.]
+
+We acknowledge the CAPES project consortium, coordinated by Anik Brind'Amour, for generating the complementary stable isotope and dietary data included in this data resource. We particularly thank the scientists and technical staff involved in sample collection, laboratory analyses and data management within the CAPES project.
 
 # Author Contributions
 

@@ -16,6 +16,8 @@ output:
 
 ## Associated scientific documentation
 
+## Associated scientific documentation
+
 The datasets distributed through `chopin.data` are described
 in an associated Data Descriptor and its Supplementary Information.
 
@@ -24,8 +26,15 @@ in an associated Data Descriptor and its Supplementary Information.
 | **Data Descriptor** | Dataset description, sampling design, data processing, technical validation and usage notes. | [Word (.docx)](manuscript/CHOPIN_data_paper.docx?raw=true) |
 | **Supplementary Information** | Detailed analytical protocols, quality-control results and complementary tables. | [Word (.docx)](manuscript/CHOPIN_data_paper_SI.docx?raw=true) |
 
-Both documents are currently working versions of the manuscript
-being prepared for submission to *Scientific Data*.
+> **Manuscript status — Pre-peer-review versions**
+>
+> These documents are working versions prepared for submission
+> to *Scientific Data*. They have not yet undergone peer review
+> and may be updated following editorial assessment and reviewer
+> comments. They should not be considered final published versions.
+>
+> Links to the final peer-reviewed publication and its
+> Supplementary Information will be provided upon publication.
 
 ## Overview
 

@@ -29,6 +29,13 @@ local({
   readr::write_csv(dplyr::bind_rows(inventory), file.path(root, 'inventory.csv'))
   readr::write_csv(dplyr::bind_rows(missing), file.path(root, 'missingness.csv'))
   stopifnot(file.copy('inst/extdata/data_dictionary.csv', file.path(root, 'data_dictionary.csv'), overwrite = TRUE))
+
+  # ---- Export related scientific publications ----
+  stopifnot(file.copy(
+    "inst/extdata/related_publications.csv",
+    file.path(root, "related_publications.csv"),
+    overwrite = TRUE
+  ))
   files <- sort(list.files(root, '[.]csv$', recursive = TRUE))
   hashes <- vapply(file.path(root, files), function(p) digest::digest(file = p, algo = 'sha256'), character(1))
   readr::write_tsv(tibble::tibble(path = files, sha256 = unname(hashes)), file.path(root, 'manifest.tsv'))

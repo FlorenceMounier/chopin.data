@@ -141,5 +141,38 @@ The complete dataset should be used for analyses
 requiring all examined individuals, such as digestive
 tract vacuity or occurrence frequencies relative to
 the total number of fish examined.
+
+\strong{Previous scientific applications:}
+
+Dietary observations collected within the CAPES
+project have previously contributed to investigations
+of juvenile fish feeding strategies and the trophic
+contribution of estuarine nursery habitats.
+
+The records distributed here represent the common
+sole subset available in the CHOPIN source workbook,
+rather than the complete CAPES dietary dataset.
+}
+\references{
+Brind'Amour, A., et al. (2021).
+CAPES: Capacité trophique des nourriceries de
+poissons de l'estuaire de Seine.
+Rapport de recherche du programme Seine-Aval 6.
+70 p.
+\url{https://archimer.ifremer.fr/doc/00710/82164/}
+
+Day, L. (2020).
+Fonctionnement et capacité trophique des nourriceries
+côtières et estuariennes : exemple de la Seine.
+PhD thesis, AGROCAMPUS OUEST.
+\url{https://halieutique.institut-agro.fr/files/fichiers/pdf/5988.pdf}
+
+Day, L., Brind'Amour, A., Cresson, P.,
+Chouquet, B., and Le Bris, H. (2021).
+Contribution of Estuarine and Coastal Habitats
+Within Nursery to the Diets of Juvenile Fish
+in Spring and Autumn.
+Estuaries and Coasts, 44, 1100-1117.
+\doi{10.1007/s12237-020-00823-z}
 }
 \keyword{datasets}

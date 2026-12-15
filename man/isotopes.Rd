@@ -131,5 +131,44 @@ without numerical correction. Sample tissue, lipid treatment
 and the CAPES sampling years should be verified before
 inter-programme comparisons. Two conflicting CAPES metadata
 records were resolved in the source workbook.
+
+\strong{Previous scientific applications:}
+
+Stable isotope data generated within the CAPES
+project have previously contributed to research
+on the trophic functioning and carrying capacity
+of juvenile fish nursery habitats in the Seine
+estuary.
+
+Previous scientific applications are described in
+Day (2020), Brind'Amour et al. (2021) and
+Day et al. (2021).
+
+The CAPES-derived records distributed in this
+dataset represent a subset of the original project
+data and do not constitute a comprehensive release
+of the CAPES isotope dataset.
+}
+\references{
+Brind'Amour, A., et al. (2021).
+CAPES: Capacité trophique des nourriceries de
+poissons de l'estuaire de Seine.
+Rapport de recherche du programme Seine-Aval 6.
+70 p.
+\url{https://archimer.ifremer.fr/doc/00710/82164/}
+
+Day, L. (2020).
+Fonctionnement et capacité trophique des nourriceries
+côtières et estuariennes : exemple de la Seine.
+PhD thesis, AGROCAMPUS OUEST.
+\url{https://halieutique.institut-agro.fr/files/fichiers/pdf/5988.pdf}
+
+Day, L., Brind'Amour, A., Cresson, P.,
+Chouquet, B., and Le Bris, H. (2021).
+Contribution of Estuarine and Coastal Habitats
+Within Nursery to the Diets of Juvenile Fish
+in Spring and Autumn.
+Estuaries and Coasts, 44, 1100-1117.
+\doi{10.1007/s12237-020-00823-z}
 }
 \keyword{datasets}
