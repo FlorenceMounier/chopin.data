@@ -63,6 +63,39 @@ flowchart LR
 The arrows show ecological relationships of interest, not demonstrated
 contaminant-transfer pathways or measured transfer efficiencies.
 
+### Research programmes and previous publications
+
+The datasets distributed through `chopin.data` originate primarily from
+two complementary research programmes supported by GIP Seine-Aval:
+
+**CHOPIN** investigated the occurrence and trophic transfer of
+historical and emerging organohalogenated contaminants in the Seine
+estuary common sole nursery, providing chemical concentrations and
+associated environmental and biological observations.
+
+**CAPES** (CApacité trophique des nourriceries de Poissons de l’Estuaire
+de Seine) investigated the trophic functioning and carrying capacity of
+juvenile fish nursery habitats. Complementary CAPES dietary and stable
+isotope records were integrated into `chopin.data` to support the
+analysis of trophic interactions and contaminant transfer.
+
+Previous scientific applications of CAPES data are described in:
+
+- Brind’Amour et al. (2021). [CAPES final research
+  report](https://archimer.ifremer.fr/doc/00710/82164/).
+- Day (2020). [Fonctionnement et capacité trophique des nourriceries
+  côtières et estuariennes : exemple de la
+  Seine](https://halieutique.institut-agro.fr/files/fichiers/pdf/5988.pdf).
+  PhD thesis.
+- Day et al. (2021). Contribution of Estuarine and Coastal Habitats
+  Within Nursery to the Diets of Juvenile Fish in Spring and Autumn.
+  *Estuaries and Coasts*, 44, 1100–1117.
+  [DOI](https://doi.org/10.1007/s12237-020-00823-z).
+
+The package provides a harmonised data resource integrating
+complementary observations from both programmes. It does not constitute
+an exhaustive release of the original CAPES datasets.
+
 ## Installation and requirements
 
 ### Use the distributed datasets

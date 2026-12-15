@@ -11,3 +11,6 @@ inst/doc
 /*.Rcheck/
 /renv/library/
 /renv/staging/
+# Distribute compiled scientific documentation
+!manuscript/CHOPIN_data_paper.docx
+!manuscript/CHOPIN_data_paper_SI.docx
