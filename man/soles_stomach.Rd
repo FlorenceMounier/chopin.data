@@ -7,7 +7,8 @@
 \format{
 A data frame with the following variables:
 \describe{
-\item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
+\item{sample_TAG}{Individual fish identifier, repeated across digestive
+tract observations. Source worksheet and row identify records.}
 \item{class}{Sole age class (G0, G1, G2).}
 \item{zone}{Sampling sector.}
 \item{site}{Source sampling station identifier.}
@@ -72,7 +73,8 @@ Digestive tract observations from 568 individual common
 sole, including prey, waste, parasites and empty
 digestive tracts.
 
-All source observations are retained. The eligible_prey
+All 3,373 source observations are retained, including records from
+six fish with empty digestive tracts. The eligible_prey
 variable reproduces the historical prey selection used
 for diet reconstruction.
 

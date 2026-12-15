@@ -42,7 +42,7 @@ corresponding G2 tissue compartment (g ww).}
 \item{feeding_mode}{Functional feeding mode.}
 \item{mobility}{Functional mobility category.}
 \item{n_fish}{Number of individual records assigned to a G0 pool.}
-\item{mass_sum_fish_gww}{Sum of recorded individual wet masses before
+\item{mass_sum_fish_gww}{Sum of recorded individual wet masses before dissection
 for a G0 pool (g ww); not the measured homogenate or extraction mass.}
 \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
 \item{sample_preparation}{Character. Description

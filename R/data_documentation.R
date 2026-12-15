@@ -712,7 +712,7 @@ NULL
 #' Sediment sampling metadata
 #'
 #' @description One row per sediment sampling unit; no contaminant concentration columns. Join to contaminant_concentrations using matrix, sample_TAG and sample_type.
-#' @format A data frame with the following variables:
+#' @format A data frame with 24 rows and 35 variables:
 #' \describe{
 #'   \item{year}{Sampling year.}
 #'   \item{season}{Harmonized sampling season (spring/autumn where applicable).}
@@ -736,6 +736,12 @@ NULL
 #'     a molar mass of 14 g/mol.}
 #'   \item{C_over_N_mol}{Numeric. Molar carbon-to-nitrogen ratio (mol/mol), calculated as Corg_mol_g
 #'     divided by Norg_mol_g.}
+#'   \item{delta13C}{Numeric. Carbon stable isotope
+#'     signature of sediment organic matter (per mille),
+#'     measured after carbonate removal.}
+#'   \item{delta15N}{Numeric. Nitrogen stable isotope
+#'     signature of sediment (per mille), measured
+#'     without prior acid treatment.}
 #'   \item{0-63}{Source grain-size class (0-63 µm), percentage.}
 #'   \item{63_125}{Source grain-size class (63–125 µm), percentage.}
 #'   \item{125_250}{Source grain-size class (125–250 µm), percentage.}
@@ -897,7 +903,7 @@ NULL
 #'   \item{feeding_mode}{Functional feeding mode.}
 #'   \item{mobility}{Functional mobility category.}
 #'   \item{n_fish}{Number of individual records assigned to a G0 pool.}
-#'   \item{mass_sum_fish_gww}{Sum of recorded individual wet masses before
+#'   \item{mass_sum_fish_gww}{Sum of recorded individual wet masses before dissection
 #'     for a G0 pool (g ww); not the measured homogenate or extraction mass.}
 #'   \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
 #'   \item{sample_preparation}{Character. Description
@@ -960,21 +966,26 @@ NULL
 #' Carbon and nitrogen stable isotope records
 #'
 #' @description
-#' Carbon and nitrogen stable isotope records for benthic
-#' organisms and common sole sampled within the CAPES
-#' and CHOPIN projects in the Seine estuary.
+#' Carbon and nitrogen stable isotope records for
+#' sediment, benthic organisms and common sole sampled
+#' within the CAPES and CHOPIN projects in the Seine
+#' estuary.
 #'
 #' Stable isotope analyses of biological samples from
 #' both projects were conducted within the CAPES project
 #' during the same analytical period.
 #'
-#' The dataset combines the dedicated CAPES isotope
-#' worksheets with CHOPIN biological samples for which
-#' at least one stable isotope signature is available.
+#' The dataset combines dedicated CAPES isotope
+#' worksheets with CHOPIN sediment and biological
+#' samples for which at least one stable isotope
+#' signature is available.
 #'
-#' Sediment stable isotope measurements are not included.
-#' @format A data frame with the following variables:
+#' The table contains 307 records: 274 CAPES records
+#' and 33 CHOPIN records, including 24 sediment samples.
+#' @format A data frame with 307 rows and 29 variables:
 #' \describe{
+#'   \item{year}{Numeric. Sampling year, where available
+#'     in the source workbook.}
 #'   \item{sample_TAG}{Character. Original sample identifier
 #'     within the corresponding study programme.
 #'     This identifier should not be used alone as a
@@ -1000,22 +1011,23 @@ NULL
 #'   \item{length_TL_source_unit}{Original unit of total length
 #'   (mm for CAPES and cm for CHOPIN).
 #'   NA when length information is unavailable.}
-#'   \item{lon}{Recorded longitude (source notation).}
-#'   \item{lat}{Recorded latitude (source notation).}
+#'   \item{lon}{Character. Recorded longitude,
+#'     retained in the original source notation.}
+#'   \item{lat}{Character. Recorded latitude,
+#'     retained in the original source notation.}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
-#'   \item{source}{Character. Sampling programme from
-#'     which the biological sample originated (CAPES
-#'     or CHOPIN). Stable isotope analyses for both
-#'     sources were conducted within the CAPES project.}
-#'   \item{matrix}{Character. Biological matrix:
-#'     benthos or sole.}
+#'   \item{source}{Character. Sampling programme from which the sample
+#'   originated (CAPES or CHOPIN). Stable isotope analyses of biological samples
+#'   from both programmes were conducted within the CAPES project.}
+#'   \item{matrix}{Character. Analytical matrix: sediment, benthos or sole.}
 #'   \item{species_raw}{Taxonomic identifier as provided in the source workbook.}
 #'   \item{labels}{Display label for species.}
 #'   \item{taxa}{Broad taxonomic group.}
 #'   \item{feeding_mode}{Functional feeding mode.}
 #'   \item{mobility}{Functional mobility category.}
-#'   \item{sample_type}{Analytical sampling unit: sediment, pool, whole body, rest, liver or gonads.}
+#'   \item{sample_type}{Chemical sampling unit for CHOPIN-linked records,
+#'     when available; not necessarily the material used for isotope analysis.}
 #'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
 #' }
 #' @details
@@ -1028,6 +1040,24 @@ NULL
 #' are retained for traceability. The length_TL_cm variable
 #' should be used for analyses requiring harmonised total
 #' lengths.
+#'
+#' **Sediment stable isotope measurements:**
+#'
+#' Carbon and nitrogen stable isotope signatures are
+#' available for all 24 CHOPIN sediment samples
+#' collected in 2017 and 2018.
+#'
+#' Sediment isotope signatures are also available
+#' in sediment_samples. The corresponding records
+#' represent the same measurements, not independent
+#' analytical replicates.
+#'
+#' Sediment carbon isotope measurements were performed
+#' after carbonate removal, whereas nitrogen isotope
+#' measurements were performed without acid treatment.
+#'
+#' Taxonomic and individual biometric variables are
+#' not applicable to sediment samples.
 #'
 #' **Sample identification and traceability:**
 #'
@@ -1049,7 +1079,10 @@ NULL
 #' rather than analytical programme.
 #'
 #' Original stable isotope signatures are retained
-#' without numerical correction.
+#' without numerical correction. Sample tissue, lipid treatment
+#' and the CAPES sampling years should be verified before
+#' inter-programme comparisons. Two conflicting CAPES metadata
+#' records were resolved in the source workbook.
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "isotopes"
@@ -1061,7 +1094,8 @@ NULL
 #' sole, including prey, waste, parasites and empty
 #' digestive tracts.
 #'
-#' All source observations are retained. The eligible_prey
+#' All 3,373 source observations are retained, including records from
+#' six fish with empty digestive tracts. The eligible_prey
 #' variable reproduces the historical prey selection used
 #' for diet reconstruction.
 #'
@@ -1071,7 +1105,8 @@ NULL
 #'
 #' @format A data frame with the following variables:
 #' \describe{
-#'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
+#'   \item{sample_TAG}{Individual fish identifier, repeated across digestive
+#'     tract observations. Source worksheet and row identify records.}
 #'   \item{class}{Sole age class (G0, G1, G2).}
 #'   \item{zone}{Sampling sector.}
 #'   \item{site}{Source sampling station identifier.}

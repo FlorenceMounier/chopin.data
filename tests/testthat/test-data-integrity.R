@@ -45,7 +45,7 @@ test_that("all source dietary records and isotope identifiers are retained", {
   expect_setequal(unique(s$species[s$eligible_prey]), chopin.data::species_classif$scientific_name)
 
   i <- chopin.data::isotopes
-  expect_equal(nrow(i), 283L)
+  expect_equal(nrow(i), 307L)
   expect_equal(anyDuplicated(i[, c("source_sheet", "source_row")]), 0L)
   expect_equal(sum(i$sample_TAG == "NEPTCIR_12_D1566"), 1L)
   expect_equal(sum(i$sample_TAG == "Solea_solea_CF5-C6_C0806"), 1L)
@@ -578,8 +578,8 @@ test_that("CAPES and CHOPIN total lengths are correctly harmonised", {
   x <- chopin.data::isotopes
 
   # Expected dataset dimensions
-  expect_equal(nrow(x), 283L)
-  expect_equal(ncol(x), 28L)
+  expect_equal(nrow(x), 307L)
+  expect_equal(ncol(x), 29L)
 
   # CAPES sole measurements
   capes <- x |>
@@ -655,13 +655,15 @@ test_that("CAPES and CHOPIN total lengths are correctly harmonised", {
     ]
   )
 
-  # Length measurements are not applicable to benthic records
-  benthos <- x |>
-    dplyr::filter(matrix == "benthos")
+  # Length measurements are not applicable to
+  # sediment or benthic invertebrate records.
 
-  expect_true(all(is.na(benthos$length_TL_cm)))
-  expect_true(all(is.na(benthos$length_TL_source)))
-  expect_true(all(is.na(benthos$length_TL_source_unit)))
+  non_fish <- x |>
+    dplyr::filter(matrix %in% c("sediment", "benthos"))
+
+  expect_true(all(is.na(non_fish$length_TL_cm)))
+  expect_true(all(is.na(non_fish$length_TL_source)))
+  expect_true(all(is.na(non_fish$length_TL_source_unit)))
 
 })
 
@@ -1010,5 +1012,134 @@ test_that("Censoring thresholds are complete and correctly assigned", {
   expect_equal(lb$concentration_used, rep(0, nrow(z)))
   expect_equal(mb$concentration_used, z$loq / 2)
   expect_equal(ub$concentration_used, z$loq)
+
+})
+
+
+test_that("G0 fish and pool identifiers are complete and unique", {
+  b <- chopin.data::soles_G0_pools_biometrics
+  g0 <- dplyr::filter(chopin.data::soles_samples, class == "G0")
+  expect_false(anyNA(b$fish_TAG))
+  expect_equal(anyDuplicated(b$fish_TAG), 0L)
+  expect_setequal(unique(b$sample_TAG), g0$sample_TAG)
+  expect_equal(sum(!is.na(b$mass_eviscerated_with_liver_gww)), 269L)
+  expect_equal(sum(!is.na(g0$mass_pool_eviscerated_gww)), 11L)
+})
+
+test_that("empty digestive tracts are identifiable without excluding source fish", {
+  x <- chopin.data::soles_stomach
+  empty_ids <- unique(x$sample_TAG[x$status == "empty"])
+  expect_length(empty_ids, 6L)
+  expect_true(all(x$status[x$sample_TAG %in% empty_ids] == "empty"))
+  expect_false(any(x$eligible_prey[x$sample_TAG %in% empty_ids]))
+  expect_false(anyNA(x$N_tract[x$eligible_prey]))
+})
+
+test_that("isotope source values and coverage are preserved", {
+  x <- chopin.data::isotopes
+  expect_setequal(unique(x$matrix), c("sediment", "benthos", "sole"))
+  expect_equal(sum(x$source == "CAPES" & x$matrix == "benthos"), 100L)
+  expect_equal(sum(x$source == "CAPES" & x$matrix == "sole"), 174L)
+  expect_equal(sum(x$source == "CHOPIN" & x$matrix == "benthos"), 8L)
+  expect_equal(sum(x$source == "CHOPIN" & x$matrix == "sole"), 1L)
+  expect_equal(sum(x$source == "CHOPIN" & x$matrix == "sediment"), 24L)
+  p <- system.file("extdata", "CHOPIN_general_DB.xlsx", package = "chopin.data", mustWork = TRUE)
+  for (sheet in unique(x$source_sheet)) {
+    raw <- readxl::read_excel(p, sheet = sheet, guess_max = 100000L, na = c("", "NA"))
+    z <- x[x$source_sheet == sheet, ]
+    for (col in c("delta13C", "delta15N")) {
+      expect_equal(z[[col]], as.numeric(raw[[col]][z$source_row - 1L]))
+    }
+  }
+})
+
+test_that("Sediment isotope measurements are consistently distributed", {
+
+  s <- chopin.data::sediment_samples
+  i <- chopin.data::isotopes |>
+    dplyr::filter(
+      source == "CHOPIN",
+      matrix == "sediment"
+    )
+  expect_equal(nrow(s), 24L)
+  expect_equal(nrow(i), 24L)
+
+  # All sediment samples have both isotope signatures
+  expect_false(anyNA(s$delta13C))
+  expect_false(anyNA(s$delta15N))
+  expect_false(anyNA(i$delta13C))
+  expect_false(anyNA(i$delta15N))
+
+  # Sampling years
+  expect_equal(sum(i$year == 2017), 16L)
+  expect_equal(sum(i$year == 2018), 8L)
+
+  # Verified source ranges
+  expect_equal(range(i$delta13C), c(-26.4, -24.6))
+  expect_equal(range(i$delta15N), c(6.4, 7.5))
+
+  # Sample identity
+  expect_setequal(i$sample_TAG, s$sample_TAG)
+  expect_equal(anyDuplicated(i$sample_TAG), 0L)
+  expect_true(all(i$sample_type == "sediment"))
+  expect_true(all(i$source_sheet == "sediment"))
+
+  # Isotope values must be identical across both datasets
+  idx <- match(i$sample_TAG, s$sample_TAG)
+  expect_equal(i$delta13C, s$delta13C[idx])
+  expect_equal(i$delta15N, s$delta15N[idx])
+  expect_equal(i$year, s$year[idx])
+
+  # Taxonomic information is not applicable
+  expect_true(all(is.na(i$species)))
+  expect_true(all(is.na(i$class)))
+
+})
+
+test_that("machine-readable dictionary covers every distributed table column", {
+
+  p <- system.file(
+    "extdata",
+    "data_dictionary.csv",
+    package = "chopin.data",
+    mustWork = TRUE
+  )
+
+  d <- readr::read_csv(p, show_col_types = FALSE)
+
+  # ---- Check dictionary structure ----
+
+  expected_columns <- c(
+    "dataset",
+    "variable",
+    "r_type",
+    "unit",
+    "description",
+    "key_role",
+    "provenance",
+    "missing_convention",
+    "allowed_values"
+  )
+
+  expect_named(d, expected_columns)
+
+  # Stop further checks if the CSV structure is invalid
+  if (!all(expected_columns %in% names(d))) {
+    return(invisible(NULL))
+  }
+
+  # ---- Check dictionary keys ----
+
+  expect_false(anyNA(d$dataset))
+  expect_false(anyNA(d$variable))
+  expect_equal(anyDuplicated(d[, c("dataset", "variable")]), 0L)
+  expect_equal(length(unique(d$dataset)), 12L)
+
+  # ---- Check variable coverage ----
+
+  for (nm in unique(d$dataset)) {
+    obj <- getExportedValue("chopin.data", nm)
+    expect_setequal(d$variable[d$dataset == nm], names(obj))
+  }
 
 })

@@ -38,3 +38,19 @@ Complete numerical censoring thresholds are available for all 2,936 left-censore
 - Clarified analytical limitations affecting PFBA and gamma-HBCDD.
 - Improved documentation of reference and sample-specific limits of quantification.
 - Preserved original analytical concentrations without additional recovery-based correction.
+
+- Resolved the two CAPES isotope metadata conflicts; the distributed isotope table now contains 283 records.
+- Documented the common CAPES analytical programme and the absence of sediment isotope records from this release.
+- Clarified empty digestive tracts, waste presence codes and the historical prey selection.
+- Added a machine-readable data dictionary and open-format archive preparation files.
+- Added a non-destructive comparison of committed and reconstructed datasets in CI and a separate locked-environment validation workflow.
+- Updated source manuscript references and shortened tables already represented by machine-readable datasets.
+- Added carbon and nitrogen stable isotope signatures
+  for all 24 CHOPIN sediment samples collected in
+  2017 and 2018.
+- Extended the `isotopes` dataset to include sediment,
+  increasing its size from 283 to 307 records.
+- Improved isotope sampling metadata by retaining
+  available years, station identifiers and coordinates.
+- Updated the machine-readable data dictionary,
+  data integrity tests and open-format archive.

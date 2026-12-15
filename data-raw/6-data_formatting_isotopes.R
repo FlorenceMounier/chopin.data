@@ -81,8 +81,12 @@ soles_isotopes_CAPES <- read_source_sheet(
 # at least one available stable isotope measurement.
 
 iso_cols <- c(
+  "year",
   "season",
   "zone",
+  "site",
+  "lat",
+  "lon",
   "species",
   "labels",
   "taxa",
@@ -132,12 +136,25 @@ chopin_iso <- function(x) {
 
 # ---- Combine isotope datasets -------------------------------
 
-isotopes <- bind_rows(
+# ---- Combine isotope datasets ----
+
+isotopes <- list(
   benthos_isotopes_CAPES,
   soles_isotopes_CAPES,
+  chopin_iso(sediment_samples),
   chopin_iso(benthos_samples),
   chopin_iso(soles_samples)
-)
+) |>
+  lapply(function(x) {
+    x |>
+      mutate(
+        across(
+          any_of(c("lat", "lon")),
+          as.character
+        )
+      )
+  }) |>
+  bind_rows()
 
 
 # ---- Validate source record identity ------------------------

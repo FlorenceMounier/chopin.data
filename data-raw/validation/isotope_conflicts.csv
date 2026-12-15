@@ -1,1 +1,1 @@
-sample_TAG,species,season,zone,site,num_increment,delta13C,delta15N,C_percent,N_percent,source_row,source_sheet,source,matrix,species_raw,labels,taxa,feeding_mode,mobility,class,stade,lon,lat,length_TL_source,length_TL_source_unit,length_TL_cm,lip_dw_percent,sample_type
+sample_TAG,species,season,zone,site,num_increment,delta13C,delta15N,C_percent,N_percent,source_row,source_sheet,source,matrix,species_raw,labels,taxa,feeding_mode,mobility,class,stade,lon,lat,length_TL_source,length_TL_source_unit,length_TL_cm,year,sample_type,lip_dw_percent

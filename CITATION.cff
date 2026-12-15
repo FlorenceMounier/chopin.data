@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the software version and exact revision used. Cite the scientific data separately when the archival citation is available."
+title: "chopin.data: Data from the CHOPIN research project"
+type: software
+authors:
+  - family-names: Mounier
+    given-names: Florence
+    orcid: "https://orcid.org/0000-0001-8916-7007"
+version: "0.1.0"
+repository-code: "https://github.com/FlorenceMounier/chopin.data"
+license: MIT

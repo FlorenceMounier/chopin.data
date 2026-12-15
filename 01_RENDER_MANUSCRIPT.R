@@ -9,9 +9,9 @@ local({
   if (as.character(utils::packageVersion("chopin.data")) != expected_version)
     stop("Installed package version differs from DESCRIPTION; reinstall in a fresh session")
   # Matching version numbers alone do not ensure the installed data are current.
-  for (nm in c("contaminant_concentrations", "hbcdd_loq", "contam_info",
-               "sediment_samples", "benthos_samples", "soles_samples", "soles_G0_pools_biometrics",
-               "isotopes", "soles_stomach", "benthos_info", "soles_info", "species_classif")) {
+  objects <- tools::file_path_sans_ext(list.files("data", pattern = "[.]rda$"))
+  if (length(objects) != 29L) stop("Unexpected data object inventory")
+  for (nm in objects) {
     local_data <- new.env(parent = emptyenv())
     load(file.path("data", paste0(nm, ".rda")), envir = local_data)
     installed <- getExportedValue("chopin.data", nm)

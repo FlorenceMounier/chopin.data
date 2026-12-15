@@ -1,0 +1,51 @@
+year,season,date,zone,site,species,comment,sample_TAG,mass_dry_percent,lip_dw_percent,delta13C,delta15N,source_row,source_sheet,matrix,sample_type,labels,taxa,feeding_mode,mobility
+2017,spring,2017-06-20T00:00:00Z,Embouchure,Em52,Owenia_fusiformis,,CP12,21.8,6.1,,,2,benthos,benthos,pool,Owenia f.,Polychaetes,Susp.Dep.sur.,Sedentary
+2017,spring,2017-06-20T00:00:00Z,Embouchure,Em29,Lagis_koreni,,CP13,29.2,1.438,-15.7975,8.609000000000002,3,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,spring,2017-06-20T00:00:00Z,Embouchure,Em29,Nephtys_sp,,CP14,23.6,1.86,,,4,benthos,benthos,pool,Nephtys sp.,Polychaetes,Omnivore,Mobile
+2017,spring,2017-06-20T00:00:00Z,Embouchure,Em52,Spisula_subtruncata,,CP15,16.5,2.24,,,5,benthos,benthos,pool,Spisula s.,Bivalves,Susp.,Mobile
+2017,spring,2017-06-20T00:00:00Z,Embouchure,Em52,Abra_alba,,CP17,19.3,3.67,,,6,benthos,benthos,pool,Abra a.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-10T00:00:00Z,Embouchure,,Crangon_crangon,,CP19,22.3,2.25,-17.6755,11.347000000000003,7,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,spring,2017-06-22T00:00:00Z,Fosse Nord,FN R8,Limecola_balthica,,CP02,18.1,2.916,,,8,benthos,benthos,pool,Limecola b.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-22T00:00:00Z,Fosse Nord,FN R8,Scrobicularia_plana,,CP03,17.8,3.15,,,9,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-22T00:00:00Z,Fosse Nord,FN R8,Hediste_diversicolor,,CP04,16,2.892,,,10,benthos,benthos,pool,Hediste d.,Polychaetes,Omnivore,Mobile
+2017,spring,2017-06-10T00:00:00Z,Fosse Nord,,Crangon_crangon,,CP05,14.3,2.605,-17.7375,11.391000000000002,11,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,spring,2017-06-22T00:00:00Z,Fosse Nord,FN R8,Scrobicularia_plana,,CP21,11,3.01,,,12,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-22T00:00:00Z,Fosse Nord,FN R8,Scrobicularia_plana,,CP23,10.7,2.96,-18.5265,11.060000000000002,13,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-21T00:00:00Z,Fosse Sud,FS59,Nephtys_sp,,CP06,18.8,2.05,,,14,benthos,benthos,pool,Nephtys sp.,Polychaetes,Omnivore,Mobile
+2017,spring,2017-06-21T00:00:00Z,Fosse Sud,FS19,Limecola_balthica,,CP07,21.7,2.37,,,15,benthos,benthos,pool,Limecola b.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-21T00:00:00Z,Fosse Sud,FS19,Cerastoderma_edule,,CP09,15.5,2.05,,,16,benthos,benthos,pool,Cerastoderma e.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,spring,2017-06-21T00:00:00Z,Fosse Sud,FS19,Lagis_koreni,,CP11,23.6,1.55,,,17,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-10T00:00:00Z,Chenal,CH,Crangon_crangon,,CP52,19.6,3.79,-16.7985,13.765000000000002,18,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,EM52,Spisula_subtruncata,grosse chair,CP27+64+66,9.8,2.316,,,19,benthos,benthos,pool,Spisula s.,Bivalves,Susp.,Mobile
+2017,autumn,2017-10-17T00:00:00Z,Embouchure,,Lagis_koreni,,CP40,21.5,,,,20,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,EM29/EM38,Nephtys_sp,,CP41,13.2,1.481,,,21,benthos,benthos,pool,Nephtys sp.,Polychaetes,Omnivore,Mobile
+2017,autumn,2017-10-17T00:00:00Z,Embouchure,EM29/EM38,Owenia_fusiformis,,CP42,18.6,1.279,,,22,benthos,benthos,pool,Owenia f.,Polychaetes,Susp.Dep.sur.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,EM52,Lagis_koreni,grosse,CP47,30.5,1.024,,,23,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,EM47/EM52,Abra_alba,grosse chair,CP62(+70),12.3,1.714,,,24,benthos,benthos,pool,Abra a.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,,Embouchure,EM52,Spisula_subtruncata,grosse,CP68,8.1,1.998,,,25,benthos,benthos,pool,Spisula s.,Bivalves,Susp.,Mobile
+2017,autumn,,Embouchure,EM52,Donax_vittatus,,CP72,13.1,2.665,,,26,benthos,benthos,pool,Donax v.,Bivalves,Susp.,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,,Spisula_subtruncata,petite chair,CP74,9.3,2.105,,,27,benthos,benthos,pool,Spisula s.,Bivalves,Susp.,Mobile
+2017,autumn,,Embouchure,EM47/EM52,Corbula_gibba,,CP76,8,1.125,,,28,benthos,benthos,pool,Corbula g.,Bivalves,Susp.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Embouchure,EM47/EM52,Abra_alba,petite chair et coquilles,CP78,23.3,0.75,,,29,benthos,benthos,pool,Abra a.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,,Embouchure,EM52/EM29,Nucula_nitidosa,,CP80,12.4,1.665,,,30,benthos,benthos,pool,Nucula n.,Bivalves,Dep.sur.,Mobile
+2017,autumn,2017-10-25T00:00:00Z,Embouchure,EM,Crangon_crangon,,T1 EM1/AN2 crevettes,30.9,3.205,-15.6795,13.923000000000002,31,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Limecola_balthica,chair,CP25,13.3,2.224,,,32,benthos,benthos,pool,Limecola b.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Scrobicularia_plana,chair,CP37,9.2,3.014,,,33,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Hediste_diversicolor,,CP44,13.3,1.335,,,34,benthos,benthos,pool,Hediste d.,Polychaetes,Omnivore,Mobile
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Scrobicularia_plana,,CP56,10.3,2.998,,,35,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Scrobicularia_plana,chair,CP58,10.4,2.325,,,36,benthos,benthos,pool,Scrobicularia p.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-18T00:00:00Z,Fosse Nord,proxR8,Corophium_volutator,,SA200,9.8,2.85,-18.2885,10.526000000000003,37,benthos,benthos,pool,Corophium v.,Crustaceans,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-25T00:00:00Z,Fosse Nord,proxR8,Crangon_crangon,,T2 FN8 crevettes,28.2,2.178,-15.5745,14.027000000000003,38,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,,Cerastoderma_edule,très gros chair,CP29+50,10.3,,,,39,benthos,benthos,pool,Cerastoderma e.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,,Ensis_directus,chair couteau,CP31,13.6,,,,40,benthos,benthos,pool,Ensis d.,Bivalves,Susp.,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Cerastoderma_edule,chair,CP33,10.6,1.998,,,41,benthos,benthos,pool,Cerastoderma e.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Cerastoderma_edule,chair,CP35,10.7,2.114,,,42,benthos,benthos,pool,Cerastoderma e.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Lagis_koreni,grosse,CP43,22.2,1.258,,,43,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,,Lagis_koreni,grosse,CP45,20.7,,,,44,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,,Lagis_koreni,grosse,CP46,23.3,,,,45,benthos,benthos,pool,Lagis k.,Polychaetes,Dep.sub.,Sedentary
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Nephtys_sp,,CP48,14.1,1.784,,,46,benthos,benthos,pool,Nephtys sp.,Polychaetes,Omnivore,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Lanice_conchilega,,CP49,16.2,1.334,,,47,benthos,benthos,pool,Lanice c.,Polychaetes,Susp.Dep.sur.,Sedentary
+2017,autumn,2017-10-12T00:00:00Z,Fosse Sud,,Crangon_crangon,,CP53,18.5,4.49,,,48,benthos,benthos,pool,Crangon c.,Crustaceans,Omnivore,Mobile
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,,Cerastoderma_edule,chair,CP54,10.1,,,,49,benthos,benthos,pool,Cerastoderma e.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Limecola_balthica,petit,CP60,12.9,2.338,,,50,benthos,benthos,pool,Limecola b.,Bivalves,Susp.Dep.sur.,Low mobility
+2017,autumn,2017-10-16T00:00:00Z,Fosse Sud,EM19/EM59,Limecola_balthica,grosse,CP61,,2.658,,,51,benthos,benthos,pool,Limecola b.,Bivalves,Susp.Dep.sur.,Low mobility

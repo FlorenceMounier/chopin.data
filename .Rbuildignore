@@ -18,3 +18,7 @@
 ^docs$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
+
+^archive-data$
+^CITATION\.cff$
+^\.gitattributes$

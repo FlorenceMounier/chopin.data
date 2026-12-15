@@ -97,7 +97,7 @@ devtools::test()
 devtools::check()
 ```
 
-If only documentation changed, rebuilding the data is not normally needed, but regenerate documentation and run the checks. Inspect the two CSV diagnostics; positive values below reference LOQ are not automatically errors. Check manifest hashes, sample keys, counts and unresolved isotope conflicts. For release, repeat the rebuild in a separate clean session and compare objects; binary hashes are only expected to agree within the same serialization environment.
+If only documentation changed, rebuilding the data is not normally needed, but regenerate documentation and run the checks. Inspect the two CSV diagnostics; positive values below reference LOQ are not automatically errors. Check manifest hashes, sample keys, counts and unresolved isotope conflicts. For release, run `source("data-raw/validation/verify_rebuild.R")` in a clean session. This checks all 29 objects against a temporary reconstruction without replacing the committed data. Binary hashes are only expected to agree within the same serialization environment.
 
 
 ## 5. Validate and synchronise the R environment
@@ -123,6 +123,7 @@ another computer, restore the recorded dependency versions.
 
 ```{r renv-restore, eval=FALSE}
 renv::restore()
+source("data-raw/validation/verify_locked_environment.R")
 ```
 
 The `renv.lock` file must be committed to the Git repository.
@@ -135,7 +136,7 @@ validation of the package.
 Restart R again, then:
 
 ```{r, eval=FALSE}
-devtools::install(upgrade = FALSE, build = TRUE)
+devtools::install(upgrade = "never", build = TRUE)
 ```
 
 Restart R once more to avoid stale Windows lazy-load databases. Check installed data and render:

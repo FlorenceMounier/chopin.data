@@ -58,3 +58,20 @@ test_that("new scenarios do not retain stale derived sums", {
   expect_false("sum_strict" %in% names(y))
   expect_equal(y$concentration, 10)
 })
+
+
+test_that("substitution before conversion preserves missing normalisation", {
+  x <- tibble::tibble(matrix = "benthos", sample_TAG = "example", sample_type = "pool",
+    compound = c("a", "b"), unit = "ng_gdw", concentration = c(2, NA_real_),
+    censored = c(FALSE, TRUE), loq = c(0.1, 0.4), reported_value = c(2, 0),
+    lip_dw_percent = c(10, NA_real_))
+  y <- convert_conc_long(substitute_censored(x, "UB"), "lip_dw_percent",
+    target_unit = "ng_glw", operation = "divide")
+  expect_equal(y$concentration_used, c(20, NA_real_))
+  expect_equal(y$censored, x$censored)
+  expect_equal(y$reported_value, x$reported_value)
+  z <- sum_contamination(y, c("a", "b"))
+  expect_equal(z$sum_partial, 20)
+  expect_true(is.na(z$sum_strict))
+  expect_equal(z$completeness, 0.5)
+})

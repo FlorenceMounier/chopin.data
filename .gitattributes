@@ -1,0 +1,24 @@
+* text=auto
+*.R text eol=lf
+*.Rmd text eol=lf
+*.Rd text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.bib text eol=lf
+*.lua text eol=lf
+*.csl text eol=lf
+DESCRIPTION text eol=lf
+NAMESPACE text eol=lf
+.Rprofile text eol=lf
+renv.lock text eol=lf
+*.rda binary
+*.xlsx binary
+*.docx binary
+*.pdf binary
+*.jpg binary
+*.png binary

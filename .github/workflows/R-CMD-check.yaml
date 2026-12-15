@@ -27,6 +27,7 @@ jobs:
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      RENV_CONFIG_AUTOLOADER_ENABLED: "false"
       R_KEEP_PKG_SOURCE: yes
 
     steps:
@@ -48,8 +49,8 @@ jobs:
             any::tibble
           needs: check
 
-      - name: Rebuild data from sources
-        run: Rscript 00_RUN_ALL_FROM_SCRATCH.R
+      - name: Compare committed data with independent rebuild
+        run: Rscript --vanilla data-raw/validation/verify_rebuild.R
 
       - uses: r-lib/actions/check-r-package@v2
         with:

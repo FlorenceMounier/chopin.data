@@ -131,9 +131,9 @@ The CHOPIN project was established to investigate the occurrence, accumulation a
 
 The project integrated measurements from several environmental and biological compartments. Sediment sampling characterized the environmental contamination of nursery habitats, while contaminant analyses of benthic macrofauna provided information on potential dietary exposure. Measurements in common sole enabled comparisons among age classes and, for older individuals, among body compartments. Stable isotope signatures and stomach content analyses complemented chemical measurements by describing trophic relationships and prey consumption.
 
-These observations provide several complementary perspectives on contaminant dynamics. Chemical concentrations can be used to characterize exposure and accumulation across compartments, while dietary information support the investigation of trophic transfer. Tissue-specific measurements provide information on contaminant distribution within individual fish, and biological measurements allow associations between contaminant exposure and organism condition to be explored.
+These observations provide several complementary perspectives on contaminant dynamics. Chemical concentrations can be used to characterize exposure and accumulation across compartments, while dietary information supports the investigation of trophic transfer. Tissue-specific measurements provide information on contaminant distribution within individual fish, and biological measurements allow associations between contaminant exposure and organism condition to be explored.
 
-The present publication describes the data resources assembled from the CHOPIN project and distributed through a dedicated R package. Its purpose is to document their origin, structure, analytical scope, quality-control procedures and potential applications, rather than to test individual hypotheses regarding contaminant biomagnification or effects on fish populations.
+The CHOPIN project generated chemical and biological observations previously used in project reporting [@labadieCHOPIN2020] and in investigations of organohalogenated contaminant dynamics in the Seine estuary [@gallienEtudeComparativeLecodynamique2021]. This Data Descriptor complements those works by documenting integrated sample-level data, harmonised identifiers, analytical censoring, individual HBCDD thresholds and reproducible preparation code. The present publication describes the data resources assembled from the CHOPIN and CAPES projects and distributed through a dedicated R package. Its purpose is to document their origin, structure, analytical scope, quality-control procedures and potential applications, rather than to test individual hypotheses regarding contaminant biomagnification or effects on fish populations.
 
 The package brings together environmental, trophic, chemical and biological observations in a documented format, enabling researchers to access the different components of the dataset and combine them for further analyses.
 
@@ -179,9 +179,9 @@ flextable(no_records) |>
 
 Surface sediment was collected to characterize contaminant concentrations and selected physicochemical properties. Sampling locations were selected according to the local sediment characteristics, with particular emphasis on fine sediments corresponding to habitats used by juvenile common sole.
 
-Surface sediment sampling and storage were previously described @gallienEtudeComparativeLecodynamique2021 and synthetised hereafter. Samples were collected using a grab sampler at eight stations distributed across three sectors of the estuary (Fosse Nord, Fosse Sud, and Embouchure), during three field campaigns (June and October 2017 and October 2018). Number of samples for each combination of year, season and zone are presented in Table \@ref(tab:tab-n).
+Surface sediment sampling and storage were previously described @gallienEtudeComparativeLecodynamique2021 and summarised below. Samples were collected using a grab sampler at eight stations distributed across three sectors of the estuary (Fosse Nord, Fosse Sud, and Embouchure), during three field campaigns (June and October 2017 and October 2018). Number of samples for each combination of year, season and zone are presented in Table \@ref(tab:tab-n).
 
-Following collection, samples were stored in stainless-steel containers in coolers until processing. Samples were homogenized using stainless-steel utensils and divided into aliquots according to the subsequent analytical procedures. Aliquots intended for contaminant were freeze-dried and sieved through a 2-mm mesh. The processed material was subsequently stored in amber glass containers, protected from light, at room temperature. Sediment was homogenized again before analytical subsampling.
+Following collection, samples were stored in stainless-steel containers in coolers until processing. Samples were homogenized using stainless-steel utensils and divided into aliquots according to the subsequent analytical procedures. Aliquots intended for contaminant analysis were freeze-dried and sieved through a 2-mm mesh. The processed material was subsequently stored in amber glass containers, protected from light, at room temperature. Sediment was homogenized again before analytical subsampling.
 
 Sediment characteristics were measured to provide environmental information relevant to contaminant distribution and accumulation, including grain-size distribution, organic carbon and nitrogen contents, carbon-to-nitrogen ratio, porosity and water content, according to the availability of measurements.
 
@@ -196,7 +196,7 @@ The physicochemical characteristics, associated contaminant measurements, exact 
 
 Benthic macrofauna was collected during the two 2017 sampling campaigns. Number of samples for each combination of year, season and zone are presented in Table \@ref(tab:tab-n).
 
-Benthic macrofauna sampling and storage were previously described @gallienEtudeComparativeLecodynamique2021 and synthetised hereafter. Subtidal sampling was performed from fishing vessels using a Van Veen grab, whereas the intertidal sampling station was accessed on foot. Collected organisms were sorted by species and transferred to glass containers. Samples were maintained in coolers during transport to the laboratory. In the laboratory, organisms were rinsed with clean water, homogenized and freeze-dried. The resulting material was stored in amber glass containers, protected from light, at room temperature. Samples were homogenized again using stainless-steel utensils before analytical subsampling.
+Benthic macrofauna sampling and storage were previously described @gallienEtudeComparativeLecodynamique2021 and summarised below. Subtidal sampling was performed from fishing vessels using a Van Veen grab, whereas the intertidal sampling station was accessed on foot. Collected organisms were sorted by species and transferred to glass containers. Samples were maintained in coolers during transport to the laboratory. In the laboratory, organisms were rinsed with clean water, homogenized and freeze-dried. The resulting material was stored in amber glass containers, protected from light, at room temperature. Samples were homogenized again using stainless-steel utensils before analytical subsampling.
 
 Target species were selected according to their known occurrence in the Seine estuary, their potential contribution to juvenile sole diet and the quantity of biological material available for chemical analysis. Approximately 10 g of biological material per analytical sample was required to perform the planned measurements. The targeted assemblage comprised 16 benthic taxa belonging to three broad taxonomic groups: bivalves, polychaetes and crustaceans. Taxonomic identification and selected functional traits, including feeding mode and mobility, are provided through the `benthos_info` reference dataset. 
 
@@ -244,27 +244,37 @@ Stomach content data were obtained from the examination of juvenile common sole 
 
 Digestive tract items were classified as prey, waste or parasites, while empty digestive tracts were explicitly recorded. Prey abundance was recorded separately for the stomach and intestine, with total digestive tract abundance calculated as the sum of the two compartment-specific counts. Waste material could be recorded using a presence code rather than a numerical count.
 
-Prey abundance was recorded separately for the stomach and intestine, with total digestive tract abundance calculated as the sum of the two compartment-specific counts. Prey degradation was visually assessed using a semiquantitative ordinal scale ranging from 1 (slightly degraded) to 3 (highly degraded), based on the observer's experience. Combined scores were assigned when prey items of the same recorded taxon exhibited heterogeneous degradation stages. These scores represent qualitative assessments of degradation rather than quantitative measurements of digestion. Taxonomic identification was retained at the lowest level supported by the observed material. Some prey could be identified to species, whereas others were assigned to genus or a higher taxonomic rank. A supplementary taxonomic classification table, `species_classif`, provides the hierarchical classification of recorded prey taxa.
+Prey degradation was visually assessed using a semiquantitative ordinal scale ranging from 1 (slightly degraded) to 3 (highly degraded), based on the observer's experience. Combined scores were assigned when prey items of the same recorded taxon exhibited heterogeneous degradation stages. These scores represent qualitative assessments of degradation rather than quantitative measurements of digestion. Taxonomic identification was retained at the lowest level supported by the observed material. Some prey could be identified to species, whereas others were assigned to genus or a higher taxonomic rank. A supplementary taxonomic classification table, `species_classif`, provides the hierarchical classification of recorded prey taxa.
 
-Digestive tract observations were available for 568 individual sole, of which 552 contained at least one record meeting the prey eligibility criteria used for diet reconstruction. Records from the remaining 16 individuals were retained in the distributed dataset to preserve the original sampling effort and observation structure. All digestive tract observations were retained in the distributed dataset. To reproduce the historical diet reconstruction, the `eligible_prey` variable identifies records classified as prey, excluding fish eggs of undetermined species (Ponte_nd) and records without a taxonomic identifier. Waste, parasites and empty digestive tracts are excluded from this selection but remain available for alternative analyses.
+Digestive tract observations were available for 568 individual sole, of which 552 contained at least one record meeting the prey eligibility criteria used for diet reconstruction. Records from the remaining 16 individuals, including six fish explicitly recorded as having empty digestive tracts, were retained to preserve the original sampling effort and observation structure. To reproduce the historical diet reconstruction, the `eligible_prey` variable identifies records classified as prey, excluding fish eggs of undetermined species (Ponte_nd) and records without a taxonomic identifier. Waste, parasites and empty digestive tracts are excluded from this selection but remain available for alternative analyses.
 
 ## Stable isotope measurements
 
-Carbon and nitrogen stable isotope signatures were measured in benthic organisms and common sole collected within the CAPES and CHOPIN projects in the Seine estuary. Stable isotope analyses of biological samples from both projects were conducted within the CAPES project during the same analytical period.
+Carbon and nitrogen stable isotope signatures were measured in sediment, benthic organisms and common sole collected within the CAPES and CHOPIN projects in the Seine estuary. Stable isotope analyses of biological samples from both projects were conducted within the CAPES project during the same analytical period.
 
-The distributed dataset combines dedicated CAPES isotope records with measurements performed on CHOPIN biological samples. The original sampling programme is retained to ensure sample provenance and traceability. Sediment stable isotope measurements are not included in the present data release.
+The distributed dataset combines dedicated CAPES isotope records with measurements performed on CHOPIN sediment and biological samples. The original sampling programme is retained to ensure sample provenance and traceability. The isotope dataset comprises 100 CAPES benthic records and 174 CAPES sole records, together with 24 CHOPIN sediment records, eight CHOPIN benthic records and one CHOPIN sole record.
+
+Both carbon and nitrogen stable isotope signatures are available for all 24 sediment samples collected in 2017 and 2018. Available sampling metadata, including years, seasons, sampling sectors and station identifiers, are retained. The original sampling years are not specified for all CAPES isotope records.
+
+Detailed sample preparation, analytical procedures and quality-control information are provided in the Supplementary Information.
 
 ## Target contaminants
 
 Three groups of organohalogenated contaminants were investigated: polychlorinated biphenyls (PCBs), hexabromocyclododecane (HBCDD) isomers and per- and polyfluoroalkyl substances (PFAS).
 
-The analytical programme included 19 PCB congeners, the three α-, β- and γ-HBCDD isomers, and a panel of PFAS representing several chemical subclasses, including perfluoroalkyl carboxylic acids (PFCAs), perfluorooctane sulfonamides (FOSAs) and related derivatives (FOSAAs), perfluoroalkyl sulfonates (PFSAs), fluorotelomer sulfonates (FTSs), disubstituted fluorotelomer phosphates (di-PAPs) and selected alternative substances (see Table \@ref(tab:tab-contam-info) for the complete list of studied compounds).
+The analytical programme included 19 PCB congeners, the three α-, β- and γ-HBCDD isomers, and a panel of PFAS representing several chemical subclasses, including perfluoroalkyl carboxylic acids (PFCAs), perfluorooctane sulfonamides (FOSAs) and related derivatives (FOSAAs), perfluoroalkyl sulfonates (PFSAs), fluorotelomer sulfonates (FTSs), disubstituted fluorotelomer phosphates (di-PAPs) and selected alternative substances (see Table \@ref(tab:tab-contam-info) for panel sizes; the complete compound list is provided in `contam_info`).
 
 The `contam_info` table documents compound identifiers, chemical families and subclasses, selected physicochemical properties and available analytical quantification limits.
 
-```{r, tab.id="tab-contam-info", tab.cap="Studied compound identifiers, chemical families and subclasses from `contam_info`."}
-flextable(contam_info |> select(family, sub_family, chemical)) |>
-  fontsize(size = 8, part = "all") |>
+```{r, tab.id="tab-contam-info", tab.cap="Number of target compounds by chemical family and analytical panel."}
+panel_counts <- contaminant_concentrations |>
+  mutate(panel = if_else(matrix == "sediment", "Sediment", "Biota")) |>
+  distinct(panel, family, compound) |>
+  count(family, panel, name = "Compounds") |>
+  pivot_wider(names_from = panel, values_from = Compounds) |>
+  select(Family = family, Sediment, Biota)
+flextable(panel_counts) |>
+  fontsize(size = 9, part = "all") |>
   autofit()
 ```
 
@@ -295,7 +305,7 @@ Positive concentrations below the applicable reference LOQ were retained at thei
 Original concentration records are retained in the `reported_value` column to ensure analytical traceability. The `concentration` column contains the original positive numerical values, including those flagged below reference LOQs, and is set to missing for left-censored and unavailable observations. No numerical substitution is applied during data preparation.
 
 
-# Data records
+# Data Records
 
 The original CHOPIN analytical data and associated biological observations were compiled into a set of complementary datasets distributed through a dedicated R package, the R package `chopin.data`, which provides documented datasets and supporting reference tables. The data preparation workflow was designed to preserve sample identification, sampling metadata, analytical measurements and distinctions among environmental and biological matrices.
 
@@ -307,7 +317,7 @@ The contaminant concentration dataset contains 7,744 analytical records, corresp
 
 Total length measurements associated with stable isotope records were harmonised across the CAPES and CHOPIN datasets. CAPES sole lengths, originally recorded in millimetres, were converted to centimetres to ensure consistency with CHOPIN biometric measurements. Both the original numerical values and their source units were retained in the distributed dataset to ensure traceability.
 
-The source datasets and data processing scripts are provided in the package repository to document the transformations applied to the original data.
+The source datasets and data processing scripts are provided in the package repository to document the transformations applied to the original data. Open-format versions of the twelve principal data tables and seventeen reference vectors or palettes have been prepared as UTF-8 CSV files, with a machine-readable variable dictionary, record inventory and missingness summaries. The final archival repository identifier and data-use terms will be provided in Data Availability.
 
 The package is organized into several complementary data domains. Each dataset is distributed as a directly accessible R object. Variable definitions, measurement units and examples of use are provided through the package documentation.
 
@@ -328,7 +338,7 @@ inventory <- tibble(Dataset = names(objects), `Unit of observation` = units,
 flextable(inventory) |> fontsize(size = 8, part = "all") |> autofit()
 ```
 
-The `soles_stomach` table contains 3,373 recorded items from 568 fish, including non-prey observations; `eligible_prey` identifies the historical prey-only selection (2,373 records from 552 fish). Isotope records with conflicting source identifiers are retained rather than arbitrarily deduplicated and require source validation.
+The `soles_stomach` table contains 3,373 recorded items from 568 fish, including non-prey observations; `eligible_prey` identifies the historical prey-only selection (2,373 records from 552 fish). Two duplicated CAPES isotope records with conflicting sampling metadata were resolved in the source workbook; the validated record for each identifier was retained. The stable isotope table contains 307 records, including 24 sediment samples. Sediment stable isotope measurements are also available in the sediment_samples table. These records represent the same analytical measurements in both datasets and should not be treated as independent observations. Its technical record key is `source_sheet` and `source_row`; `sample_TAG` should not be used alone as a universal key across data domains.
 
 Additional reference vectors are provided to facilitate the selection of contaminants and chemical subclasses in R analyses (e.g., `PCB`, `HBCDD`, `FTSAs`).
 
@@ -343,7 +353,9 @@ Detection and quantification limits were determined according to compound class 
 
 The completeness and consistency of censoring thresholds were verified during data preparation. All 2,936 left-censored observations, comprising 2,780 PFAS and 156 HBCDD records, were associated with finite and strictly positive LOQs. For PFAS and sediment HBCDD measurements, these thresholds were retrieved from the compound- and matrix-specific chemical metadata. For biological HBCDD measurements, all 125 left-censored records were matched unambiguously to their corresponding sample-specific LOQs. No left-censored PCB observations were present in the source database.
 
-The completeness of biometric records required for wet mass reconstruction was assessed at both individual and pooled-sample levels. For G0 sole, individual wet masses were harmonised according to the original weighing procedures, without imputation of missing measurements. Reconstructed pool masses were provided only when harmonised eviscerated wet masses were available for all individuals. For G2 sole, all 11 individuals had recorded wet masses for the liver, gonads and remaining eviscerated body, allowing complete reconstruction of individual eviscerated wet mass.
+The completeness of biometric records required for wet mass reconstruction was assessed at both individual and pooled-sample levels. For G0 sole, individual wet masses were harmonised according to the original weighing procedures, without imputation of missing measurements. Reconstructed pool masses were provided only when harmonised eviscerated wet masses were available for all individuals (269 of 303 individual masses and 11 of 16 complete pools). For G2 sole, all 11 individuals had recorded wet masses for the liver, gonads and remaining eviscerated body, allowing complete reconstruction of individual eviscerated wet mass.
+
+The completeness of sediment stable isotope measurements was verified for all 24 sediment samples. Both δ¹³C and δ¹⁵N values were available for each sample, and their consistency between the sediment metadata and the combined isotope dataset was assessed using the original sample identifiers.
 
 All target contaminant families were represented in each G2 tissue category. Analytical coverage was complete for the remaining eviscerated body, whereas some liver and gonad samples had incomplete compound panels, notably because of limited biological material. Unavailable analytical results were retained as missing values rather than interpreted as concentrations below the LOQ.
 
@@ -352,7 +364,7 @@ A comparison of positive concentration records with their corresponding referenc
 
 ## Reproducibility of data preparation
 
-The preparation scripts in `data-raw`, the internal helper flat file (`dev/flat_build.Rmd`) and the entry point `00_RUN_ALL_FROM_SCRATCH.R` build the package datasets from the source workbook and a frozen taxonomic reference snapshot. The workflow checks analytical keys, the expected compound panels, the correspondence between censored measurements and LOQs, and sample metadata linkage. Positive concentrations below reference LOQs are flagged using `estimated` and listed in a validation report without modifying their original numerical values. Isotope identifier conflicts are also reported without silently removing observations. File hashes and session information are recorded at each rebuild.
+The preparation scripts in `data-raw`, the internal helper flat file (`dev/flat_build.Rmd`) and the entry point `00_RUN_ALL_FROM_SCRATCH.R` build the package datasets from the source workbook and a frozen taxonomic reference snapshot. The workflow checks analytical keys, the expected compound panels, the correspondence between censored measurements and LOQs, and sample metadata linkage. Positive concentrations below reference LOQs are flagged using `estimated` and listed in a validation report without modifying their original numerical values. Repeated isotope identifiers are also reported without silently removing observations. The two previously identified CAPES metadata conflicts were resolved in the source workbook; the current diagnostic contains no repeated identifiers. File hashes and session information are recorded at each rebuild.
 
 The harmonisation of total length measurements between CAPES and CHOPIN records was verified by comparing converted values with their original numerical values and source units.
 
@@ -390,13 +402,13 @@ The dataset is therefore suited to analyses that explicitly account for sampling
 
 For descriptive analyses and methodological sensitivity assessments, the package provides explicit lower-bound (zero), middle-bound (LOQ/2) and upper-bound (LOQ) substitution via `substitute_censored()`. These substitutions represent alternative analytical scenarios rather than estimates of the true unobserved concentrations.
 
-The functions `sum_contamination()` and `contamination_profile()` require an explicit panel of compounds; strict sums require all expected compounds to be available after substitution, and partial sums and completeness are provided separately. Relative contributions are undefined for missing or zero totals. Cross-matrix comparisons require a common compound panel and concentration basis.
+For analyses requiring mass-normalised concentrations, apply any censoring substitution on the canonical dry-weight table before conversion. Missing normalisation factors yield missing converted values without altering the source censoring status. The functions `sum_contamination()` and `contamination_profile()` require an explicit panel of compounds; strict sums require all expected compounds to be available after substitution, and partial sums and completeness are provided separately. Relative contributions are undefined for missing or zero totals. Cross-matrix comparisons require a common compound panel and concentration basis.
 
 Users should consider compound- and matrix-specific analytical performance when selecting contaminants for further analyses, particularly when calculating contaminant sums, comparing chemical profiles, or estimating trophic transfer metrics. Analytical records are retained irrespective of their suitability for individual research applications. Study-specific compound selection criteria should therefore be explicitly defined and documented.
 
 Positive concentrations flagged below reference LOQs should be distinguished from the original left-censored observations. Although these positive values are retained in the distributed dataset, reference LOQs may not represent their exact sample-specific analytical limits. Depending on the analytical objectives, users may retain these numerical values or examine alternative treatments in sensitivity analyses, including left-censoring at the corresponding reference LOQ. Such recoding constitutes an additional analytical assumption rather than a reconstruction of the original laboratory classification. Observation-specific limits of detection (LODs) are not available, preventing the direct implementation of interval-censoring between the LOD and LOQ for these observations.
 
-The distributed dataset retains all available analytical results, including compounds that were never or rarely detected. PFBA was not detected in any of the analysed sediment or biological samples, whereas PFECHS was detected in only one benthic sample. Users should consider compound-specific detection frequencies, censoring rates and sample sizes when selecting compounds for statistical analyses and estimating trophic transfer metrics.
+The distributed dataset retains all available analytical results, including compounds that were never or rarely detected. PFBA had no positive concentration records (134 left-censored and 14 missing), whereas PFECHS had one positive concentration record in a benthic sample. Users should consider compound-specific detection frequencies, censoring rates and sample sizes when selecting compounds for statistical analyses and estimating trophic transfer metrics.
 
 # Data Availability
 

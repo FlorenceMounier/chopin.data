@@ -120,13 +120,33 @@ si_table_caption <- function(ft) {
 }
 ```
 
-## Stable isotope analysis of biological samples
+## Stable isotope analysis
 
-Sample preparation and analytical protocols were previously published (@lauzent_etude_2017) and are summarized below. 
+Sample preparation and analytical protocols were previously described in @lauzent_etude_2017 and are summarized below.
 
-Ground biological samples were defatted by accelerated solvent extraction (ASE; 100 °C, 100 bar) using dichloromethane prior to isotope analysis to minimize bias in δ¹³C measurements associated with the lower δ¹³C signature of lipids relative to other biochemical components. Sediments can contain highly variable amounts of carbonates, which can skew the δ¹³C value. For this reason, inorganic carbon was removed prior to δ¹³C analysis by adding 2 N HCl drop by drop until the effervescence ceased, followed by drying. The δ¹⁵N analyses were performed without this preliminary extraction. The material was then recovered, stored in microtubes and sample mass was adjusted when necessary according to matrix characteristics: approximately 15–20 mg for δ¹⁵N sediment analyses, 2 mg for δ¹³C sediment analyses, and 0.2 ± 0.1 mg for δ¹³C and 0.5 ± 0.1 mg for δ¹⁵N biota analyses (CHOPIN; @gallienEtudeComparativeLecodynamique2021).
+### Biological sample preparation
 
-Carbon and nitrogen stable isotope ratios were measured using a Thermo Finnigan Delta V Plus EA–IRMS coupled to a Conflo IV interface. Samples were flash-combusted at 1020 °C, with subsequent reduction at 650 °C and chromatographic separation of the resulting gases before IRMS analysis. Isotope-ratio calibration was performed using USG24 graphite for δ¹³C and IAEA-N2 ammonium sulfate for δ¹⁵N. Quality-control materials were analyzed every ten biological samples and every five sediment samples. Analytical precision, estimated from repeated analyses of reference materials, ranged from 0.19 to 0.34‰ for δ¹³C and from 0.23 to 0.29‰ for δ¹⁵N in the present study (@gallienEtudeComparativeLecodynamique2021).
+Ground biological samples were defatted prior to both carbon (δ¹³C) and nitrogen (δ¹⁵N) stable isotope analyses. Lipid removal was performed to minimize the influence of biochemical composition on isotope signatures, particularly the bias associated with the lower δ¹³C signature of lipids relative to other biochemical components.
+
+Biological material was deposited onto glass microfiber filters (GF/F, 0.7 µm pore size, Whatman), previously combusted at 450 °C for 6 h. Lipids were extracted by accelerated solvent extraction (ASE) using dichloromethane at 100 °C and 100 bar. Following extraction, the defatted biological material was recovered and stored in microcentrifuge tubes until isotope analysis.
+
+For δ¹³C measurements, approximately 0.2 ± 0.1 mg of defatted biological material was weighed using a high-precision microbalance and transferred into tin capsules (5 mm diameter, 8 mm height, 157 µL volume; Thermo Scientific). For δ¹⁵N measurements, the sample mass was adjusted according to matrix characteristics, with a typical test portion of approximately 0.5 mg.
+
+### Sediment sample preparation
+
+Sediments may contain variable amounts of inorganic carbon in the form of carbonates, potentially influencing the δ¹³C signature of sedimentary organic matter. Carbonates were therefore removed prior to δ¹³C analysis.
+
+Approximately 2 mg of sediment was weighed into silver capsules (5 mm diameter, 8 mm height, 157 µL volume; Thermo Scientific). Hydrochloric acid (2 N HCl) was added dropwise until effervescence ceased. The capsules were subsequently dried overnight on a heating plate, and complete drying was verified by checking mass stability. Each silver capsule was then enclosed within a larger tin capsule (10 mm diameter, 10 mm height, 785 µL volume; Thermo Scientific) prior to analysis.
+
+For δ¹⁵N measurements, sediment samples were analyzed without acid treatment. Approximately 15–20 mg of sediment was weighed directly into large-volume tin capsules.
+
+### Stable isotope measurements and quality control
+
+Carbon and nitrogen stable isotope ratios were measured using a Thermo Finnigan Delta V Plus elemental analyzer–isotope ratio mass spectrometry system (EA–IRMS) coupled to a ConFlo IV interface. Samples were flash-combusted at 1020 °C, followed by reduction at 650 °C and chromatographic separation of the resulting gases prior to isotope ratio measurement.
+
+Isotope-ratio calibration was performed using USG24 graphite for δ¹³C and IAEA-N2 ammonium sulfate for δ¹⁵N. Quality-control materials were analyzed every ten biological samples and every five sediment samples.
+
+Analytical precision, estimated from repeated measurements of reference materials, ranged from 0.19 to 0.34‰ for δ¹³C and from 0.23 to 0.29‰ for δ¹⁵N in the present study (@gallienEtudeComparativeLecodynamique2021).
 
 ## Lipid content measurements
 
@@ -170,7 +190,7 @@ For biota samples, quantitative analyses were performed by liquid chromatography
 
 ### Analytical quality assurance and quality control (QA/QC)
 
-Analytical quality assurance included compound-class-specific internal or surrogate standards added prior to extraction, procedural blanks, fortified control samples, reference materials, and compound- and matrix-specific limits of detection and quantification. Procedural blanks were used to assess contamination introduced during sample preparation, fortified control samples to evaluate repeatability, and reference materials with known contaminant concentrations to assess analytical accuracy. Instrumental contamination was monitored using no-injection and solvent blanks where applicable. Where specified by the analytical protocol, measured concentrations were blank-corrected and normalized to the extracted sample mass.
+Analytical quality assurance included compound-class-specific internal or surrogate standards added prior to extraction, procedural blanks, fortified control samples, reference materials, and compound- and matrix-specific limits of detection and quantification. Procedural blanks were used to assess contamination introduced during sample preparation, fortified control samples to assess recovery and its dispersion, and reference materials with known contaminant concentrations to assess analytical accuracy. Instrumental contamination was monitored using no-injection and solvent blanks where applicable. Where specified by the analytical protocol, measured concentrations were blank-corrected and normalized to the extracted sample mass.
 
 #### PFAS quality-control
 
@@ -179,11 +199,11 @@ The reference sample consisted of a certified material (Lake Michigan Fish Tissu
 
 ##### PFAS Instrumental quality-control
 
-Trace amounts of several compounds were occasionally detected in instrumental blanks (10–170 pg). Compound-specific instrumental limits of quantification are summarized in Table \@ref(tab:tab-PFAS-limits-biota), including their mean, standard deviation, median and range across the available analytical determinations. Calibration curves were verified at the beginning of each sequence, and quality-control standards were analyzed every 10–15 samples, with an overall accuracy and precision of 103 ± 15% (n = 14). PFAS extracts were quantified by internal calibration using isotope dilution. For each isomer, quantification and, where applicable, confirmation transitions were required to have a signal-to-noise ratio >3. For each compound, the amount measured in the samples was corrected for the amount measured in the corresponding procedural blank, and then normalized to sample mass.
+Trace amounts of several compounds were occasionally detected in instrumental blanks (10–170 pg). Compound-specific instrumental limits of quantification are summarized in Table S\@ref(tab:tab-PFAS-limits-biota), including their mean, standard deviation, median and range across the available analytical determinations. Calibration curves were verified at the beginning of each sequence, and quality-control standards were analyzed every 10–15 samples, with an overall reported recovery of 103 ± 15% (n = 14). PFAS extracts were quantified by internal calibration using isotope dilution. For each isomer, quantification and, where applicable, confirmation transitions were required to have a signal-to-noise ratio >3. For each compound, the amount measured in the samples was corrected for the amount measured in the corresponding procedural blank, and then normalized to sample mass.
 
 ##### Biota PFAS quality-control
 
-Method performance in biota was assessed using the spiked sole PFC no. 20 control sample (15 replicates per compound). Compound-specific results are provided in Table \@ref(tab:tab-PFAS-biota-repeatability) while accuracy, assessed using replicates (n = 13) of SRM 1947 (Lake Michigan Fish Tissue), is reported in Table \@ref(tab:tab-PFAS-biota-accuracy). 
+Method performance in biota was assessed using the spiked sole PFC no. 20 control sample (15 replicates per compound). Compound-specific results are provided in Table S\@ref(tab:tab-PFAS-biota-repeatability) while accuracy, assessed using replicates (n = 13) of SRM 1947 (Lake Michigan Fish Tissue), is reported in Table S\@ref(tab:tab-PFAS-biota-accuracy). 
 
 PFBA exhibited particularly poor analytical performance in fortified biological control samples, with a reported mean recovery of −45 ± 217%. This result indicates substantial uncertainty in recovery estimation. Together with the relatively high biota LOQ, these limitations preclude reliable interpretation of PFBA non-detections in biological samples. The corresponding quality-control results and censored analytical records are nevertheless retained for transparency.
 
@@ -252,11 +272,11 @@ flextable(PFAS_biota_accuracy) |>
 
 ##### Sediment PFAS quality-control
 
-Method performance in sediment was assessed using spiked Fontainebleau sand (four replicates per compound; Table \@ref(tab:tab-PFAS-sediment-quality)). FOSAA was the only compound for which the recovery interval did not encompass 100% (73 ± 11%; range: 62–85%).
+Method performance in sediment was assessed using spiked Fontainebleau sand (four replicates per compound; Table S\@ref(tab:tab-PFAS-sediment-quality)). FOSAA was the only compound for which the recovery interval did not encompass 100% (73 ± 11%; range: 62–85%).
 
-PFBA was not detected in any of the analysed environmental samples. Its analytical results are retained in the distributed dataset for completeness, although this compound was not considered in the interpretation of contamination patterns.
+No positive PFBA concentration was reported in the environmental dataset. Its left-censored and missing records are retained for completeness. The absence of positive measurements should not be interpreted as environmental absence.
 
-```{r, tab.id="tab-PFAS-sediment-quality", tab.cap="Recovery (%) and repeatability of the experimental PFAS analysis protocol for sediment assessed using spiked Fontainebleau sand (n = 4)."}
+```{r, tab.id="tab-PFAS-sediment-quality", tab.cap="Recovery (%) of PFAS in fortified sediment control samples (Fontainebleau sand) (n = 4)."}
 
 PFAS_sediment_rep_accu <- tribble(
   ~`Sub-family`, ~Compound, ~`Mean (± sd)`, ~`Median (min - max)`,
@@ -312,9 +332,9 @@ flextable(PFAS_sediment_rep_accu) |>
 
 #### PFAS limits of quantification
 
-The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table \@ref(tab:tab-PFAS-limits-biota) for biota and Table \@ref(tab:tab-PFAS-limits-sediment) for sediments.
+The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table S\@ref(tab:tab-PFAS-limits-biota) for biota and Table S\@ref(tab:tab-PFAS-limits-sediment) for sediments.
 
-The sediment LOQs for MeFOSAA, 4:2-FTSA and 10:2-FTSA are reported using their non-rounded values to preserve numerical accuracy and avoid reporting zero-valued quantification limits. These values were derived from the corresponding non-rounded detection limits using the laboratory-specific LOQ calculation procedure.
+The sediment LOQs for MeFOSAA, 4:2-FTSA and 10:2-FTSA are reported using their non-rounded values to preserve numerical accuracy and avoid reporting zero-valued quantification limits. The values are retained at the precision recorded in the harmonised source workbook. Their original unrounded analytical provenance and calculation should be confirmed with the laboratory. <!-- F12: obtain confirmation of the original LOD values and LOQ = 3 × LOD for these three compounds. -->
 
 For both sediment and biological matrices, PFAS observations coded as zero in the source database correspond to concentrations below the applicable LOQs. The matrix-specific LOQs reported in these tables are used as censoring thresholds in the distributed concentration dataset. Missing analytical results are distinguished from left-censored observations and are not assigned a numerical concentration.
 
@@ -443,11 +463,11 @@ flextable(PFAS_limits_sediment) |>
 
 #### PCB quality control and limits of quantification
 
-The analytical quality of PCB determinations was assessed using procedural blanks, the CB-198 surrogate recovery standard, repeatability tests, and two certified reference materials (CRMs). All procedural blanks (n = 10) showed PCB responses below the lowest calibration standards and corresponding LOQs, indicating no significant contamination during sample preparation and analysis. Congener-specific instrumental limits of detection (LODi) and quantification (LOQi) were estimated from calibration curves using the residual standard deviation (σ) and slope (a) of the linear regression (LODi = 3.3 × σ/a; LOQi = 10 × σ/a), following analytical validation guidance [@ichQ2R22023; @iso1184352008]. These instrumental limits were converted into matrix-specific limits (ng g⁻¹ dw) based on final extract volumes and sample dry weights (Table \@ref(tab:pcb-limits)).
+The analytical quality of PCB determinations was assessed using procedural blanks, the CB-198 surrogate recovery standard, repeatability tests, and two certified reference materials (CRMs). All procedural blanks (n = 10) showed PCB responses below the lowest calibration standards and corresponding LOQs, indicating no significant contamination during sample preparation and analysis. Congener-specific instrumental limits of detection (LODi) and quantification (LOQi) were estimated from calibration curves using the residual standard deviation (σ) and slope (a) of the linear regression (LODi = 3.3 × σ/a; LOQi = 10 × σ/a), following analytical validation guidance [@ichQ2R22023; @iso1184352008]. These instrumental limits were converted into matrix-specific limits (ng g⁻¹ dw) based on final extract volumes and sample dry weights (Table S\@ref(tab:pcb-limits)).
 
 CB-198, added prior to extraction as a surrogate recovery standard, showed a mean recovery of 97 ± 8% (mean ± SD). Repeatability, assessed using ten aliquots of a homogenized fish sample used as an in-house laboratory control material, showed coefficients of variation below 10% for all congeners.
 
-Method accuracy and precision were evaluated using six replicates of SRM 1941b (marine sediment) and SRM 2977 (mussel tissue). Compound-specific recoveries and dispersion are reported in Table \@ref(tab:pcb-crm-recovery). PCB concentrations in field samples were not corrected for recovery rates.
+Method accuracy and precision were evaluated using six replicates of SRM 1941b (marine sediment) and SRM 2977 (mussel tissue). Compound-specific recoveries and dispersion are reported in Table S\@ref(tab:pcb-crm-recovery). PCB concentrations in field samples were not corrected for recovery rates.
 
 ```{r, tab.id="pcb-limits", tab.cap="Instrumental detection and quantification limits and corresponding matrix-specific detection and quantification limits for each PCB congener. Matrix-specific limits are presented as minimum–maximum values according to the dry weight of the extracted samples and the final extract volume."}
 PCB_limits <- tribble(
@@ -557,45 +577,23 @@ Accuracy, expressed as deviation from assigned values determined using the in-ho
 
 Limits of quantification (LOQs) were determined using a signal-to-noise ratio of 3 for the least intense monitored ion, applying an analytical criterion adapted from Commission Regulation (EU) 2017/644 [@europeanCommission2017644]. For compounds detected in procedural blanks, LOQs were determined as three times the mean blank value, according to the laboratory's analytical protocol. Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass.
 
-Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass. Median LOQs (n = 98) were 9.2, 4.7 and 14.7 pg g⁻¹ dw for α-, β- and γ-HBCDD, respectively.
+The laboratory reported median LOQs of 9.2, 4.7 and 14.7 pg g⁻¹ dw for α-, β- and γ-HBCDD, respectively (reported n = 98). The definition of this laboratory denominator is not specified in the distributed records. <!-- F12: confirm the denominator of 98 with the laboratory. -->
 
 For biological HBCDD measurements, observations coded as zero in the source database correspond to concentrations below their respective sample-specific LOQs. The distributed dataset provides sample- and diastereoisomer-specific LOQs for 125 left-censored HBCDD observations in biological samples. This number refers to individual analytical records rather than independent biological samples. Individual numerical LOQs are not available in the distributed dataset for positive biological HBCDD concentrations. These thresholds are distributed in the R package as the `hbcdd_loq` dataset and are incorporated into the `contaminant_concentrations` dataset as the corresponding censoring thresholds.
 
-All positive HBCDD concentrations reported for biological samples were confirmed to be above their respective sample-specific LOQs. Numerical LOQs for these quantified observations were not available in the source dataset.
+All positive HBCDD concentrations reported for biological samples were confirmed to be above their respective sample-specific LOQs. The counts of distributed individual censoring thresholds are summarised in Table S\@ref(tab:hbcdd-biota-limits); the full numerical thresholds are available in `hbcdd_loq` and its open-format CSV export.
 
-```{r, tab.id="hbcdd-biota-limits", tab.cap="Sample-specific limits of quantification (ng g⁻¹ dry weight) for HBCDD diastereoisomers in biological samples with left-censored measurements. Empty cells indicate that no individual LOQ was provided for the corresponding isomer."}
-
+```{r, tab.id="hbcdd-biota-limits", tab.cap="Number of individual HBCDD quantification thresholds distributed for left-censored biological measurements, by matrix and diastereoisomer. These counts refer to analytical records, not independent samples."}
 hbcdd_loq_table <- chopin.data::hbcdd_loq |>
-  select(matrix, sample_TAG, sample_type, compound, loq) |>
-  pivot_wider(
-    names_from = compound,
-    values_from = loq
-  ) |>
-  arrange(matrix, sample_TAG, sample_type) |>
-  select(
-    matrix, sample_TAG, sample_type,
-    a.HBCDD, b.HBCDD, g.HBCDD
-  )
-
+  count(matrix, compound, name = "n") |>
+  pivot_wider(names_from = compound, values_from = n, values_fill = 0L) |>
+  select(matrix, a.HBCDD, b.HBCDD, g.HBCDD) |>
+  mutate(Total = a.HBCDD + b.HBCDD + g.HBCDD)
 flextable(hbcdd_loq_table) |>
-  set_header_labels(
-    matrix = "Matrix",
-    sample_TAG = "Sample ID",
-    sample_type = "Sample type",
-    a.HBCDD = "α-HBCDD",
-    b.HBCDD = "β-HBCDD",
-    g.HBCDD = "γ-HBCDD"
-  ) |>
-  colformat_double(
-    j = c("a.HBCDD", "b.HBCDD", "g.HBCDD"),
-    digits = 5,
-    na_str = "",
-    decimal.mark = "."
-  ) |>
+  set_header_labels(matrix = "Matrix", a.HBCDD = "α-HBCDD",
+    b.HBCDD = "β-HBCDD", g.HBCDD = "γ-HBCDD") |>
   align(align = "center", part = "all") |>
-  align(j = "sample_TAG", align = "left", part = "body") |>
-  valign(valign = "center", part = "all") |>
-  fontsize(size = 8, part = "all") |>
+  fontsize(size = 9, part = "all") |>
   bold(part = "header") |>
   autofit() |>
   si_table_caption()
@@ -610,7 +608,7 @@ Quality-control procedures and analytical limits for HBCDD isomers in sediment s
 
 Potential instrumental contamination was monitored at the beginning, during and at the end of each analytical sequence by injecting methanol blanks. None of the three HBCDD diastereoisomers was detected in the instrumental blanks.
 
-Isomer-specific instrumental limits of quantification are summarized in Table \@ref(tab:hbcdd-sediment-limits), based on 24 determinations per diastereoisomer. Calibration curves were checked at the beginning of each analytical sequence, with coefficients of determination (R²) greater than 0.99.
+Isomer-specific instrumental limits of quantification are summarized in Table S\@ref(tab:hbcdd-sediment-limits), based on 24 determinations per diastereoisomer. Calibration curves were checked at the beginning of each analytical sequence, with coefficients of determination (R²) greater than 0.99.
 
 The instrumental response relative to a control solution was 98% (range: 89–113%). Quantification and confirmation transitions were systematically checked for each diastereoisomer.
 
@@ -620,7 +618,7 @@ None of the HBCDD isomers was detected in procedural blanks. Quantification was 
 
 Method performance was assessed using spiked Fontainebleau sand (n = 6) and a spiked environmental sediment sample collected at station 06FNproxR8 (n = 5).
 
-Isomer-specific mean recoveries, standard deviations, medians and ranges are presented in Table \@ref(tab:hbcdd-sediment-recovery).
+Isomer-specific mean recoveries, standard deviations, medians and ranges are presented in Table S\@ref(tab:hbcdd-sediment-recovery).
 
 Recovery was dependent on both the HBCDD diastereoisomer and the control material. In fortified environmental sediment, γ-HBCDD showed particularly high and variable recovery compared with α- and β-HBCDD. These results indicate a potential matrix-related positive bias and should be considered when interpreting sediment concentrations.
 
@@ -663,7 +661,7 @@ The higher recoveries and greater variability observed for the spiked environmen
 
 **Limits of detection and quantification.**
 
-Instrumental limits of quantification, together with matrix-specific limits of detection (LODs) and quantification (LOQs) applicable to sediment extracts, are presented in Table \@ref(tab:hbcdd-sediment-limits).
+Instrumental limits of quantification, together with matrix-specific limits of detection (LODs) and quantification (LOQs) applicable to sediment extracts, are presented in Table S\@ref(tab:hbcdd-sediment-limits).
 
 No HBCDD diastereoisomers were detected in instrumental or procedural blanks. The matrix-specific LOQs were approximately three times the corresponding LODs, with minor differences attributable to rounding.
 

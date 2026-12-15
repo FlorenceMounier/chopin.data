@@ -5,7 +5,7 @@
 \alias{sediment_samples}
 \title{Sediment sampling metadata}
 \format{
-A data frame with the following variables:
+A data frame with 24 rows and 35 variables:
 \describe{
 \item{year}{Sampling year.}
 \item{season}{Harmonized sampling season (spring/autumn where applicable).}
@@ -29,6 +29,12 @@ concentration (mol/g dw), calculated from Corg_mg_g using a molar mass of 12 g/m
 a molar mass of 14 g/mol.}
 \item{C_over_N_mol}{Numeric. Molar carbon-to-nitrogen ratio (mol/mol), calculated as Corg_mol_g
 divided by Norg_mol_g.}
+\item{delta13C}{Numeric. Carbon stable isotope
+signature of sediment organic matter (per mille),
+measured after carbonate removal.}
+\item{delta15N}{Numeric. Nitrogen stable isotope
+signature of sediment (per mille), measured
+without prior acid treatment.}
 \item{0-63}{Source grain-size class (0-63 µm), percentage.}
 \item{63_125}{Source grain-size class (63–125 µm), percentage.}
 \item{125_250}{Source grain-size class (125–250 µm), percentage.}

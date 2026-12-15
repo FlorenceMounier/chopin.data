@@ -89,11 +89,11 @@ The package contains 29 R data objects, including 12 main datasets and reference
 | `benthos_info` | 16 | Benthic taxa and selected biological traits. |
 | `soles_info` | 1 | Common sole biological traits. |
 | `soles_G0_pools_biometrics` | 303 | Individual biometrics of fish allocated to G0 pools. |
-| `isotopes` | 285 | Carbon and nitrogen stable isotope records. |
+| `isotopes` | 307 | Carbon and nitrogen stable isotope records from sediment, benthos and common sole. |
 | `soles_stomach` | 3,373 | Digestive-tract observations from 568 fish, including records not selected for diet reconstruction. |
 | `species_classif` | 162 | Frozen taxonomic reference for eligible prey taxa. |
 
-The counts refer to the current dataset contract (version 0.1.0 development series). They describe records, not necessarily independent individuals or valid numerical measurements. In particular, 33 G2 tissue records correspond to 11 fish, and 16 G0 pools contain 303 fish. The `soles_stomach` dataset retains the original observation structure; 2,373 records from 552 fish meet the `eligible_prey` criterion.
+The counts refer to the current dataset contract (version 0.1.0 development series). They describe records, not necessarily independent individuals or valid numerical measurements. In particular, 33 G2 tissue records correspond to 11 fish, and 16 G0 pools contain 303 fish. The `soles_stomach` dataset retains the original observation structure; 2,373 records from 552 fish meet the `eligible_prey` criterion. Six fish have an explicitly empty digestive tract. The isotope table includes 100 CAPES benthos, 174 CAPES sole, eight CHOPIN benthos and one CHOPIN sole record. Of the 303 G0 fish, 269 have an eviscerated wet mass including liver; 11 of the 16 pools can be reconstructed completely.
 
 ### Chemical selection vectors and plotting palettes
 
@@ -238,7 +238,7 @@ benthos_ub <- benthos_hbcdd |>
   substitute_censored(method = "UB")
 ```
 
-`concentration_used` contains the analysis values; `substitution_method` records the selected scenario. Positive records (including those flagged `estimated`) and missing observations remain unchanged by substitution. These are deterministic reference-LOQ scenarios, not fitted concentration distributions or statistical confidence intervals.
+`concentration_used` contains the analysis values; `substitution_method` records the selected scenario. Apply substitution to the original dry-weight table **before** concentration conversion. A missing or invalid normalising percentage leaves converted values missing even though the original censoring flag is unchanged. Do not reapply substitution to such a converted table; restart from the canonical dry-weight observations. Positive records (including those flagged `estimated`) and missing observations remain unchanged by substitution. These are deterministic reference-LOQ scenarios, not fitted concentration distributions or statistical confidence intervals.
 
 ### Convert the concentration basis
 
@@ -301,7 +301,8 @@ Study-specific exclusions (e.g. low detection frequencies), modelling assumption
 | `data-raw/5-data_formatting_contamination.R` | Combined long-format chemistry and validation diagnostics. |
 | `data-raw/6-data_formatting_isotopes.R` | Stable isotope records and conflict diagnostics. |
 | `data-raw/7-data_formatting_stomach_content.R` | Digestive-tract observations and taxonomic reference. |
-| `data-raw/validation/` | Diagnostic reports, build manifest and session information. |
+| `data-raw/validation/` | Diagnostic reports, build manifest, session information, independent rebuild comparison and archive export scripts. |
+| `archive-data/` | Candidate open-format data exports and metadata; not part of the installed package. |
 | `dev/flat_build.Rmd` | Canonical source of internal data-build helpers. |
 | `dev/flat_utils.Rmd` | Canonical source of public analytical functions. |
 | `dev/0-dev_history.Rmd` | Operational development notebook (not intended to be rendered). |
@@ -389,7 +390,7 @@ The rebuild runs scripts 0–7 in dependency order, checks analytical keys and c
 Restart R before installing the rebuilt package, then restart again before loading it for manuscript rendering (particularly under Windows):
 
 ```r
-devtools::install(upgrade = FALSE, build = TRUE)
+devtools::install(upgrade = "never", build = TRUE)
 ```
 
 ### Validation and provenance
@@ -399,13 +400,13 @@ The rebuild writes these files to `data-raw/validation/`:
 | File | Purpose |
 |:--|:--|
 | `concentrations_below_loq.csv` | Positive concentrations below the reference LOQ; diagnostic, not automatic recensoring. |
-| `isotope_conflicts.csv` | Conflicting isotope identifiers retained for review. |
+| `isotope_conflicts.csv` | Repeated isotope identifiers for review; currently header only. |
 | `build_manifest.tsv` | SHA-256 fingerprints of build inputs/code and final data objects, with object dimensions. |
 | `sessionInfo.txt` | Computational environment used for rebuilding. |
 
 Censoring counts are printed during rebuild. The two diagnostic CSVs are repository-level review outputs, not additional package datasets. The test suite checks source-cell preservation, analytical keys, sample coverage, censoring, LOQ matching, sample metadata, dietary records and analytical utility behaviour.
 
-For a release, repeat the rebuild in a separate clean session and compare the resulting R objects. Record the exact Git commit, source fingerprints, R and dependency versions, and Pandoc version. Freeze a successfully tested environment using `renv` and verify restoration from a clean checkout. Binary fingerprints may depend on the serialization environment; object equality is a separate check. A successful package check is not a substitute for scientific review or an independently reproduced build.
+For a release, run `Rscript data-raw/validation/verify_rebuild.R` from the repository root. It reconstructs the datasets in a temporary directory, compares all 29 R objects with the committed objects (including attributes) and leaves the working data untouched. The compatibility CI uses this check without activating renv. The manual reproducibility workflow restores the locked environment separately. The lockfile contains development and rendering dependencies; a clean restoration must still be demonstrated. Record the exact Git commit, source fingerprints, R and dependency versions, and Pandoc version. Freeze a successfully tested environment using `renv` and verify restoration from a clean checkout. Binary fingerprints may depend on the serialization environment; object equality is a separate check. A successful package check is not a substitute for scientific review or an independently reproduced build.
 
 ### Render the Data Descriptor and SI
 
@@ -421,7 +422,7 @@ Alternatively, in a terminal from the repository root:
 Rscript 01_RENDER_MANUSCRIPT.R
 ```
 
-The launcher compares the installed package version and selected data objects to the current checkout before rendering `manuscript/CHOPIN_data_paper.Rmd` and `manuscript/CHOPIN_data_paper_SI.Rmd`. Review both generated Word documents, including references, tables, figures, cross-references and author metadata. The manuscript files are not rendered by the data rebuild itself.
+The launcher compares the installed package version and selected data objects to the current checkout before rendering `manuscript/CHOPIN_data_paper.Rmd` and `manuscript/CHOPIN_data_paper_SI.Rmd`. Review both generated Word documents, including references, tables, figures, cross-references and author metadata. The manuscript files are not rendered by the data rebuild itself. Generated Word manuscripts are intentionally excluded from the reviewed source archive; regenerate them after installation. The Word templates are retained.
 
 ### Update the GitHub README
 
@@ -480,11 +481,17 @@ The data support investigations of contamination across matrices, benthic organi
 - All original left-censored observations have an applicable numerical LOQ. Positive values flagged below reference LOQs require separate consideration. The substitution utilities do not perform maximum-likelihood estimation or infer individual LODs.
 - Mean individual G0 wet mass, reconstructed eviscerated pool mass and measured extraction mass are distinct quantities. Reconstructed G2 eviscerated wet mass excludes the digestive tract and must not be interpreted as total wet mass before dissection.
 - The stomach-content records include observations that are not eligible prey for diet reconstruction. Use `eligible_prey` when appropriate; do not equate prey counts with biomass without additional assumptions.
-- Two isotope identifier conflicts remain available for review. Do not silently deduplicate conflicting observations.
+- The isotope dataset covers sediment, benthic organisms and common sole. Both carbon and nitrogen stable isotope signatures are available for all 24 CHOPIN sediment samples.
+- CAPES performed isotope analyses of biological samples from both sampling programmes. Tissue preparation and sampling coverage should be considered when combining biological records.
+- Sediment isotope signatures are provided in both `sediment_samples` and `isotopes`. These are the same analytical measurements, not independent observations.
 - The prey taxonomy is a frozen historical WoRMS snapshot; retrieval dates and AphiaID provenance should be completed when available.
 
 
 Refer to the Data Descriptor and SI for detailed sampling design, analytical methods, QA/QC and the scope of the distributed data. Outstanding analytical and editorial questions should be resolved before archival release.
+
+## Open-format data and metadata
+
+The machine-readable variable dictionary is provided in `inst/extdata/data_dictionary.csv`. The `archive-data/` directory contains candidate UTF-8 CSV exports of all 29 R data objects, with a record inventory, missingness and coverage summaries. These are preparation files, not a published data deposit. Regenerate the exports from the current `.rda` objects using `Rscript data-raw/validation/export_archive.R` after any rebuild, and review the data-use licence and redistribution permissions before release. See `archive-data/README.md` for the format and missing-value conventions.
 
 ## Citation and availability
 
