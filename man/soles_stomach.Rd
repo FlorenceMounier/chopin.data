@@ -12,8 +12,13 @@ tract observations. Source worksheet and row identify records.}
 \item{class}{Sole age class (G0, G1, G2).}
 \item{zone}{Sampling sector.}
 \item{site}{Source sampling station identifier.}
-\item{date}{Sampling date (as imported by readxl).}
-\item{hour}{Recorded sampling time (as imported by readxl).}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
+\item{hour}{Local sampling time (Europe/Paris), retained
+in its original imported representation. Any associated
+Excel reference date is a storage artefact and does not
+represent the actual sampling date.}
 \item{sex}{Recorded sex code.}
 \item{mass_stomach_full_g}{Numeric. Mass of the stomach including its contents, expressed
 in grams.}

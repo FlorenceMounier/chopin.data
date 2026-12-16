@@ -123,6 +123,7 @@ For workbook or data-preparation changes (also for a release), start a fresh ses
 
 ```{r, eval=FALSE}
 source("00_RUN_ALL_FROM_SCRATCH.R")
+source("01_RENDER_MANUSCRIPT.R")
 devtools::document()
 devtools::test()
 devtools::check()

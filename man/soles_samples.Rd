@@ -8,7 +8,9 @@
 A data frame with the following variables:
 \describe{
 \item{year}{Sampling year.}
-\item{date}{Sampling date (as imported by readxl).}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
 \item{season}{Harmonized sampling season (spring/autumn where applicable).}
 \item{zone}{Sampling sector.}
 \item{species}{Harmonized taxonomic identifier.}
@@ -22,14 +24,34 @@ body excluding the liver and gonads.}
 \item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
 \item{length_TL_cm_sd}{Standard deviation of individual total lengths in G0 pools (cm).}
 \item{length_SL_cm}{Standard length (cm; pool mean where applicable).}
-\item{mass_tot_gww}{Recorded total wet mass of an individual fish (g ww);
-NA for G0 pools and where unavailable. This field is distinct
-from reconstructed eviscerated wet mass.}
+\item{mass_tot_gww}{Recorded total wet mass of an
+individual fish before dissection (g ww).
+Reference wet mass used for G1 contaminant
+concentration reporting.
+NA for G0 pools and where unavailable.
+This field is distinct from reconstructed
+eviscerated wet mass.}
 \item{mass_tot_gww_sd}{Source standard deviation of individual wet masses (g), where available.}
-\item{dry_content_percent}{Dry mass as a percentage of wet mass.}
-\item{lip_dw_percent}{Lipid content (percent of dry mass).}
-\item{delta13C}{Carbon stable isotope signature (per mille).}
-\item{delta15N}{Nitrogen stable isotope signature (per mille).}
+\item{dry_content_percent}{Dry matter content
+(percent of wet mass), determined after dissection
+from weight loss during freeze-drying. For G0 and G1,
+it refers to the eviscerated homogenate, including
+the liver. For G2, it refers to the analysed
+body compartment.}
+\item{lip_dw_percent}{Lipid content (percent of dry
+mass), measured on the dissected biological material.
+For G0 and G1, it refers to the eviscerated
+homogenate. For G2, it refers to the analysed
+body compartment.}
+\item{delta13C}{Carbon stable isotope signature
+(per mille), where available. See the isotopes
+dataset for isotope-specific metadata and
+analytical protocol information.}
+
+\item{delta15N}{Nitrogen stable isotope signature
+(per mille), where available. See the isotopes
+dataset for isotope-specific metadata and
+analytical protocol information.}
 \item{mass_tissue_gww}{Measured wet mass of the
 corresponding G2 tissue compartment (g ww).}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
@@ -42,27 +64,35 @@ corresponding G2 tissue compartment (g ww).}
 \item{feeding_mode}{Functional feeding mode.}
 \item{mobility}{Functional mobility category.}
 \item{n_fish}{Number of individual records assigned to a G0 pool.}
-\item{mass_sum_fish_gww}{Sum of recorded individual wet masses before dissection
-for a G0 pool (g ww); not the measured homogenate or extraction mass.}
+\item{mass_sum_fish_gww}{Sum of recorded individual
+total wet masses before dissection for a G0 pool
+(g ww). Reference wet mass used for contaminant
+concentration reporting. This field does not
+represent the measured homogenate or extraction mass.}
 \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
 \item{sample_preparation}{Character. Description
 of the biological material prepared for chemical
 analysis, including evisceration, pooling and
 tissue separation where applicable.}
-
+\item{concentration_basis}{Character. Biological
+reference material used to express contaminant
+concentrations. For G0 and G1, concentrations
+are expressed relative to the total fish mass
+before dissection, with dry and lipid reference
+masses estimated from the biochemical composition
+of the eviscerated homogenate. For G2, concentrations
+refer to the analysed body compartment (liver,
+gonads or rest).}
 \item{n_fish_eviscerated_mass}{Number of individuals
 within a G0 pool with available reconstructed
 eviscerated wet mass including the liver.}
-
 \item{eviscerated_mass_completeness}{Proportion of
 individuals in a G0 pool for which eviscerated
 wet mass can be reconstructed (0 to 1).}
-
 \item{mass_pool_eviscerated_gww}{Reconstructed G0
 pool wet mass excluding the digestive tract but
 including the liver (g ww). NA when any required
 individual component mass is missing.}
-
 \item{mass_G2_eviscerated_gww}{Reconstructed individual
 G2 eviscerated wet mass (g ww), calculated as the
 sum of liver, gonad and remaining body wet masses.
@@ -94,6 +124,26 @@ Join to contaminant_concentrations using matrix,
 sample_TAG and sample_type.
 }
 \details{
+\strong{Concentration reporting basis:}
+
+For G0 and G1, contaminant concentrations are expressed
+relative to the total fish mass before dissection,
+although the digestive tract was excluded from chemical
+analysis.
+
+Reference dry and lipid masses are estimated by applying
+the dry matter and lipid fractions measured in the
+eviscerated homogenate to the total wet mass before
+dissection.
+
+For G2, concentrations and biochemical composition
+refer to the respective analysed body compartment.
+
+The concentration reporting basis is distinct from
+the biological material prepared for chemical analysis.
+Contaminants present in the excluded digestive tract
+are not accounted for.
+
 \strong{G0 pooled samples:}
 
 Source mean individual wet mass and the sum of recorded

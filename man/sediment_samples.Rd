@@ -13,10 +13,22 @@ A data frame with 24 rows and 35 variables:
 \item{type}{Source sediment sample type.}
 \item{site}{Source sampling station identifier.}
 \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-\item{lat}{Recorded latitude (source notation).}
-\item{lon}{Recorded longitude (source notation).}
-\item{date}{Sampling date (as imported by readxl).}
-\item{hour}{Recorded sampling time (as imported by readxl).}
+\item{lat}{Numeric. Latitude in decimal degrees,
+converted from the original degrees and decimal minutes.
+WGS84 is assumed.}
+\item{lon}{Numeric. Longitude in decimal degrees,
+converted from the original degrees and decimal minutes.
+WGS84 is assumed.}
+\item{lat_raw}{Character. Original latitude in degrees
+and decimal minutes, as recorded in the source workbook.}
+\item{lon_raw}{Character. Original longitude in degrees
+and decimal minutes, as recorded in the source workbook.}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
+\item{hour}{Local sampling time (Europe/Paris).
+Original source representations are retained, including
+Excel fractions of a day and textual time intervals.}
 \item{Corg_percent}{Numeric. Organic carbon mass percentage relative to sediment dry mass.}
 \item{N_percent}{Numeric. Nitrogen mass percentage
 relative to sediment dry mass.}
@@ -70,9 +82,20 @@ are derived from the recorded elemental mass percentages.
 These derived variables retain the calculations performed
 in the original source workbook, using molar masses
 of 12 g/mol for carbon and 14 g/mol for nitrogen.
-
 The original numerical values are retained without
 recalculation. Organic carbon normalisation of
 contaminant concentrations uses Corg_percent.
+
+\strong{Geographic coordinates.}
+Geographic coordinates were converted from degrees and
+decimal minutes to decimal degrees. Original coordinate
+strings are retained for traceability.
+A WGS84 geographic coordinate reference system (EPSG:4326)
+is assumed, although the original geodetic datum was not
+explicitly documented. No transformation between geodetic
+reference systems was applied.
+Sampling dates and times refer to local time in metropolitan
+France (Europe/Paris). Original temporal representations
+are retained.
 }
 \keyword{datasets}

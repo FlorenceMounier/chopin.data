@@ -43,7 +43,9 @@ movement or repositioning within or on the sediment, and
 }
 }
 \source{
-CHOPIN project benthic trait reference table.
+CHOPIN project benthic trait reference table,
+based on the scientific expertise of the Cellule
+de Suivi du Littoral Normand (CSLN).
 }
 \description{
 Reference table describing the benthic taxa analysed in the CHOPIN
@@ -60,5 +62,13 @@ using the \code{species} variable.
 Feeding-mode categories describe the dominant trophic strategy assigned
 to each taxon, whereas mobility categories describe the general degree
 of movement of organisms within or over the sediment.
+
+Feeding-mode and mobility categories follow a simplified
+functional classification developed specifically for the
+CHOPIN project, based on the scientific expertise of the
+Cellule de Suivi du Littoral Normand (CSLN).
+These categories represent taxon-level functional
+assignments rather than individual-level measurements.
+The original classification is retained unchanged.
 }
 \keyword{datasets}

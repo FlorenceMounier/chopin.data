@@ -54,3 +54,37 @@ Complete numerical censoring thresholds are available for all 2,936 left-censore
   available years, station identifiers and coordinates.
 - Updated the machine-readable data dictionary,
   data integrity tests and open-format archive.
+- Corrected the total wet mass of individual `06-17/CC1-FS5-Sole-G0/3` to 1.4671 g
+- Added `concentration_basis` to `soles_samples` to distinguish
+  the analysed biological material from the reference mass used
+  for contaminant concentration reporting.
+- Clarified dry-weight, wet-weight and lipid-weight concentration
+  reporting conventions for G0, G1 and G2 common sole.
+  Original concentration values and conversion formulas remain
+  unchanged.
+- Documented distinct stable isotope analytical protocols
+  for CHOPIN biological samples, CAPES biological samples
+  and CHOPIN sediments.
+- Added `isotope_protocol`, `isotope_analyst` and
+  `isotope_lipid_treatment` to the `isotopes` dataset.
+- Clarified differences between solvent-based lipid
+  extraction and C:N-based mathematical normalization.
+- Updated the isotope documentation, FAIR data dictionary,
+  Data Descriptor and Supplementary Information.
+- Original stable isotope values remain unchanged.
+- Harmonised geographic coordinates to decimal degrees in
+  `sediment_samples` and `isotopes`.
+- Added `lat_raw` and `lon_raw` to preserve original
+  coordinate representations.
+- Documented the assumed WGS84 coordinate reference system
+  (EPSG:4326).
+- Added the confirmed CAPES sampling year (2019) to
+  `isotopes`.
+- Documented local sampling time conventions
+  (Europe/Paris) without altering source temporal values.
+- Documented the upload date of the frozen WoRMS
+  taxonomic reference snapshot (15 October 2026).
+- Extended data integrity tests and updated the
+  machine-readable data dictionary.
+- Documented the origin of the benthic functional trait
+  classification, based on CSLN scientific expertise.

@@ -13,3 +13,14 @@ The index preserves vector order; name is empty for unnamed vectors.
   doctoral theses and research reports associated with
   the original research programmes and previous
   scientific applications of the distributed data.
+
+### Data representation and interpretation
+
+- Empty CSV fields represent missing values (`NA` in R), not numerical zeros.
+- Logical variables retain their `TRUE` and `FALSE` values.
+- Original observation codes and categorical values are retained and described in the data dictionary.
+- Date-time variables are exported using the ISO 8601 representation of their stored values. Sampling dates and times refer to local time in metropolitan France (Europe/Paris). UTC storage conventions and Excel reference dates should not be interpreted as actual UTC sampling timestamps.
+- Geographic coordinates are harmonised to decimal degrees, with WGS84 (EPSG:4326) assumed. Original coordinate representations are retained where available.
+- Dataset-specific keys and relationships are described in the data dictionary. Chemical sampling units, individual observations and taxonomic identifiers are not interchangeable.
+
+All CSV exports are generated from the R datasets using `data-raw/validation/export_archive.R` after a validated data rebuild.

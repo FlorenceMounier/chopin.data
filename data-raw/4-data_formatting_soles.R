@@ -105,7 +105,7 @@ g2_summary <- soles_raw |>
 
 # ---- Assemble sole sampling and biological metadata ----
 # Preserve the analytical sampling key.
-# Describe biological preparation explicitly.
+# Describe biological preparation and concentration reporting basis.
 # Keep measured and reconstructed wet masses distinct.
 
 soles_samples <- sample_metadata(soles_raw) |>
@@ -126,47 +126,35 @@ soles_samples <- sample_metadata(soles_raw) |>
 
     # Biological material prepared for chemical analysis
     sample_preparation = case_when(
-      class == "G0" & sample_type == "pool" ~
-        "pooled eviscerated fish",
+      class == "G0" & sample_type == "pool" ~ "pooled eviscerated fish",
+      class == "G1" & sample_type == "whole body" ~ "individual eviscerated fish",
+      class == "G2" & sample_type == "rest" ~ "eviscerated body excluding liver and gonads",
+      class == "G2" & sample_type == "liver" ~"isolated liver",
+      class == "G2" & sample_type == "gonads" ~ "isolated gonads",
+      TRUE ~ NA_character_
+    ),
 
-      class == "G1" & sample_type == "whole body" ~
-        "individual eviscerated fish",
-
-      class == "G2" & sample_type == "rest" ~
-        "eviscerated body excluding liver and gonads",
-
-      class == "G2" & sample_type == "liver" ~
-        "isolated liver",
-
-      class == "G2" & sample_type == "gonads" ~
-        "isolated gonads",
-
+    # Biological reference mass used to express concentrations
+    # G0/G1: whole-fish mass before dissection, with dry and
+    # lipid fractions extrapolated from the eviscerated material.
+    # G2: mass of the analysed body compartment.
+    concentration_basis = case_when(
+      class %in% c("G0", "G1") ~ "whole fish before dissection",
+      class == "G2" ~ sample_type,
       TRUE ~ NA_character_
     )
 
   ) |>
-  left_join(
-    soles_info,
-    by = "species",
-    relationship = "many-to-one"
-  ) |>
-  left_join(
-    pool_summary,
-    by = "sample_TAG",
-    relationship = "many-to-one"
-  ) |>
-  left_join(
-    g2_summary,
-    by = "sample_TAG",
-    relationship = "many-to-one"
-  )
-
+  left_join(soles_info, by = "species", relationship = "many-to-one" ) |>
+  left_join(pool_summary, by = "sample_TAG", relationship = "many-to-one") |>
+  left_join(g2_summary, by = "sample_TAG", relationship = "many-to-one")
 
 # ---- Validate sole metadata ----
 
 if (
   anyNA(soles_samples$taxa) ||
   anyNA(soles_samples$sample_preparation) ||
+  anyNA(soles_samples$concentration_basis) ||
   anyNA(soles_samples$n_fish[soles_samples$class == "G0"])
 ) {
   stop("Incomplete sole metadata")

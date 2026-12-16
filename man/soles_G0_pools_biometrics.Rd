@@ -9,7 +9,9 @@ A tibble with 303 rows and 18 variables:
 \describe{
 \item{season}{Character. Sampling season: spring or autumn.}
 
-\item{date}{POSIXct/POSIXt. Date of the sampling record.}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
 
 \item{zone}{Character. Estuarine sampling sector:
 Embouchure, Fosse Nord, Fosse Sud or Chenal.}
@@ -125,10 +127,6 @@ procedures. No mass imputation was performed.
 
 \strong{Biometric quality control:}
 \itemize{
-\item One individual total wet mass was corrected from
-0.7671 to 1.2671 g, assuming a transcription error.
-The corrected value could not be independently
-verified and is identified in the observations field.
 \item One eviscerated wet mass exceeding the corresponding
 total wet mass was considered invalid and set to NA
 in the distributed dataset. The original measurement

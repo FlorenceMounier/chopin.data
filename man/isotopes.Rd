@@ -7,8 +7,9 @@
 \format{
 A data frame with 307 rows and 29 variables:
 \describe{
-\item{year}{Numeric. Sampling year, where available
-in the source workbook.}
+\item{year}{Sampling year. CAPES samples were collected
+in 2019. CHOPIN sampling years are retained where
+available in the source records.}
 \item{sample_TAG}{Character. Original sample identifier
 within the corresponding study programme.
 This identifier should not be used alone as a
@@ -34,10 +35,14 @@ harmonisation.}
 \item{length_TL_source_unit}{Original unit of total length
 (mm for CAPES and cm for CHOPIN).
 NA when length information is unavailable.}
-\item{lon}{Character. Recorded longitude,
-retained in the original source notation.}
-\item{lat}{Character. Recorded latitude,
-retained in the original source notation.}
+\item{lon}{Numeric. Harmonised longitude in decimal
+degrees. WGS84 is assumed.}
+\item{lat}{Numeric. Harmonised latitude in decimal
+degrees. WGS84 is assumed.}
+\item{lon_raw}{Character. Original longitude as recorded
+in the source workbook, before coordinate harmonisation.}
+\item{lat_raw}{Character. Original latitude as recorded
+in the source workbook, before coordinate harmonisation.}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
 \item{source}{Character. Sampling programme from which the sample
@@ -52,6 +57,44 @@ from both programmes were conducted within the CAPES project.}
 \item{sample_type}{Chemical sampling unit for CHOPIN-linked records,
 when available; not necessarily the material used for isotope analysis.}
 \item{lip_dw_percent}{Lipid content (percent of dry mass).}
+\item{isotope_protocol}{Character. Identifier
+of the isotope preparation and analytical
+protocol: CHOPIN_biota, CHOPIN_sediment
+or CAPES_biota.}
+
+\item{isotope_analyst}{Character. Researcher
+responsible for isotope analyses:
+Marine Gallien for CHOPIN biological and
+sediment samples, and Louise Day for
+CAPES biological samples.}
+
+\item{isotope_lipid_treatment}{Character.
+Lipid-treatment strategy used in the
+corresponding analytical protocol.
+CHOPIN biological samples underwent solvent
+extraction before isotope measurements.
+CAPES carbon isotope signatures were
+mathematically normalized when C:N ratios
+exceeded 3.5. Not applicable to sediments.}
+
+\item{isotope_material}{Character. Material
+subjected to stable isotope analysis.
+CHOPIN sole measurements refer to eviscerated
+fish homogenates including the liver,
+whereas CAPES sole measurements refer to
+white dorsal muscle. Benthos is described
+generically where tissue-level metadata
+are unavailable.}
+
+\item{delta13C_value_type}{Character.
+Methodological status of the distributed
+carbon isotope value. CAPES values correspond
+to final values after application of the
+original lipid normalization protocol.
+CHOPIN biological values were measured after
+solvent extraction and sediment values
+after acidification. NA when delta13C
+is missing.}
 }
 }
 \source{
@@ -131,6 +174,52 @@ without numerical correction. Sample tissue, lipid treatment
 and the CAPES sampling years should be verified before
 inter-programme comparisons. Two conflicting CAPES metadata
 records were resolved in the source workbook.
+
+\strong{Methodological comparability:}
+
+CHOPIN and CAPES isotope observations were obtained
+using distinct sample preparation protocols.
+
+Common sole isotope measurements refer to
+eviscerated fish homogenates in CHOPIN and
+white dorsal muscle in CAPES.
+
+CHOPIN biological material underwent physical
+lipid extraction prior to both carbon and
+nitrogen isotope measurements. CAPES carbon
+isotope signatures were mathematically normalized
+when C:N ratios exceeded 3.5.
+
+Distributed CAPES carbon isotope values already
+incorporate the original normalization protocol.
+No additional lipid normalization should be applied.
+
+Users should consider differences in tissue selection
+and lipid treatment when comparing isotope signatures,
+elemental composition or estimated trophic positions
+across projects.
+
+Detailed analytical methods are provided in the
+Supplementary Information of the associated
+Data Descriptor.
+
+\strong{Sampling season}
+CAPES samples were collected during spring and autumn
+2019. Exact sampling dates are not available in the
+distributed CAPES records.
+
+Geographic coordinates are harmonised to decimal degrees.
+CHOPIN sediment coordinates were converted from degrees
+and decimal minutes, while CAPES fish coordinates were
+already expressed in decimal degrees.
+
+Original coordinate representations are retained in
+\code{lat_raw} and \code{lon_raw}. Coordinates are missing
+where geographic information was not available.
+
+WGS84 (EPSG:4326) is assumed for both programmes.
+No transformation between geodetic reference systems
+was applied.
 
 \strong{Previous scientific applications:}
 

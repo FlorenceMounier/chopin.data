@@ -302,8 +302,18 @@ NULL
 #' to each taxon, whereas mobility categories describe the general degree
 #' of movement of organisms within or over the sediment.
 #'
+#' Feeding-mode and mobility categories follow a simplified
+#' functional classification developed specifically for the
+#' CHOPIN project, based on the scientific expertise of the
+#' Cellule de Suivi du Littoral Normand (CSLN).
+#' These categories represent taxon-level functional
+#' assignments rather than individual-level measurements.
+#' The original classification is retained unchanged.
+#'
 #' @source
-#' CHOPIN project benthic trait reference table.
+#' CHOPIN project benthic trait reference table,
+#' based on the scientific expertise of the Cellule
+#' de Suivi du Littoral Normand (CSLN).
 #'
 #' @keywords datasets
 #'
@@ -371,10 +381,6 @@ NULL
 #'
 #' **Biometric quality control:**
 #'
-#' - One individual total wet mass was corrected from
-#'   0.7671 to 1.2671 g, assuming a transcription error.
-#'   The corrected value could not be independently
-#'   verified and is identified in the observations field.
 #' - One eviscerated wet mass exceeding the corresponding
 #'   total wet mass was considered invalid and set to NA
 #'   in the distributed dataset. The original measurement
@@ -384,7 +390,9 @@ NULL
 #' \describe{
 #'   \item{season}{Character. Sampling season: spring or autumn.}
 #'
-#'   \item{date}{POSIXct/POSIXt. Date of the sampling record.}
+#'   \item{date}{Local sampling calendar date in metropolitan
+#'     France, retained in its original imported representation.
+#'     UTC storage does not imply UTC sampling time.}
 #'
 #'   \item{zone}{Character. Estuarine sampling sector:
 #'     Embouchure, Fosse Nord, Fosse Sud or Chenal.}
@@ -597,10 +605,14 @@ NULL
 #' }
 #'
 #' @details
-#' Each row represents a taxon recorded in the stomach content dataset.
-#' Taxonomic classification is retained as a frozen snapshot from the supplied package, originally obtained using the R package
-#' \code{worrms}, which provides access to the World Register of Marine
-#' Species (WoRMS).
+#' Each row represents a taxon recorded in the stomach
+#' content dataset. Taxonomic classification is retained as a frozen snapshot
+#' originally obtained using the R package \code{worrms},
+#' which provides access to the World Register of Marine
+#' Species (WoRMS). The taxonomic reference snapshot was uploaded on
+#' 15 October 2026 and is retained unchanged to ensure
+#' reproducibility. No live WoRMS query is performed during
+#' the data rebuild.
 #'
 #' Taxa identified only to genus or a higher taxonomic rank retain their
 #' available classification without being assigned to an arbitrary species.
@@ -720,10 +732,22 @@ NULL
 #'   \item{type}{Source sediment sample type.}
 #'   \item{site}{Source sampling station identifier.}
 #'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
-#'   \item{lat}{Recorded latitude (source notation).}
-#'   \item{lon}{Recorded longitude (source notation).}
-#'   \item{date}{Sampling date (as imported by readxl).}
-#'   \item{hour}{Recorded sampling time (as imported by readxl).}
+#'   \item{lat}{Numeric. Latitude in decimal degrees,
+#'     converted from the original degrees and decimal minutes.
+#'     WGS84 is assumed.}
+#'   \item{lon}{Numeric. Longitude in decimal degrees,
+#'     converted from the original degrees and decimal minutes.
+#'     WGS84 is assumed.}
+#'   \item{lat_raw}{Character. Original latitude in degrees
+#'     and decimal minutes, as recorded in the source workbook.}
+#'   \item{lon_raw}{Character. Original longitude in degrees
+#'     and decimal minutes, as recorded in the source workbook.}
+#'   \item{date}{Local sampling calendar date in metropolitan
+#'     France, retained in its original imported representation.
+#'     UTC storage does not imply UTC sampling time.}
+#'   \item{hour}{Local sampling time (Europe/Paris).
+#'     Original source representations are retained, including
+#'     Excel fractions of a day and textual time intervals.}
 #'   \item{Corg_percent}{Numeric. Organic carbon mass percentage relative to sediment dry mass.}
 #'   \item{N_percent}{Numeric. Nitrogen mass percentage
 #'     relative to sediment dry mass.}
@@ -767,13 +791,28 @@ NULL
 #' These derived variables retain the calculations performed
 #' in the original source workbook, using molar masses
 #' of 12 g/mol for carbon and 14 g/mol for nitrogen.
-#'
 #' The original numerical values are retained without
 #' recalculation. Organic carbon normalisation of
 #' contaminant concentrations uses Corg_percent.
+#'
+#' **Geographic coordinates.**
+#' Geographic coordinates were converted from degrees and
+#' decimal minutes to decimal degrees. Original coordinate
+#' strings are retained for traceability.
+#' A WGS84 geographic coordinate reference system (EPSG:4326)
+#' is assumed, although the original geodetic datum was not
+#' explicitly documented. No transformation between geodetic
+#' reference systems was applied.
+#' Sampling dates and times refer to local time in metropolitan
+#' France (Europe/Paris). Original temporal representations
+#' are retained.
+#'
 #' @source CHOPIN/CAPES source workbook and data-raw scripts.
 #' @keywords datasets
 "sediment_samples"
+
+
+
 
 #' Benthic sampling metadata
 #'
@@ -782,7 +821,9 @@ NULL
 #' \describe{
 #'   \item{year}{Sampling year.}
 #'   \item{season}{Harmonized sampling season (spring/autumn where applicable).}
-#'   \item{date}{Sampling date (as imported by readxl).}
+#'   \item{date}{Local sampling calendar date in metropolitan
+#'     France, retained in its original imported representation.
+#'     UTC storage does not imply UTC sampling time.}
 #'   \item{zone}{Sampling sector.}
 #'   \item{site}{Source sampling station identifier.}
 #'   \item{species}{Harmonized taxonomic identifier.}
@@ -790,8 +831,14 @@ NULL
 #'   \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
 #'   \item{mass_dry_percent}{Dry matter percentage of the benthic sample (dry mass/wet mass).}
 #'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
-#'   \item{delta13C}{Carbon stable isotope signature (per mille).}
-#'   \item{delta15N}{Nitrogen stable isotope signature (per mille).}
+#'   \item{delta13C}{Carbon stable isotope signature
+#'     (per mille), where available. See the isotopes
+#'     dataset for isotope-specific metadata and
+#'     analytical protocol information.}
+#'   \item{delta15N}{Nitrogen stable isotope signature
+#'     (per mille), where available. See the isotopes
+#'     dataset for isotope-specific metadata and
+#'     analytical protocol information.}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
 #'   \item{matrix}{Analytical compartment (sediment, benthos or sole).}
@@ -824,6 +871,26 @@ NULL
 #' Join to contaminant_concentrations using matrix,
 #' sample_TAG and sample_type.
 #' @details
+#'
+#' **Concentration reporting basis:**
+#'
+#' For G0 and G1, contaminant concentrations are expressed
+#' relative to the total fish mass before dissection,
+#' although the digestive tract was excluded from chemical
+#' analysis.
+#'
+#' Reference dry and lipid masses are estimated by applying
+#' the dry matter and lipid fractions measured in the
+#' eviscerated homogenate to the total wet mass before
+#' dissection.
+#'
+#' For G2, concentrations and biochemical composition
+#' refer to the respective analysed body compartment.
+#'
+#' The concentration reporting basis is distinct from
+#' the biological material prepared for chemical analysis.
+#' Contaminants present in the excluded digestive tract
+#' are not accounted for.
 #'
 #' **G0 pooled samples:**
 #'
@@ -869,7 +936,9 @@ NULL
 #' @format A data frame with the following variables:
 #' \describe{
 #'   \item{year}{Sampling year.}
-#'   \item{date}{Sampling date (as imported by readxl).}
+#'   \item{date}{Local sampling calendar date in metropolitan
+#'     France, retained in its original imported representation.
+#'     UTC storage does not imply UTC sampling time.}
 #'   \item{season}{Harmonized sampling season (spring/autumn where applicable).}
 #'   \item{zone}{Sampling sector.}
 #'   \item{species}{Harmonized taxonomic identifier.}
@@ -883,14 +952,34 @@ NULL
 #'   \item{length_TL_cm}{Total length (cm); G0 pool mean where applicable.}
 #'   \item{length_TL_cm_sd}{Standard deviation of individual total lengths in G0 pools (cm).}
 #'   \item{length_SL_cm}{Standard length (cm; pool mean where applicable).}
-#'   \item{mass_tot_gww}{Recorded total wet mass of an individual fish (g ww);
-#'     NA for G0 pools and where unavailable. This field is distinct
-#'     from reconstructed eviscerated wet mass.}
+#'   \item{mass_tot_gww}{Recorded total wet mass of an
+#'     individual fish before dissection (g ww).
+#'     Reference wet mass used for G1 contaminant
+#'     concentration reporting.
+#'     NA for G0 pools and where unavailable.
+#'     This field is distinct from reconstructed
+#'     eviscerated wet mass.}
 #'   \item{mass_tot_gww_sd}{Source standard deviation of individual wet masses (g), where available.}
-#'   \item{dry_content_percent}{Dry mass as a percentage of wet mass.}
-#'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
-#'   \item{delta13C}{Carbon stable isotope signature (per mille).}
-#'   \item{delta15N}{Nitrogen stable isotope signature (per mille).}
+#'   \item{dry_content_percent}{Dry matter content
+#'     (percent of wet mass), determined after dissection
+#'     from weight loss during freeze-drying. For G0 and G1,
+#'     it refers to the eviscerated homogenate, including
+#'     the liver. For G2, it refers to the analysed
+#'     body compartment.}
+#'   \item{lip_dw_percent}{Lipid content (percent of dry
+#'     mass), measured on the dissected biological material.
+#'     For G0 and G1, it refers to the eviscerated
+#'     homogenate. For G2, it refers to the analysed
+#'     body compartment.}
+#'   \item{delta13C}{Carbon stable isotope signature
+#'     (per mille), where available. See the isotopes
+#'     dataset for isotope-specific metadata and
+#'     analytical protocol information.}
+#'
+#'   \item{delta15N}{Nitrogen stable isotope signature
+#'     (per mille), where available. See the isotopes
+#'     dataset for isotope-specific metadata and
+#'     analytical protocol information.}
 #'   \item{mass_tissue_gww}{Measured wet mass of the
 #'     corresponding G2 tissue compartment (g ww).}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
@@ -903,27 +992,35 @@ NULL
 #'   \item{feeding_mode}{Functional feeding mode.}
 #'   \item{mobility}{Functional mobility category.}
 #'   \item{n_fish}{Number of individual records assigned to a G0 pool.}
-#'   \item{mass_sum_fish_gww}{Sum of recorded individual wet masses before dissection
-#'     for a G0 pool (g ww); not the measured homogenate or extraction mass.}
+#'   \item{mass_sum_fish_gww}{Sum of recorded individual
+#'     total wet masses before dissection for a G0 pool
+#'     (g ww). Reference wet mass used for contaminant
+#'     concentration reporting. This field does not
+#'     represent the measured homogenate or extraction mass.}
 #'   \item{mass_mean_recorded_gww}{Mean wet mass of the recorded individuals of a G0 pool (g).}
 #'   \item{sample_preparation}{Character. Description
 #'     of the biological material prepared for chemical
 #'     analysis, including evisceration, pooling and
 #'     tissue separation where applicable.}
-#'
+#'   \item{concentration_basis}{Character. Biological
+#'     reference material used to express contaminant
+#'     concentrations. For G0 and G1, concentrations
+#'     are expressed relative to the total fish mass
+#'     before dissection, with dry and lipid reference
+#'     masses estimated from the biochemical composition
+#'     of the eviscerated homogenate. For G2, concentrations
+#'     refer to the analysed body compartment (liver,
+#'     gonads or rest).}
 #'   \item{n_fish_eviscerated_mass}{Number of individuals
 #'     within a G0 pool with available reconstructed
 #'     eviscerated wet mass including the liver.}
-#'
 #'   \item{eviscerated_mass_completeness}{Proportion of
 #'     individuals in a G0 pool for which eviscerated
 #'     wet mass can be reconstructed (0 to 1).}
-#'
 #'   \item{mass_pool_eviscerated_gww}{Reconstructed G0
 #'     pool wet mass excluding the digestive tract but
 #'     including the liver (g ww). NA when any required
 #'     individual component mass is missing.}
-#'
 #'   \item{mass_G2_eviscerated_gww}{Reconstructed individual
 #'     G2 eviscerated wet mass (g ww), calculated as the
 #'     sum of liver, gonad and remaining body wet masses.
@@ -984,8 +1081,9 @@ NULL
 #' and 33 CHOPIN records, including 24 sediment samples.
 #' @format A data frame with 307 rows and 29 variables:
 #' \describe{
-#'   \item{year}{Numeric. Sampling year, where available
-#'     in the source workbook.}
+#'   \item{year}{Sampling year. CAPES samples were collected
+#'     in 2019. CHOPIN sampling years are retained where
+#'     available in the source records.}
 #'   \item{sample_TAG}{Character. Original sample identifier
 #'     within the corresponding study programme.
 #'     This identifier should not be used alone as a
@@ -1011,10 +1109,14 @@ NULL
 #'   \item{length_TL_source_unit}{Original unit of total length
 #'   (mm for CAPES and cm for CHOPIN).
 #'   NA when length information is unavailable.}
-#'   \item{lon}{Character. Recorded longitude,
-#'     retained in the original source notation.}
-#'   \item{lat}{Character. Recorded latitude,
-#'     retained in the original source notation.}
+#'   \item{lon}{Numeric. Harmonised longitude in decimal
+#'     degrees. WGS84 is assumed.}
+#'   \item{lat}{Numeric. Harmonised latitude in decimal
+#'     degrees. WGS84 is assumed.}
+#'   \item{lon_raw}{Character. Original longitude as recorded
+#'     in the source workbook, before coordinate harmonisation.}
+#'   \item{lat_raw}{Character. Original latitude as recorded
+#'     in the source workbook, before coordinate harmonisation.}
 #'   \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 #'   \item{source_row}{One-based Excel row number, including header.}
 #'   \item{source}{Character. Sampling programme from which the sample
@@ -1029,6 +1131,44 @@ NULL
 #'   \item{sample_type}{Chemical sampling unit for CHOPIN-linked records,
 #'     when available; not necessarily the material used for isotope analysis.}
 #'   \item{lip_dw_percent}{Lipid content (percent of dry mass).}
+#'   \item{isotope_protocol}{Character. Identifier
+#'     of the isotope preparation and analytical
+#'     protocol: CHOPIN_biota, CHOPIN_sediment
+#'     or CAPES_biota.}
+#'
+#'   \item{isotope_analyst}{Character. Researcher
+#'     responsible for isotope analyses:
+#'     Marine Gallien for CHOPIN biological and
+#'     sediment samples, and Louise Day for
+#'     CAPES biological samples.}
+#'
+#'   \item{isotope_lipid_treatment}{Character.
+#'     Lipid-treatment strategy used in the
+#'     corresponding analytical protocol.
+#'     CHOPIN biological samples underwent solvent
+#'     extraction before isotope measurements.
+#'     CAPES carbon isotope signatures were
+#'     mathematically normalized when C:N ratios
+#'     exceeded 3.5. Not applicable to sediments.}
+#'
+#'   \item{isotope_material}{Character. Material
+#'     subjected to stable isotope analysis.
+#'     CHOPIN sole measurements refer to eviscerated
+#'     fish homogenates including the liver,
+#'     whereas CAPES sole measurements refer to
+#'     white dorsal muscle. Benthos is described
+#'     generically where tissue-level metadata
+#'     are unavailable.}
+#'
+#'   \item{delta13C_value_type}{Character.
+#'     Methodological status of the distributed
+#'     carbon isotope value. CAPES values correspond
+#'     to final values after application of the
+#'     original lipid normalization protocol.
+#'     CHOPIN biological values were measured after
+#'     solvent extraction and sediment values
+#'     after acidification. NA when delta13C
+#'     is missing.}
 #' }
 #' @details
 #' Total lengths recorded in the CAPES sole worksheet were
@@ -1084,6 +1224,54 @@ NULL
 #' inter-programme comparisons. Two conflicting CAPES metadata
 #' records were resolved in the source workbook.
 #'
+#' **Methodological comparability:**
+#'
+#' CHOPIN and CAPES isotope observations were obtained
+#' using distinct sample preparation protocols.
+#'
+#' Common sole isotope measurements refer to
+#' eviscerated fish homogenates in CHOPIN and
+#' white dorsal muscle in CAPES.
+#'
+#' CHOPIN biological material underwent physical
+#' lipid extraction prior to both carbon and
+#' nitrogen isotope measurements. CAPES carbon
+#' isotope signatures were mathematically normalized
+#' when C:N ratios exceeded 3.5.
+#'
+#' Distributed CAPES carbon isotope values already
+#' incorporate the original normalization protocol.
+#' No additional lipid normalization should be applied.
+#'
+#' Users should consider differences in tissue selection
+#' and lipid treatment when comparing isotope signatures,
+#' elemental composition or estimated trophic positions
+#' across projects.
+#'
+#' Detailed analytical methods are provided in the
+#' Supplementary Information of the associated
+#' Data Descriptor.
+#'
+#'
+#' **Sampling season**
+#' CAPES samples were collected during spring and autumn
+#' 2019. Exact sampling dates are not available in the
+#' distributed CAPES records.
+#'
+#' Geographic coordinates are harmonised to decimal degrees.
+#' CHOPIN sediment coordinates were converted from degrees
+#' and decimal minutes, while CAPES fish coordinates were
+#' already expressed in decimal degrees.
+#'
+#' Original coordinate representations are retained in
+#' \code{lat_raw} and \code{lon_raw}. Coordinates are missing
+#' where geographic information was not available.
+#'
+#' WGS84 (EPSG:4326) is assumed for both programmes.
+#' No transformation between geodetic reference systems
+#' was applied.
+#'
+#'
 #' **Previous scientific applications:**
 #'
 #' Stable isotope data generated within the CAPES
@@ -1100,6 +1288,7 @@ NULL
 #' dataset represent a subset of the original project
 #' data and do not constitute a comprehensive release
 #' of the CAPES isotope dataset.
+#'
 #' @references
 #' Brind'Amour, A., et al. (2021).
 #' CAPES: Capacité trophique des nourriceries de
@@ -1148,8 +1337,13 @@ NULL
 #'   \item{class}{Sole age class (G0, G1, G2).}
 #'   \item{zone}{Sampling sector.}
 #'   \item{site}{Source sampling station identifier.}
-#'   \item{date}{Sampling date (as imported by readxl).}
-#'   \item{hour}{Recorded sampling time (as imported by readxl).}
+#'   \item{date}{Local sampling calendar date in metropolitan
+#'     France, retained in its original imported representation.
+#'     UTC storage does not imply UTC sampling time.}
+#'   \item{hour}{Local sampling time (Europe/Paris), retained
+#'     in its original imported representation. Any associated
+#'     Excel reference date is a storage artefact and does not
+#'     represent the actual sampling date.}
 #'   \item{sex}{Recorded sex code.}
 #'   \item{mass_stomach_full_g}{Numeric. Mass of the stomach including its contents, expressed
 #'   in grams.}

@@ -291,6 +291,56 @@ reference threshold.
 | `unit` | Concentration basis; `ng_gdw` in the canonical table. |
 | `source_sheet`, `source_row` | Original worksheet and row identifiers for traceability. |
 
+### Sole sample preparation and concentration reporting basis
+
+The `soles_samples` dataset distinguishes the biological material
+prepared for chemical analysis (`sample_preparation`) from the
+biological reference mass used to express contaminant concentrations
+(`concentration_basis`).
+
+| Age class | Analysed biological material | Concentration reporting basis |
+|:---|:---|:---|
+| G0 | Pooled eviscerated fish, including liver | Total pooled fish mass before dissection |
+| G1 | Individual eviscerated fish, including liver | Total individual fish mass before dissection |
+| G2 | Liver, gonads or remaining eviscerated body | Respective analysed body compartment |
+
+For G0 and G1, reference dry and lipid masses were estimated by applying
+the dry matter and lipid fractions measured in the eviscerated
+homogenate to the total wet mass before dissection.
+
+The digestive tract was excluded from chemical analysis in all age
+classes. Concentrations reported on a whole-fish mass basis therefore do
+not include contaminants present in the excluded digestive tract.
+
+Conversions between dry-weight, wet-weight and lipid-weight
+concentrations preserve the original concentration reporting basis.
+
+Users should consider this distinction when comparing concentrations
+across age classes, body compartments or external datasets.
+
+See `?soles_samples` and the supplementary methods of the Data
+Descriptor for further details.
+
+Stable isotope observations from the CHOPIN and CAPES projects were
+obtained using distinct sample preparation and analytical protocols.
+
+| Protocol | Material | Lipid treatment |
+|:---|:---|:---|
+| CHOPIN_biota | Benthic invertebrates and common sole | Solvent extraction before δ¹³C and δ¹⁵N measurements |
+| CAPES_biota | Benthic invertebrates and common sole | C:N-based mathematical δ¹³C normalization described in Day et al. (2021) |
+| CHOPIN_sediment | Sediment | Not applicable; acidification before δ¹³C measurements |
+
+The `isotopes` dataset provides the `isotope_protocol`,
+`isotope_analyst` and `isotope_lipid_treatment` variables to document
+these methodological differences.
+
+Original isotope values are retained without additional normalization or
+inter-protocol adjustment. Users should consider methodological
+comparability before combining observations across research programmes.
+
+See `?isotopes` and the Supplementary Information of the Data Descriptor
+for further details.
+
 ### Observation status
 
 | Status                                    | `censored` | `estimated` |   Records |
@@ -444,6 +494,50 @@ zero strict totals. Changing the substitution scenario or converting
 units removes previously calculated sums and profiles; recalculate them
 after either operation. Do not mix units, compound panels or
 substitution scenarios inadvertently.
+
+### Spatial, temporal and taxonomic metadata
+
+**Geographic coordinates**
+
+Geographic coordinates in `sediment_samples` and `isotopes` are
+harmonised to decimal degrees (`lat` and `lon`). Original coordinate
+representations are retained in `lat_raw` and `lon_raw`.
+
+CHOPIN sediment coordinates were originally recorded in degrees and
+decimal minutes, whereas CAPES fish coordinates were already expressed
+in decimal degrees.
+
+A WGS84 geographic coordinate reference system (EPSG:4326) is assumed
+for both programmes. The original geodetic datum was not explicitly
+documented. Coordinate harmonisation involved a change in notation only,
+without transformation between geodetic reference systems.
+
+**Temporal metadata**
+
+CAPES samples were collected during spring and autumn 2019. Exact
+sampling dates are not available in the distributed CAPES records.
+
+CHOPIN sampling dates and times refer to local time in metropolitan
+France (Europe/Paris). Original temporal representations are retained.
+UTC-based computer storage and Excel reference dates should not be
+interpreted as actual UTC sampling timestamps.
+
+**Taxonomic metadata**
+
+The taxonomic classification distributed in `species_classif` is based
+on the World Register of Marine Species (WoRMS). The frozen reference
+snapshot, uploaded on 15 October 2026, is retained to ensure
+reproducibility.
+
+No live taxonomic query is performed during the data rebuild.
+
+**Benthic functional traits**
+
+Feeding-mode and mobility categories provided in `benthos_info` follow a
+simplified functional classification developed for the CHOPIN project,
+based on the scientific expertise of the Cellule de Suivi du Littoral
+Normand (CSLN). The original taxon-level assignments are retained
+unchanged.
 
 ## Package development and maintenance
 

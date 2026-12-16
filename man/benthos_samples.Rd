@@ -9,7 +9,9 @@ A data frame with the following variables:
 \describe{
 \item{year}{Sampling year.}
 \item{season}{Harmonized sampling season (spring/autumn where applicable).}
-\item{date}{Sampling date (as imported by readxl).}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
 \item{zone}{Sampling sector.}
 \item{site}{Source sampling station identifier.}
 \item{species}{Harmonized taxonomic identifier.}
@@ -17,8 +19,14 @@ A data frame with the following variables:
 \item{sample_TAG}{Source sample identifier; combine with matrix and sample_type for chemical sample identity.}
 \item{mass_dry_percent}{Dry matter percentage of the benthic sample (dry mass/wet mass).}
 \item{lip_dw_percent}{Lipid content (percent of dry mass).}
-\item{delta13C}{Carbon stable isotope signature (per mille).}
-\item{delta15N}{Nitrogen stable isotope signature (per mille).}
+\item{delta13C}{Carbon stable isotope signature
+(per mille), where available. See the isotopes
+dataset for isotope-specific metadata and
+analytical protocol information.}
+\item{delta15N}{Nitrogen stable isotope signature
+(per mille), where available. See the isotopes
+dataset for isotope-specific metadata and
+analytical protocol information.}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
 \item{matrix}{Analytical compartment (sediment, benthos or sole).}
