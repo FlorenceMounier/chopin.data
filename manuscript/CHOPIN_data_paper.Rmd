@@ -297,7 +297,9 @@ Original concentration records are retained in the `reported_value` column to en
 
 # Data Records
 
-The `chopin.data` R package distributes twelve complementary tables and seventeen reference vectors or palettes. UTF-8 CSV versions, the variable dictionary, inventory and missingness summaries are provided in `archive-data/`. The permanent dataset identifier and reuse terms are given in Data Availability once finalised.
+The CHOPIN source datasets and complementary CAPES records are deposited in Recherche Data Gouv [@chopin_data_2026], together with a machine-readable data dictionary and documentation describing data structure, provenance and analytical conventions.
+
+The chopin.data R package distributes twelve complementary tables and seventeen reference vectors or palettes. UTF-8 CSV versions, the variable dictionary, inventory and missingness summaries are provided in archive-data/.
 
 The long-format `contaminant_concentrations` table contains one record per `matrix`, `sample_TAG`, `sample_type` and `compound`. The first three fields link to the sample metadata tables; `compound` links to `contam_info$chemical`. G2 tissues are retained as separate observations. Source worksheet and row identifiers provide traceability. No concentration substitution, sums, profiles or contaminant burdens are imposed.
 

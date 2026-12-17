@@ -107,9 +107,14 @@ Previous scientific applications of CAPES data are described in:
   *Estuaries and Coasts*, 44, 1100–1117.
   [DOI](https://doi.org/10.1007/s12237-020-00823-z).
 
-The package provides a harmonised data resource integrating
-complementary observations from both programmes. It does not constitute
-an exhaustive release of the original CAPES datasets.
+The CHOPIN source datasets and complementary CAPES records are archived
+in Recherche Data Gouv:
+
+<https://doi.org/10.57745/BWBTQ1>
+
+The `chopin.data` package provides a reproducible framework for
+harmonising, documenting and distributing these datasets. It does not
+constitute an exhaustive release of the original CAPES datasets.
 
 ## Installation and requirements
 

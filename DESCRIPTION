@@ -8,7 +8,8 @@ Description: Provides well-documented, ready-to-use R data objects
     containing data acquired during the CHOPIN research project,
     commissioned by GIP Seine-Aval and coordinated by Pierre Labadie.
 License: MIT + file LICENSE
-URL: https://github.com/FlorenceMounier/chopin.data
+URL: https://github.com/FlorenceMounier/chopin.data,
+    https://doi.org/10.57745/BWBTQ1
 BugReports: https://github.com/FlorenceMounier/chopin.data/issues
 Depends: 
     R (>= 4.1)
