@@ -19,7 +19,7 @@ identified in the digestive tract contents of common sole
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">chopin.data</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.1.0</span>
       </span>
     </div>
 
@@ -27,7 +27,16 @@ identified in the digestive tract contents of common sole
       <ul class="nav navbar-nav"><li>
   <a href="../reference/index.html">Reference</a>
 </li>
-      </ul><ul class="nav navbar-nav navbar-right"></ul></div><!--/.nav-collapse -->
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
+      </ul><ul class="nav navbar-nav navbar-right"><li>
+  <a href="https://github.com/FlorenceMounier/chopin.data/" class="external-link">
+    <span class="fab fa-github fa-lg"></span>
+
+  </a>
+</li>
+      </ul></div><!--/.nav-collapse -->
   </div><!--/.container -->
 </div><!--/.navbar -->
 
@@ -37,7 +46,7 @@ identified in the digestive tract contents of common sole
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Taxonomic classification of prey identified in common sole</h1>
-
+    <small class="dont-index">Source: <a href="https://github.com/FlorenceMounier/chopin.data/blob/main/R/data_documentation.R" class="external-link"><code>R/data_documentation.R</code></a></small>
     <div class="hidden name"><code>species_classif.Rd</code></div>
     </div>
 
@@ -127,14 +136,18 @@ Species (WoRMS).</p>
     </div>
     <div id="details">
     <h2>Details</h2>
-    <p>Taxonomic information was retrieved from the World Register of Marine
+    <p>Taxonomic information was retrieved historically from the World Register of Marine
 Species (WoRMS). The dataset contains the scientific name recorded
 in the stomach content data and its corresponding taxonomic hierarchy,
 from kingdom to species or the lowest available taxonomic rank.</p>
-<p>Each row represents a taxon recorded in the stomach content dataset.
-Taxonomic classification was obtained using the R package
-<code>worrms</code>, which provides access to the World Register of Marine
-Species (WoRMS).</p>
+<p>Each row represents a taxon recorded in the stomach
+content dataset. Taxonomic classification is retained as a frozen snapshot
+originally obtained using the R package <code>worrms</code>,
+which provides access to the World Register of Marine
+Species (WoRMS). The taxonomic reference snapshot was uploaded on
+15 October 2026 and is retained unchanged to ensure
+reproducibility. No live WoRMS query is performed during
+the data rebuild.</p>
 <p>Taxa identified only to genus or a higher taxonomic rank retain their
 available classification without being assigned to an arbitrary species.
 For example, a record identified as <code>"Spisula sp"</code> may have a

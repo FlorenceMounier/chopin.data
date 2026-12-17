@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">chopin.data</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.1.0</span>
       </span>
     </div>
 
@@ -25,7 +25,16 @@
       <ul class="nav navbar-nav"><li>
   <a href="../reference/index.html">Reference</a>
 </li>
-      </ul><ul class="nav navbar-nav navbar-right"></ul></div><!--/.nav-collapse -->
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
+      </ul><ul class="nav navbar-nav navbar-right"><li>
+  <a href="https://github.com/FlorenceMounier/chopin.data/" class="external-link">
+    <span class="fab fa-github fa-lg"></span>
+
+  </a>
+</li>
+      </ul></div><!--/.nav-collapse -->
   </div><!--/.container -->
 </div><!--/.navbar -->
 
@@ -48,7 +57,7 @@
       </tr><tr><td>
           <p><code><a href="FOSAs.html">FOSAs</a></code> </p>
         </td>
-        <td><p>Perfluorooctanesulfonamides analysed in all samples</p></td>
+        <td><p>Combined FOSA and FOSAA identifiers for biota</p></td>
       </tr><tr><td>
           <p><code><a href="FOSAs_ALL.html">FOSAs_ALL</a></code> </p>
         </td>
@@ -94,61 +103,65 @@
         </td>
         <td><p>Perfluoroalkyl sulfonates analysed in all samples</p></td>
       </tr><tr><td>
-          <p><code><a href="benthos_contam.html">benthos_contam</a></code> </p>
-        </td>
-        <td><p>Contaminant concentrations in benthic macrofauna</p></td>
-      </tr><tr><td>
           <p><code><a href="benthos_info.html">benthos_info</a></code> </p>
         </td>
         <td><p>Biological traits of benthic taxa</p></td>
       </tr><tr><td>
+          <p><code><a href="benthos_samples.html">benthos_samples</a></code> </p>
+        </td>
+        <td><p>Benthic sampling metadata</p></td>
+      </tr><tr><td>
           <p><code><a href="contam_info.html">contam_info</a></code> </p>
         </td>
-        <td><p>Contaminant characteristics and analytical limits</p></td>
+        <td><p>Contaminant characteristics and analytical thresholds</p></td>
       </tr><tr><td>
-          <p><code><a href="convert_conc.html">convert_conc()</a></code> </p>
+          <p><code><a href="contaminant_concentrations.html">contaminant_concentrations</a></code> </p>
         </td>
-        <td><p>Compute concentrations in another unit</p></td>
+        <td><p>Long-format contaminant concentrations</p></td>
+      </tr><tr><td>
+          <p><code><a href="contamination_profile.html">contamination_profile()</a></code> </p>
+        </td>
+        <td><p>Compute relative compound contributions from complete positive totals</p></td>
+      </tr><tr><td>
+          <p><code><a href="convert_conc_long.html">convert_conc_long()</a></code> </p>
+        </td>
+        <td><p>Convert long-format concentrations and analytical thresholds</p></td>
       </tr><tr><td>
           <p><code><a href="diPAP.html">diPAP</a></code> </p>
         </td>
         <td><p>Di-substituted polyfluorinated phosphate esters analysed in all samples</p></td>
       </tr><tr><td>
+          <p><code><a href="hbcdd_loq.html">hbcdd_loq</a></code> </p>
+        </td>
+        <td><p>Sample-specific limits of quantification for HBCDD</p></td>
+      </tr><tr><td>
           <p><code><a href="isotopes.html">isotopes</a></code> </p>
         </td>
-        <td><p>Stable isotope signatures of benthos and common sole</p></td>
-      </tr><tr><td>
-          <p><code><a href="normalised_conc.html">normalised_conc()</a></code> </p>
-        </td>
-        <td><p>Complete data with sum by family-normalised concentrations</p></td>
+        <td><p>Carbon and nitrogen stable isotope records</p></td>
       </tr><tr><td>
           <p><code><a href="other_PFAS.html">other_PFAS</a></code> </p>
         </td>
         <td><p>Other PFAS compounds analysed in all samples</p></td>
       </tr><tr><td>
-          <p><code><a href="sed_contam.html">sed_contam</a></code> </p>
+          <p><code><a href="sediment_samples.html">sediment_samples</a></code> </p>
         </td>
-        <td><p>Sediment characteristics and contaminant concentrations</p></td>
+        <td><p>Sediment sampling metadata</p></td>
       </tr><tr><td>
           <p><code><a href="soles_G0_pools_biometrics.html">soles_G0_pools_biometrics</a></code> </p>
         </td>
         <td><p>Individual biometrics of age-0 common sole allocated to pooled samples</p></td>
       </tr><tr><td>
-          <p><code><a href="soles_biomarkers.html">soles_biomarkers</a></code> </p>
-        </td>
-        <td><p>Biological characteristics and biomarkers of common sole</p></td>
-      </tr><tr><td>
-          <p><code><a href="soles_contam.html">soles_contam</a></code> </p>
-        </td>
-        <td><p>Contaminant concentrations in common sole</p></td>
-      </tr><tr><td>
           <p><code><a href="soles_info.html">soles_info</a></code> </p>
         </td>
         <td><p>Biological traits of common sole</p></td>
       </tr><tr><td>
+          <p><code><a href="soles_samples.html">soles_samples</a></code> </p>
+        </td>
+        <td><p>Common sole sampling and biological metadata</p></td>
+      </tr><tr><td>
           <p><code><a href="soles_stomach.html">soles_stomach</a></code> </p>
         </td>
-        <td><p>Stomach and gut contents of juvenile common sole</p></td>
+        <td><p>Common sole digestive-tract observations</p></td>
       </tr><tr><td>
           <p><code><a href="species_classif.html">species_classif</a></code> </p>
         </td>
@@ -162,9 +175,13 @@
         </td>
         <td><p>PFAS subfamilies represented across all analysed compounds</p></td>
       </tr><tr><td>
-          <p><code><a href="sum_by_family.html">sum_by_family()</a></code> </p>
+          <p><code><a href="substitute_censored.html">substitute_censored()</a></code> </p>
         </td>
-        <td><p>Complete data with sum of concentrations by family</p></td>
+        <td><p>Apply an explicit censoring substitution</p></td>
+      </tr><tr><td>
+          <p><code><a href="sum_contamination.html">sum_contamination()</a></code> </p>
+        </td>
+        <td><p>Compute strict and partial contaminant sums</p></td>
       </tr></tbody></table></div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
