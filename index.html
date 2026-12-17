@@ -1073,7 +1073,8 @@
 <div class="section level2">
 <h2 id="open-format-data-and-metadata">Open-format data and metadata<a class="anchor" aria-label="anchor" href="#open-format-data-and-metadata"></a>
 </h2>
-<p>The machine-readable variable dictionary is provided in <code>inst/extdata/data_dictionary.csv</code>. The <code>archive-data/</code> directory contains candidate UTF-8 CSV exports of all 29 R data objects, with a record inventory, missingness and coverage summaries. These are preparation files, not a published data deposit. Regenerate the exports from the current <code>.rda</code> objects using <code>Rscript data-raw/validation/export_archive.R</code> after any rebuild, and review the data-use licence and redistribution permissions before release. See <code>archive-data/README.md</code> for the format and missing-value conventions.</p>
+<p>The machine-readable variable dictionary is provided in <code>inst/extdata/data_dictionary.csv</code>. The <code>archive-data/</code> directory contains UTF-8 CSV exports of all 29 R data objects, with a record inventory, missingness and coverage summaries. These exports complement the source data deposit in Recherche Data Gouv (<a href="https://doi.org/10.57745/BWBTQ1" class="external-link uri">https://doi.org/10.57745/BWBTQ1</a>).</p>
+<p>Regenerate the exports from the current <code>.rda</code> objects using <code>Rscript data-raw/validation/export_archive.R</code> after any rebuild. See <code>archive-data/README.md</code> for the format and missing-value conventions.</p>
 </div>
 <div class="section level2">
 <h2 id="citation-and-availability">Citation and availability<a class="anchor" aria-label="anchor" href="#citation-and-availability"></a>
@@ -1089,7 +1090,9 @@
 <div class="section level2">
 <h2 id="license-funding-and-contact">License, funding and contact<a class="anchor" aria-label="anchor" href="#license-funding-and-contact"></a>
 </h2>
-<p>The package code is distributed under the MIT license (see <a href="LICENSE"><code>LICENSE</code></a> and <a href="LICENSE.html"><code>LICENSE.md</code></a>). The license and redistribution terms for the scientific data and third-party material must be explicitly confirmed before archival publication; the code license alone does not establish those rights.</p>
+<p>The package code is distributed under the MIT license (see <a href="LICENSE"><code>LICENSE</code></a> and <a href="LICENSE.html"><code>LICENSE.md</code></a>).</p>
+<p>The CHOPIN source datasets and complementary CAPES records are distributed under the <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0" class="external-link">Open Licence Etalab 2.0</a> through Recherche Data Gouv (<a href="https://doi.org/10.57745/BWBTQ1" class="external-link uri">https://doi.org/10.57745/BWBTQ1</a>).</p>
+<p>Third-party reference material remains subject to its respective licensing terms.</p>
 <p>CHOPIN was commissioned by GIP Seine-Aval and coordinated by Pierre Labadie. The full funding, acknowledgements and contributor statements will be provided in the Data Descriptor.</p>
 <p>For technical questions, bug reports or suggestions, use the <a href="https://github.com/FlorenceMounier/chopin.data/issues" class="external-link">GitHub issue tracker</a>. The package maintainer and contact details are listed in <a href="DESCRIPTION"><code>DESCRIPTION</code></a>.</p>
 </div>
