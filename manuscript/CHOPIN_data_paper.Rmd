@@ -368,7 +368,11 @@ For descriptive sensitivity analyses, `substitute_censored()` implements lower (
 
 # Data Availability
 
-The processed tables, reference vectors and associated metadata are distributed as CSV files in [data repository, dataset DOI and data citation to be added after deposit], and as R objects in `chopin.data`.
+The CHOPIN source datasets and complementary CAPES records
+are available through Recherche Data Gouv [@chopin_data_2026].
+The harmonised tables, reference vectors and associated metadata
+are distributed as CSV files in the `archive-data/` directory
+of the GitHub repository and as R objects in `chopin.data`.
 
 # Code Availability
 

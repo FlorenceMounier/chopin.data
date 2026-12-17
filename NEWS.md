@@ -1,4 +1,4 @@
-# chopin.data 0.1.0 (development)
+# chopin.data 0.1.0
 
 ### Pre-submission maintenance
 

@@ -12,6 +12,7 @@ Provides well-documented, ready-to-use R data objects containing data acquired d
 Useful links:
 \itemize{
   \item \url{https://github.com/FlorenceMounier/chopin.data}
+  \item \doi{10.57745/BWBTQ1}
   \item Report bugs at \url{https://github.com/FlorenceMounier/chopin.data/issues}
 }
 

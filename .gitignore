@@ -11,6 +11,3 @@ inst/doc
 /*.Rcheck/
 /renv/library/
 /renv/staging/
-# Office lock files and local compiled manuscripts
-~$*.xlsx
-~$*.docx
