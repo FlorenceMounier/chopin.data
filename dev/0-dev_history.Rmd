@@ -231,4 +231,4 @@ git status
 # git push origin v0.1.0
 ```
 
-Use a release tag that matches DESCRIPTION; never overwrite a published tag. Create a GitHub Release from that tag and deposit the versioned data/code in the chosen permanent repository. Record the DOI and data license in the manuscript and package citation. Check the public pkgdown site and test installation from the exact release tag in a fresh R session. Do not release until co-author review, data redistribution rights and DOI/metadata are resolved.
+Use a release tag that matches DESCRIPTION; never overwrite a published tag. Create a GitHub Release from that tag and deposit the versioned data/code in the chosen permanent repository. Record the dataset DOI in the manuscript and package documentation, and document the applicable data licence in the package README. Check the public pkgdown site and test installation from the exact release tag in a fresh R session. Do not release until co-author review, data redistribution rights and DOI/metadata are resolved.

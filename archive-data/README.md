@@ -1,6 +1,15 @@
 # Candidate open-format data archive
 
-Prepared for data deposit; publication and reuse terms require rights-holder approval. The MIT licence covers software, not automatically scientific data or third-party material.
+These files provide CSV exports of the data objects distributed
+through the `chopin.data` R package.
+
+The source datasets are deposited in Recherche Data Gouv
+(https://doi.org/10.57745/BWBTQ1) under the
+[Open Licence Etalab 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0).
+
+The MIT licence covers the package software.
+Third-party reference material remains subject to its
+respective licensing terms.
 
 ## Contents
 

@@ -863,14 +863,14 @@ version and Git commit of `chopin.data` used in their analyses.
 
 The machine-readable variable dictionary is provided in
 `inst/extdata/data_dictionary.csv`. The `archive-data/` directory
-contains candidate UTF-8 CSV exports of all 29 R data objects, with a
-record inventory, missingness and coverage summaries. These are
-preparation files, not a published data deposit. Regenerate the exports
-from the current `.rda` objects using
-`Rscript data-raw/validation/export_archive.R` after any rebuild, and
-review the data-use licence and redistribution permissions before
-release. See `archive-data/README.md` for the format and missing-value
-conventions.
+contains UTF-8 CSV exports of all 29 R data objects, with a record
+inventory, missingness and coverage summaries. These exports complement
+the source data deposit in Recherche Data Gouv
+(<https://doi.org/10.57745/BWBTQ1>).
+
+Regenerate the exports from the current `.rda` objects using
+`Rscript data-raw/validation/export_archive.R` after any rebuild. See
+`archive-data/README.md` for the format and missing-value conventions.
 
 ## Citation and availability
 
@@ -887,10 +887,15 @@ replace the forthcoming Data Descriptor citation.
 ## License, funding and contact
 
 The package code is distributed under the MIT license (see
-[`LICENSE`](LICENSE) and [`LICENSE.md`](LICENSE.md)). The license and
-redistribution terms for the scientific data and third-party material
-must be explicitly confirmed before archival publication; the code
-license alone does not establish those rights.
+[`LICENSE`](LICENSE) and [`LICENSE.md`](LICENSE.md)).
+
+The CHOPIN source datasets and complementary CAPES records are
+distributed under the [Open Licence Etalab
+2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0) through
+Recherche Data Gouv (<https://doi.org/10.57745/BWBTQ1>).
+
+Third-party reference material remains subject to its respective
+licensing terms.
 
 CHOPIN was commissioned by GIP Seine-Aval and coordinated by Pierre
 Labadie. The full funding, acknowledgements and contributor statements

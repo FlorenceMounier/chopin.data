@@ -6,4 +6,11 @@
 - `related_publications.csv`: references to the original programmes and previous scientific applications.
 - `RR-CHOPIN.pdf`, `Tout-sexplique-nourricerie-et-transfert-trophique.pdf`, `map_seine.jpg`: supplied project reference materials. Redistribution permissions and map attribution require confirmation before release.
 
-The MIT licence covers software. Scientific data and third-party material require separately agreed reuse terms. This file does not grant a data licence.
+The MIT licence covers the package software.
+
+The CHOPIN source datasets and complementary CAPES records
+are available under the Open Licence Etalab 2.0 through
+Recherche Data Gouv (https://doi.org/10.57745/BWBTQ1).
+
+Third-party material remains subject to its respective
+licensing terms.

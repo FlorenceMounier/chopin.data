@@ -21,4 +21,10 @@ devtools::check()
 
 Restart R, run `devtools::install(upgrade = FALSE, build = TRUE)`, restart again, then run `source("01_RENDER_MANUSCRIPT.R")` and `rmarkdown::render("README.Rmd")`. Inspect Word output, references, tables and citation metadata. No fusen inflation is required (the canonical flat files and generated analytical functions are unchanged).
 
-Before release, confirm rights and data licences, deposit data separately, archive the exact software version with Software Heritage and register it in HAL. Do not publish provisional identifiers, internal review records or third-party documents without approval. Use the separate review report for the full release checklist and Git integration instructions.
+Before release, verify data redistribution rights and licensing
+terms, reference the source data deposit in Recherche Data Gouv
+(https://doi.org/10.57745/BWBTQ1), archive the exact software version
+with Software Heritage and register it in HAL.
+
+Do not publish provisional identifiers, internal review records
+or third-party documents without approval.
