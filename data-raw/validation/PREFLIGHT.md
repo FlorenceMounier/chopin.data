@@ -1,0 +1,5 @@
+# Static review preflight — 2026-12-16
+
+Input: commit `52de2de` from the supplied ZIP. All 49 build-manifest and 34 archive-manifest entries matched before editing. All 12 exported tables match the inventory and the 252 dictionary entries; the 17 vector lengths match the inventory. All 7,744 exported reported concentration values match their original source worksheet cells, including zeros and missing values. The workbook change is restricted to the INFO_BDD shared-string typo; the observation sheets and all 29 R data files are preserved. No analytical CSV table/vector was changed.
+
+The 31 existing data integrity test blocks were redistributed by subject without removing assertions. The prior build manifest remains historical until the user reruns R; review_manifest.tsv fingerprints the reviewed files separately. No R rebuild, test execution, R CMD check or R Markdown knitting was performed in this review environment. Run the independent rebuild before overwriting the data, then follow REBUILD_NOTES.md.

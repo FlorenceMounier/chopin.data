@@ -1,86 +1,80 @@
-####################################
-##     SEDIMENT DATA FORMATTING
-####################################
+# Sediment preparation
+# Assign sample identity, harmonize seasonal labels, build the long concentration table and separate sediment characteristics.
+# Inputs and outputs are local to the build environment in 00_RUN_ALL_FROM_SCRATCH.R.
 
+sediment_raw <- read_source_sheet(source_path, "sediment", "sample_TAG") |>
+  mutate(matrix = "sediment", sample_type = "sediment", season = harmonize_season(season))
 
+# Convert raw measurements without substitution; retain blanks and source zeros.
+sed_contam_long <- prepare_contamination_long(sediment_raw, contam_info, "sediment", hbcdd_loq)
 
-# Loadings ----------------------------------------------------------------
+# Keep sample descriptors separate to avoid repeating sediment properties for every analyte.
+sediment_samples <- sample_metadata(sediment_raw)
 
+# =====================================================
+# Geographic coordinate harmonisation
+# =====================================================
 
-## Load packages
+# ---- Convert degrees and decimal minutes to decimal degrees ----
 
-library(chopin.data)
-library(tidyverse)
-library(readxl)
+ddm_to_dd <- function(x) {
+  x <- stringr::str_trim(as.character(x))
 
-## Load data
-
-sed_contam <- read_excel("inst/extdata/CHOPIN_general_DB.xlsx",
-                       sheet = "sediment")
-
-
-# Rename factor values of the variable "season" ---------------------------
-
-sed_contam <- sed_contam  |>
-  mutate(season = as_factor(season)) |>
-  mutate(season = fct_collapse(season,
-                               "spring" = c("june"),
-                               "autumn" = c("october")))
-
-
-
-# Compute concentrations in ng.gCorg-1 ------------------------------------
-
-sed_contam <- sed_contam |>
-  convert_conc(
-    contams = c(PCB, PFAS_ALL, HBCDD),
-    source_unit = "_ng_gdw",
-    target_unit = "_ng_gCorg",
-    norm_var = "Corg_percent",
-    operation = "divide"
+  parts <- stringr::str_match(
+    x,
+    "^([NSEW])\\s*(\\d{1,3})\\s*°\\s*(\\d+(?:[.,]\\d+)?)\\s*['′]?$"
   )
 
+  degrees <- as.numeric(parts[, 3])
 
+  minutes <- as.numeric(
+    stringr::str_replace(parts[, 4], ",", ".")
+  )
 
-# Compute the sum of the concentrations per family ------------------------
+  hemisphere <- parts[, 2]
 
-#  * in ng_gCorg-1
+  dd <- degrees + minutes / 60
 
-sed_contam <- sum_by_family(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- sum_by_family(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- sum_by_family(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gCorg")
+  dd[hemisphere %in% c("S", "W")] <-
+    -dd[hemisphere %in% c("S", "W")]
 
+  invalid <- !is.na(x) & (
+    is.na(dd) | minutes >= 60
+  )
 
-#  * in ng_gdw
+  if (any(invalid)) {
+    stop(
+      "Invalid geographic coordinates: ",
+      paste(unique(x[invalid]), collapse = ", ")
+    )
+  }
 
-sed_contam <- sum_by_family(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gdw")
-sed_contam <- sum_by_family(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gdw")
-sed_contam <- sum_by_family(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gdw")
+  dd
+}
 
+# ---- Preserve and harmonise geographic coordinates ----
 
+sediment_samples <- sediment_samples |>
+  mutate(
+    lat_raw = as.character(lat),
+    lon_raw = as.character(lon),
+    lat = ddm_to_dd(lat_raw),
+    lon = ddm_to_dd(lon_raw)
+  )
 
-# Compute normalised concentrations by the sum by family ( ng_gdw ) -------
+# ---- Validate geographic coordinates ----
 
-# * in ng_gCorg
-
-sed_contam <- normalised_conc(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- normalised_conc(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gCorg")
-sed_contam <- normalised_conc(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gCorg")
-
-# * in ng_gdw
-
-sed_contam <- normalised_conc(contams = PCB, family = "PCB", data = sed_contam, unit = "ng_gdw")
-sed_contam <- normalised_conc(contams = PFAS_ALL, family = "PFAS", data = sed_contam, unit = "ng_gdw")
-sed_contam <- normalised_conc(contams = HBCDD, family = "HBCDD", data = sed_contam, unit = "ng_gdw")
-
-
-
-# External data -----------------------------------------------------------
-
-write_csv(x = sed_contam, file = "inst/sed_contam.csv")
-
-
-
-# Output data -------------------------------------------------------------
-
-usethis::use_data(sed_contam, overwrite = TRUE)
+stopifnot(
+  all(is.na(sediment_samples$lat) |
+        abs(sediment_samples$lat) <= 90),
+  all(is.na(sediment_samples$lon) |
+        abs(sediment_samples$lon) <= 180),
+  identical(
+    is.na(sediment_samples$lat),
+    is.na(sediment_samples$lat_raw)
+  ),
+  identical(
+    is.na(sediment_samples$lon),
+    is.na(sediment_samples$lon_raw)
+  )
+)

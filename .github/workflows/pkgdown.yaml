@@ -20,6 +20,7 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      RENV_CONFIG_AUTOLOADER_ENABLED: "false"
     permissions:
       contents: write
     steps:
@@ -31,8 +32,18 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          extra-packages: |
+            any::pkgdown
+            any::readr
+            any::digest
+            any::tibble
           needs: website
+
+      - name: Compare committed data with independent rebuild
+        run: Rscript --vanilla data-raw/validation/verify_rebuild.R
+
+      - name: Install checked package
+        run: R CMD INSTALL .
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)

@@ -87,15 +87,19 @@ identified in the digestive tract contents of common sole
 (\emph{Solea solea}) during the CAPES project.
 }
 \details{
-Taxonomic information was retrieved from the World Register of Marine
+Taxonomic information was retrieved historically from the World Register of Marine
 Species (WoRMS). The dataset contains the scientific name recorded
 in the stomach content data and its corresponding taxonomic hierarchy,
 from kingdom to species or the lowest available taxonomic rank.
 
-Each row represents a taxon recorded in the stomach content dataset.
-Taxonomic classification was obtained using the R package
-\code{worrms}, which provides access to the World Register of Marine
-Species (WoRMS).
+Each row represents a taxon recorded in the stomach
+content dataset. Taxonomic classification is retained as a frozen snapshot
+originally obtained using the R package \code{worrms},
+which provides access to the World Register of Marine
+Species (WoRMS). The taxonomic reference snapshot was uploaded on
+15 October 2026 and is retained unchanged to ensure
+reproducibility. No live WoRMS query is performed during
+the data rebuild.
 
 Taxa identified only to genus or a higher taxonomic rank retain their
 available classification without being assigned to an arbitrary species.

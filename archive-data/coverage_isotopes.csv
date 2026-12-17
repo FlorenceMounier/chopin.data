@@ -1,0 +1,10 @@
+source,matrix,season,n_records,n_delta13C,n_delta15N
+CAPES,benthos,autumn,55,55,55
+CAPES,benthos,spring,45,45,45
+CAPES,sole,autumn,90,90,90
+CAPES,sole,spring,84,84,84
+CHOPIN,benthos,autumn,4,4,4
+CHOPIN,benthos,spring,4,4,4
+CHOPIN,sediment,autumn,16,16,16
+CHOPIN,sediment,spring,8,8,8
+CHOPIN,sole,spring,1,1,1

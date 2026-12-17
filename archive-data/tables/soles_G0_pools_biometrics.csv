@@ -1,0 +1,304 @@
+season,date,zone,sample_TAG,fish_TAG,traits,program,length_TL_cm,length_SL_cm,mass_tot_gww,mass_liver_gww,mass_tract_gww,mass_eviscerated_gww,observations,otolith,source_row,source_sheet,mass_eviscerated_with_liver_gww
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/1,EM6,CHOPIN,4.8,4.4,0.7313999999999999,0.0185,0.0747,0.5982999999999999,,not collected,2,solesG0pools,0.6167999999999999
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/2,EM6,CHOPIN,3.5,3,0.2949,0.013800000000000002,0.0195,0.245,,not collected,3,solesG0pools,0.2588
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/3,EM6,CHOPIN,3.7,3.2,0.31760000000000005,,0.0273,0.2666,,not collected,4,solesG0pools,0.2666
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/4,EM6,CHOPIN,4,3.7,0.3755,0.0072,0.026199999999999998,0.3421,Poids reconstitué,not collected,5,solesG0pools,0.3493
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/5,EM6,CHOPIN,3.8,3.2,0.37389999999999995,,0.0258,0.318,,not collected,6,solesG0pools,0.318
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/6,EM6,CHOPIN,3.4,2.9,0.2856,0.0081,0.0132,0.2434,,not collected,7,solesG0pools,0.2515
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM6-Sole-G0/7,EM6,CHOPIN,4.1,3.7,0.492,0.0083,0.0325,0.4084,,not collected,8,solesG0pools,0.41669999999999996
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM1-Sole-G0/1,EM1,CHOPIN,3.3,2.9,0.2432,,0.0358,0.1797,,not collected,9,solesG0pools,0.1797
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM1-Sole-G0/2,EM1,CHOPIN,3.3,2.9,0.2924,0.0043,0.023100000000000002,0.2449,,not collected,10,solesG0pools,0.2492
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM1-Sole-G0/3,EM1,CHOPIN,4.2,3.7,0.43239999999999995,,0.0339,0.36369999999999997,,not collected,11,solesG0pools,0.36369999999999997
+spring,2017-06-17T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM1-Sole-G0/4,EM1,CHOPIN,6,5.5,1.4948,0.0116,0.09720000000000001,1.3187,,not collected,12,solesG0pools,1.3303
+spring,2017-06-18T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM2-Sole-G0/1,EM2,CHOPIN,3.1,2.8,0.1827,,0.019600000000000003,0.1421,,not collected,13,solesG0pools,0.1421
+spring,2017-06-18T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM2-Sole-G0/2,EM2,CHOPIN,3.2,2.9,0.2174,,0.0246,0.1762,,not collected,14,solesG0pools,0.1762
+spring,2017-06-18T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/EM2-Sole-G0/3,EM2,CHOPIN,4.4,4,0.6263,,0.019899999999999998,0.5477000000000001,,not collected,15,solesG0pools,0.5477000000000001
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN3-Sole-G0/1,AN3,CHOPIN,2.6,2.4,0.159,,0.0206,0.124,,not collected,16,solesG0pools,0.124
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/1,AN2,CHOPIN,3,2.7,0.2374,,0.026,0.2003,,not collected,17,solesG0pools,0.2003
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/2,AN2,CHOPIN,2.4,2.1,0.0881,,0.0047,0.0655,,not collected,18,solesG0pools,0.0655
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/3,AN2,CHOPIN,2.5,2.4,0.1395,,0.0134,0.1138,,not collected,19,solesG0pools,0.1138
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/4,AN2,CHOPIN,2.4,2.2,0.1123,,0.0028,0.0892,,not collected,20,solesG0pools,0.0892
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/5,AN2,CHOPIN,2.9,2.6,0.166,,0.013300000000000001,0.1311,,not collected,21,solesG0pools,0.1311
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/6,AN2,CHOPIN,2.8,2.5,0.19090000000000001,,0.021,0.1482,,not collected,22,solesG0pools,0.1482
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/7,AN2,CHOPIN,2.6,2.4,0.12029999999999999,,,0.0874,Poids tractus prélevé trop faible,not collected,23,solesG0pools,0.0874
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/8,AN2,CHOPIN,3,2.8,0.2001,,0.0245,0.15619999999999998,,not collected,24,solesG0pools,0.15619999999999998
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/9,AN2,CHOPIN,3.1,2.8,0.2715,,0.0154,0.22590000000000002,,not collected,25,solesG0pools,0.22590000000000002
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/10,AN2,CHOPIN,3.7,3.4,0.3916,,0.033600000000000005,0.0312,,not collected,26,solesG0pools,0.0312
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/11,AN2,CHOPIN,3,2.8,0.2039,,0.0344,0.1449,,not collected,27,solesG0pools,0.1449
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/12,AN2,CHOPIN,3.4,3,0.2863,,0.0294,0.2288,,not collected,28,solesG0pools,0.2288
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/13,AN2,CHOPIN,3.9,3.6,0.444,,0.053200000000000004,0.3772,,not collected,29,solesG0pools,0.3772
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/14,AN2,CHOPIN,4.7,4.1,0.601,,0.039200000000000006,0.5004,,not collected,30,solesG0pools,0.5004
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/15,AN2,CHOPIN,1.6,1.5,0.032299999999999995,,,,,not collected,31,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/16,AN2,CHOPIN,1.5,1.4,0.0313,,,,,not collected,32,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/17,AN2,CHOPIN,2,1.9,0.055,,,,,not collected,33,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/18,AN2,CHOPIN,1.5,1.4,0.0256,,,,,not collected,34,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/19,AN2,CHOPIN,1.5,1.4,0.0384,,,,,not collected,35,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/20,AN2,CHOPIN,2,1.8,0.0573,,,,,not collected,36,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/21,AN2,CHOPIN,2.1,2,0.0628,,,,,not collected,37,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/22,AN2,CHOPIN,2,2,0.0511,,,,,not collected,38,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/23,AN2,CHOPIN,2.2,2,0.08209999999999999,,,,,not collected,39,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/24,AN2,CHOPIN,1.8,1.7,0.0572,,,,,not collected,40,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/25,AN2,CHOPIN,2.1,2,0.0679,,,,,not collected,41,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/26,AN2,CHOPIN,2.3,2,0.11270000000000001,,0.0111,0.0922,,not collected,42,solesG0pools,0.0922
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/27,AN2,CHOPIN,2.9,2.6,0.15109999999999998,,0.0247,0.117,,not collected,43,solesG0pools,0.117
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/28,AN2,CHOPIN,3.7,3.5,0.15259999999999999,,0.0232,0.1211,,not collected,44,solesG0pools,0.1211
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/29,AN2,CHOPIN,3,2.8,0.1541,,0.024,0.1216,,not collected,45,solesG0pools,0.1216
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/30,AN2,CHOPIN,2.4,2.3,0.107,,0.0166,0.083,,not collected,46,solesG0pools,0.083
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/31,AN2,CHOPIN,3.3,3,0.22369999999999998,,0.0185,0.17909999999999998,,not collected,47,solesG0pools,0.17909999999999998
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/32,AN2,CHOPIN,1.8,1.7,0.0492,,,,,not collected,48,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/33,AN2,CHOPIN,1.7,1.5,0.031100000000000003,,,,,not collected,49,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/34,AN2,CHOPIN,2,1.9,0.06670000000000001,,,,,not collected,50,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/35,AN2,CHOPIN,1.7,1.5,0.033600000000000005,,,,,not collected,51,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/36,AN2,CHOPIN,1.6,1.5,0.0329,,,,,not collected,52,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/37,AN2,CHOPIN,2.2,2,0.0837,,,,,not collected,53,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/38,AN2,CHOPIN,2,1.9,0.079,,,,,not collected,54,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/39,AN2,CHOPIN,2.4,2.1,0.1008,,0.0095,0.073,,not collected,55,solesG0pools,0.073
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/40,AN2,CHOPIN,2.7,2.5,0.1706,,0.020300000000000002,0.1357,,not collected,56,solesG0pools,0.1357
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/41,AN2,CHOPIN,2.2,2,0.0853,,,,,not collected,57,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/42,AN2,CHOPIN,2.7,2.4,0.1189,,0.0147,0.092,,not collected,58,solesG0pools,0.092
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/43,AN2,CHOPIN,2.8,2.5,0.15280000000000002,,0.014199999999999999,0.1179,,not collected,59,solesG0pools,0.1179
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/44,AN2,CHOPIN,2.8,2.6,0.1579,,0.0246,0.1207,,not collected,60,solesG0pools,0.1207
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/45,AN2,CHOPIN,3.7,3.5,0.311,0.0039,0.0247,0.2746,début déssèchement,not collected,61,solesG0pools,0.2785
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/46,AN2,CHOPIN,3.5,3.1,0.29460000000000003,0.003,0.028,0.2444,début déssèchement,not collected,62,solesG0pools,0.2474
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN2-Sole-G0/47,AN2,CHOPIN,3.6,3.2,0.3118,,0.015,0.2667,début déssèchement,not collected,63,solesG0pools,0.2667
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/1,AN1,CHOPIN,2.2,2,0.061,,,,,not collected,64,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/2,AN1,CHOPIN,3,2.6,0.1941,,0.0198,0.1494,,not collected,65,solesG0pools,0.1494
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/3,AN1,CHOPIN,3.7,3.5,0.3992,,0.0492,0.31880000000000003,,not collected,66,solesG0pools,0.31880000000000003
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/4,AN1,CHOPIN,2.5,2.4,0.1489,,0.0232,0.10940000000000001,,not collected,67,solesG0pools,0.10940000000000001
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/5,AN1,CHOPIN,3.4,3,0.2419,,0.030600000000000002,0.19290000000000002,,not collected,68,solesG0pools,0.19290000000000002
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/6,AN1,CHOPIN,2.9,2.5,0.1855,,0.03,0.1416,,not collected,69,solesG0pools,0.1416
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/7,AN1,CHOPIN,3.8,3.5,0.1347,,0.0178,0.1006,,not collected,70,solesG0pools,0.1006
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/8,AN1,CHOPIN,3.1,2.7,0.1723,,0.018600000000000002,0.1346,,not collected,71,solesG0pools,0.1346
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/9,AN1,CHOPIN,1.7,1.5,0.040299999999999996,,,,,not collected,72,solesG0pools,
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/10,AN1,CHOPIN,2.9,2.5,0.1509,,0.0146,0.1194,,not collected,73,solesG0pools,0.1194
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/11,AN1,CHOPIN,3.1,2.9,0.2397,,0.0256,0.1083,,not collected,74,solesG0pools,0.1083
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/12,AN1,CHOPIN,4,3.6,0.4025,,0.033100000000000004,0.3449,,not collected,75,solesG0pools,0.3449
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/13,AN1,CHOPIN,3.5,3.1,0.3832,,0.0538,0.3085,,not collected,76,solesG0pools,0.3085
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/14,AN1,CHOPIN,3.3,3,0.26230000000000003,,0.0206,0.2181,,not collected,77,solesG0pools,0.2181
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/15,AN1,CHOPIN,2.6,2.4,0.1439,,0.0213,0.11120000000000001,,not collected,78,solesG0pools,0.11120000000000001
+spring,2017-06-10T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AN1-Sole-G0/16,AN1,CHOPIN,3.3,3,0.26830000000000004,0.0015,0.0179,0.2236,,not collected,79,solesG0pools,0.2251
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/1,AS2,CHOPIN,3.4,2.9,0.2837,,0.0176,0.2354,,not collected,80,solesG0pools,0.2354
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/2,AS2,CHOPIN,1.9,1.7,0.0525,,,,,not collected,81,solesG0pools,
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/3,AS2,CHOPIN,4.5,4.2,0.87,0.0055,0.09040000000000001,0.7162999999999999,,not collected,82,solesG0pools,0.7217999999999999
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/4,AS2,CHOPIN,4,3.6,0.4285,0.0070999999999999995,0.0166,0.3544,,not collected,83,solesG0pools,0.3615
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/5,AS2,CHOPIN,4.9,4.5,0.9036000000000001,0.0132,0.1149,0.7292000000000001,,not collected,84,solesG0pools,0.7424000000000001
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/6,AS2,CHOPIN,4,3.5,0.3937,0.0053,0.037200000000000004,0.3168,,not collected,85,solesG0pools,0.32210000000000005
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/7,AS2,CHOPIN,3.9,3.5,0.18730000000000002,,0.0149,0.14830000000000002,,not collected,86,solesG0pools,0.14830000000000002
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/8,AS2,CHOPIN,2.6,2.4,0.1466,,0.0077,0.10840000000000001,,not collected,87,solesG0pools,0.10840000000000001
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/9,AS2,CHOPIN,2.4,2.2,0.12240000000000001,,,,,not collected,88,solesG0pools,
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/10,AS2,CHOPIN,3.5,3,0.29760000000000003,,0.0253,0.2302,,not collected,89,solesG0pools,0.2302
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/11,AS2,CHOPIN,2.8,2.5,0.1743,,0.0105,0.1383,,not collected,90,solesG0pools,0.1383
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/12,AS2,CHOPIN,3.6,3.4,0.3674,0.0057,0.0289,0.2828,,not collected,91,solesG0pools,0.2885
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/13,AS2,CHOPIN,3,2.8,0.2109,,0.0161,0.1777,,not collected,92,solesG0pools,0.1777
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/14,AS2,CHOPIN,3.3,3,0.31460000000000005,,0.0391,0.24869999999999998,,not collected,93,solesG0pools,0.24869999999999998
+spring,2017-06-14T00:00:00Z,Embouchure,0617 Pool EM Soles G0,06-17/AS2-Sole-G0/15,AS2,CHOPIN,3.5,3.1,0.3425,0.0028,0.0171,0.2763,,not collected,94,solesG0pools,0.2791
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN3-Sole-G0/1,FN3,CHOPIN,3,2.5,0.1856,,0.0099,0.1616,,not collected,95,solesG0pools,0.1616
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN3-Sole-G0/2,FN3,CHOPIN,3.3,2.9,0.19690000000000002,,0.0144,0.1715,,not collected,96,solesG0pools,0.1715
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN3-Sole-G0/3,FN3,CHOPIN,3.7,3.4,0.29519999999999996,,0.0143,0.2565,,not collected,97,solesG0pools,0.2565
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/1,FN4,CHOPIN,2.7,2.5,0.16090000000000002,,0.0050999999999999995,0.1205,,not collected,98,solesG0pools,0.1205
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/2,FN4,CHOPIN,2.2,2,0.1008,,,,,not collected,99,solesG0pools,
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/3,FN4,CHOPIN,2.7,2.4,0.1645,0.0029,0.0096,0.12490000000000001,,not collected,100,solesG0pools,0.12780000000000002
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/4,FN4,CHOPIN,2.4,2.1,0.0989,,,,,not collected,101,solesG0pools,
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/5,FN4,CHOPIN,2.7,2.4,0.1418,,0.018699999999999998,0.111,,not collected,102,solesG0pools,0.111
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN4-Sole-G0/6,FN4,CHOPIN,2.4,2.9,0.282,0.0011,0.0148,0.24109999999999998,,not collected,103,solesG0pools,0.24219999999999997
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN5-Sole-G0/1,FN5,CHOPIN,3.6,3.1,0.3097,0.002,0.0327,0.2479,,not collected,104,solesG0pools,0.2499
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN5-Sole-G0/2,FN5,CHOPIN,3.4,3,0.2532,,0.0224,0.2062,,not collected,105,solesG0pools,0.2062
+spring,2017-06-10T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN5-Sole-G0/3,FN5,CHOPIN,3.5,3.1,0.291,,0.0145,0.2404,,not collected,106,solesG0pools,0.2404
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/1,FN8,P2000,2.9,2.6,0.1707,6e-4,0.015,0.137,,not collected,107,solesG0pools,0.1376
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/2,FN8,P2000,3.8,3.4,0.401,0.0076,0.0246,0.3467,,not collected,108,solesG0pools,0.3543
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/3,FN8,P2000,3.1,2.8,0.19019999999999998,9e-4,0.0158,0.1586,,not collected,109,solesG0pools,0.1595
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/4,FN8,P2000,3.6,3.2,0.3548,0.0014,0.0347,0.2944,,not collected,110,solesG0pools,0.2958
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/5,FN8,P2000,3,2.7,0.21730000000000002,6e-4,0.0219,0.1712,,not collected,111,solesG0pools,0.17179999999999998
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/6,FN8,P2000,3.3,2.9,0.31160000000000004,0.0014,0.0155,0.2611,,not collected,112,solesG0pools,0.2625
+spring,2017-06-14T00:00:00Z,Fosse Nord,G0 FN p1,06-17/FN8-Sole-G0/7,FN8,P2000,3.2,2.9,0.2265,0.0011,0.0185,0.1876,,not collected,113,solesG0pools,0.18869999999999998
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/1,CC8-FN8,CAPES+,4.3,4,0.5698,0.0058,0.049100000000000005,0.48810000000000003,,not collected,114,solesG0pools,0.4939
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/2,CC8-FN8,CAPES+,4.3,3.9,0.583,0.0067,0.039700000000000006,0.49960000000000004,,not collected,115,solesG0pools,0.5063000000000001
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/3,CC8-FN8,CAPES+,4.7,4.2,0.8007000000000001,0.0092,0.061700000000000005,0.696,,not collected,116,solesG0pools,0.7051999999999999
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/4,CC8-FN8,CAPES+,4.4,3.9,0.6771,0.0037,0.0441,0.5923999999999999,,not collected,117,solesG0pools,0.5961
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/5,CC8-FN8,CAPES+,5,4.5,0.9484,0.0063,0.0465,0.8426,,not collected,118,solesG0pools,0.8489
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/6,CC8-FN8,CAPES+,5.3,4.9,1.3503,0.0086,0.0829,1.2056,,not collected,119,solesG0pools,1.2142
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/7,CC8-FN8,CAPES+,4.6,4.1,0.7165,0.0062,0.0536,0.6356,,not collected,120,solesG0pools,0.6418
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/8,CC8-FN8,CAPES+,5,4.6,0.8672000000000001,0.0066,0.0432,0.7777999999999999,,not collected,121,solesG0pools,0.7844
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/9,CC8-FN8,CAPES+,4.8,4.3,0.808,0.0075,0.0516,0.7081000000000001,,not collected,122,solesG0pools,0.7156
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/10,CC8-FN8,CAPES+,3.5,3.2,0.3172,0.0021,0.0215,0.2706,,not collected,123,solesG0pools,0.2727
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/11,CC8-FN8,CAPES+,3.7,3.3,0.339,5e-4,0.030699999999999998,0.2751,,not collected,124,solesG0pools,0.2756
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/12,CC8-FN8,CAPES+,4.4,4,0.6656,0.0069,0.054,0.5604,,not collected,125,solesG0pools,0.5673
+spring,2017-06-28T00:00:00Z,Fosse Nord,FN G0 juin 2017 pool2,06-17/CC8-FN8-Sole-G0/13,CC8-FN8,CAPES+,5.4,5,1.2809000000000001,0.0078,0.0824,1.1267,,not collected,126,solesG0pools,1.1345
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/1,FS3,CHOPIN,2.2,2,0.0583,,,,,not collected,127,solesG0pools,
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/2,FS3,CHOPIN,2.4,2,0.0902,,,,,not collected,128,solesG0pools,
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/3,FS3,CHOPIN,2.2,2,0.0891,,,,,not collected,129,solesG0pools,
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/4,FS3,CHOPIN,2.4,2,0.1222,,0.0181,0.0915,,not collected,130,solesG0pools,0.0915
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/5,FS3,CHOPIN,5.5,5,1.3958,0.0251,0.0808,1.2106,,not collected,131,solesG0pools,1.2356999999999998
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/6,FS3,CHOPIN,2.7,2.5,0.1694,,0.0246,0.1306,,not collected,132,solesG0pools,0.1306
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/7,FS3,CHOPIN,4.5,4,0.7091000000000001,0.0091,0.071,0.5388,,not collected,133,solesG0pools,0.5478999999999999
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/8,FS3,CHOPIN,2.9,2.5,0.1561,0.0072,0.0088,0.127,poids anormalement élevé par rapport au tractus,not collected,134,solesG0pools,0.1342
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/9,FS3,CHOPIN,3.3,2.9,0.2344,,0.030899999999999997,0.18630000000000002,,not collected,135,solesG0pools,0.18630000000000002
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/10,FS3,CHOPIN,3.8,3.4,0.44410000000000005,0.0044,0.0318,0.3643,,not collected,136,solesG0pools,0.36870000000000003
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/11,FS3,CHOPIN,4.3,3.8,0.6767000000000001,0.0112,0.032299999999999995,0.5794,,not collected,137,solesG0pools,0.5906
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/12,FS3,CHOPIN,3.2,2.8,0.2838,,0.0275,0.2233,,not collected,138,solesG0pools,0.2233
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/13,FS3,CHOPIN,4.5,4.1,0.7396,0.0055,0.0777,0.5966,,not collected,139,solesG0pools,0.6021
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS3-Sole-G0/14,FS3,CHOPIN,3.8,3.4,0.3428,0.0056,0.014,0.2904,,not collected,140,solesG0pools,0.296
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/1,FS5,CHOPIN,2.6,2.4,0.0681,,,,,not collected,141,solesG0pools,
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/2,FS5,CHOPIN,2.2,2,0.07940000000000001,,,,,not collected,142,solesG0pools,
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/3,FS5,CHOPIN,4.2,3.9,0.4542,0.01,0.0298,0.3896,,not collected,143,solesG0pools,0.3996
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/4,FS5,CHOPIN,2.5,2.3,0.1196,,0.0092,0.09540000000000001,,not collected,144,solesG0pools,0.09540000000000001
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/5,FS5,CHOPIN,2.8,2.5,0.1185,,0.0124,0.0885,,not collected,145,solesG0pools,0.0885
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/6,FS5,CHOPIN,3.5,3.1,0.3341,0.0032,0.033100000000000004,0.275,,not collected,146,solesG0pools,0.2782
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS5-Sole-G0/7,FS5,CHOPIN,4.7,4.3,0.6982,0.006900000000000001,0.0703,0.5847,,not collected,147,solesG0pools,0.5916
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS0-Sole-G0/1,FS0,CHOPIN,2.7,2.5,0.163,,0.0207,0.12359999999999999,poids avec morceau de nageoire,not collected,148,solesG0pools,0.12359999999999999
+spring,2017-06-14T00:00:00Z,Fosse Sud,0617 Pool FS Soles G0,06-17/FS0-Sole-G0/2,FS0,CHOPIN,3.2,3,0.189,,0.019600000000000003,0.1571,,not collected,149,solesG0pools,0.1571
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/1,CC1-FS5,CAPES+,4,3.6,0.5036,0.002,0.023899999999999998,0.41969999999999996,,not collected,150,solesG0pools,0.42169999999999996
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/2,CC1-FS5,CAPES+,5.4,4.9,1.2295,0.0129,0.0589,1.1248,,not collected,151,solesG0pools,1.1377
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/3,CC1-FS5,CAPES+,5.6,5.1,1.4671,0.016800000000000002,0.0691,1.1796,,not collected,152,solesG0pools,1.1964
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/4,CC1-FS5,CAPES+,4.1,3.7,0.5254,0.0053,0.0371,0.4614,,not collected,153,solesG0pools,0.4667
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/5,CC1-FS5,CAPES+,4.9,4.4,0.83,0.0096,0.0631,0.7208,,not collected,154,solesG0pools,0.7304
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/6,CC1-FS5,CAPES+,6.1,5.8,1.8031,0.0257,0.1067,1.6271,,not collected,155,solesG0pools,1.6528
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/7,CC1-FS5,CAPES+,5.3,4.8,1.0907,0.0127,0.0595,0.9852000000000001,,not collected,156,solesG0pools,0.9979000000000001
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/8,CC1-FS5,CAPES+,5.8,5.3,1.5272000000000001,0.0213,0.0638,1.3847,,not collected,157,solesG0pools,1.4060000000000001
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/9,CC1-FS5,CAPES+,4,3.5,0.49510000000000004,0.0064,0.0282,0.43510000000000004,,not collected,158,solesG0pools,0.44150000000000006
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/10,CC1-FS5,CAPES+,5,4.6,1.0097,0.011800000000000001,0.0625,0.8964,,not collected,159,solesG0pools,0.9082
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/11,CC1-FS5,CAPES+,5.4,5,1.1318,0.0127,0.06520000000000001,1.018,,not collected,160,solesG0pools,1.0307
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/12,CC1-FS5,CAPES+,5.7,5.3,1.4646,0.0115,0.1114,1.2734,,not collected,161,solesG0pools,1.2849000000000002
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/13,CC1-FS5,CAPES+,4.9,0.4,0.7115,0.004200000000000001,0.040600000000000004,0.6291,,not collected,162,solesG0pools,0.6333
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/14,CC1-FS5,CAPES+,5.5,5.1,1.2719,0.016800000000000002,0.073,1.136,,not collected,163,solesG0pools,1.1527999999999998
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/15,CC1-FS5,CAPES+,4.4,4.2,0.6275,0.0052,0.0373,0.5426,,not collected,164,solesG0pools,0.5478
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/16,CC1-FS5,CAPES+,4.3,3.9,0.5396,0.004900000000000001,0.0353,0.4712,,not collected,165,solesG0pools,0.4761
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/17,CC1-FS5,CAPES+,5,4.6,0.9678,0.0109,0.0432,0.8697999999999999,,not collected,166,solesG0pools,0.8806999999999999
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/18,CC1-FS5,CAPES+,4.6,4.2,0.7051000000000001,0.0053,0.0395,0.6195,,not collected,167,solesG0pools,0.6248
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/19,CC1-FS5,CAPES+,6.4,5.9,2.0067,0.0265,0.1118,1.8011,,not collected,168,solesG0pools,1.8276
+spring,2017-06-28T00:00:00Z,Fosse Sud,FS G0 juin 2017 pool2,06-17/CC1-FS5-Sole-G0/20,CC1-FS5,CAPES+,5.3,4.8,1.2457,0.0165,0.06709999999999999,1.1185,,not collected,169,solesG0pools,1.135
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C2-Sole-G0/1,C2,CHOPIN,2.5,2.1,0.079,,,,,not collected,170,solesG0pools,
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C2-Sole-G0/2,C2,CHOPIN,2.7,2.4,0.1052,,0.0124,0.0855,poids avec morceau de nageoire,not collected,171,solesG0pools,0.0855
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C2-Sole-G0/3,C2,CHOPIN,3.4,3,0.2384,7e-4,0.0235,0.203,,not collected,172,solesG0pools,0.20370000000000002
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C2-Sole-G0/4,C2,CHOPIN,2.3,2,0.1001,,,,,not collected,173,solesG0pools,
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C6-Sole-G0/1,C6,CHOPIN,3.8,3.4,0.3361,0.0019,0.015,0.30069999999999997,,not collected,174,solesG0pools,0.3026
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C6-Sole-G0/2,C6,CHOPIN,3.2,2.9,0.2102,,0.015099999999999999,0.18180000000000002,,not collected,175,solesG0pools,0.18180000000000002
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/1,C1,CHOPIN,2.5,1.9,0.095,,0.015,0.06670000000000001,poids avec morceau de nageoire,not collected,176,solesG0pools,0.06670000000000001
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/2,C1,CHOPIN,3.4,2.9,0.3108,0.0044,0.0258,0.2555,,not collected,177,solesG0pools,0.2599
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/3,C1,CHOPIN,2.9,2.5,0.1454,,0.0073,0.12279999999999999,,not collected,178,solesG0pools,0.12279999999999999
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/4,C1,CHOPIN,2.4,2.2,0.0975,,,,,not collected,179,solesG0pools,
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/5,C1,CHOPIN,2.3,2,0.1033,,0.0073,0.0842,,not collected,180,solesG0pools,0.0842
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/6,C1,CHOPIN,3.7,3.2,0.3516,0.0062,0.0258,0.287,,not collected,181,solesG0pools,0.29319999999999996
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/7,C1,CHOPIN,3.5,3.1,0.3315,0.0086,0.0315,0.2681,,not collected,182,solesG0pools,0.2767
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/8,C1,CHOPIN,3.3,3,0.26830000000000004,,0.030899999999999997,0.209,poids avec le foie,not collected,183,solesG0pools,0.209
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/9,C1,CHOPIN,3.6,3.4,0.1706,,0.0173,0.1443,poids avec le foie,not collected,184,solesG0pools,0.1443
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/10,C1,CHOPIN,4.4,4,0.6391,0.0145,0.060200000000000004,0.5296000000000001,,not collected,185,solesG0pools,0.5441
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/11,C1,CHOPIN,3.8,3.4,0.4174,,0.0288,0.36669999999999997,,not collected,186,solesG0pools,0.36669999999999997
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/12,C1,CHOPIN,2.6,2.4,0.1265,,0.0091,0.1035,,not collected,187,solesG0pools,0.1035
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/13,C1,CHOPIN,2.7,2.4,0.141,,0.0173,0.10959999999999999,poids avec le foie,not collected,188,solesG0pools,0.10959999999999999
+spring,2017-06-10T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C1-Sole-G0/14,C1,CHOPIN,2.8,2.5,0.1616,0.0072,0.008199999999999999,0.1197,,not collected,189,solesG0pools,0.1269
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/1,C7,CHOPIN,3.5,3,0.3085,0.009300000000000001,0.0206,0.2515,,not collected,190,solesG0pools,0.2608
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/2,C7,CHOPIN,3.3,3,0.3501,0.0106,0.0177,0.2762,,not collected,191,solesG0pools,0.2868
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/3,C7,CHOPIN,2.8,2.4,0.2287,8e-4,0.0091,0.19019999999999998,,not collected,192,solesG0pools,0.19099999999999998
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/4,C7,CHOPIN,3.8,3.2,0.4064,0.0024,0.0127,0.351,,not collected,193,solesG0pools,0.3534
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/5,C7,CHOPIN,3.2,2.9,0.2196,0.008400000000000001,0.0184,0.1994,,not collected,194,solesG0pools,0.20779999999999998
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/6,C7,CHOPIN,3.9,3.4,0.3817,0.011800000000000001,0.032799999999999996,0.3115,,not collected,195,solesG0pools,0.3233
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/7,C7,CHOPIN,4.8,4.3,0.819,0.0083,0.048100000000000004,0.721,,not collected,196,solesG0pools,0.7293
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/8,C7,CHOPIN,3.2,2.9,0.255,0.0062,0.0101,0.2055,,not collected,197,solesG0pools,0.2117
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/9,C7,CHOPIN,4,3.5,0.4507,0.012199999999999999,0.026199999999999998,0.36839999999999995,,not collected,198,solesG0pools,0.38059999999999994
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/10,C7,CHOPIN,3.2,2.9,0.2747,0.0038,0.0299,0.21559999999999999,,not collected,199,solesG0pools,0.21939999999999998
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/11,C7,CHOPIN,4.4,3.9,0.6914,0.0053,0.06420000000000001,0.5902000000000001,,not collected,200,solesG0pools,0.5955
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/12,C7,CHOPIN,3.4,2.9,0.304,0.0043,0.0209,0.2462,,not collected,201,solesG0pools,0.2505
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/13,C7,CHOPIN,3.2,2.9,0.21080000000000002,0.0026,0.0124,0.1741,,not collected,202,solesG0pools,0.1767
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/14,C7,CHOPIN,4.1,3.5,0.5787,0.0162,0.0316,0.49610000000000004,,not collected,203,solesG0pools,0.5123000000000001
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/15,C7,CHOPIN,3.7,3.3,0.38039999999999996,0.0107,0.0208,0.32030000000000003,,not collected,204,solesG0pools,0.331
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/16,C7,CHOPIN,2.9,2.7,0.2395,,0.0182,0.2053,poids avec le foie,not collected,205,solesG0pools,0.2053
+spring,2017-06-14T00:00:00Z,Chenal,0617 Pool CH Soles G0,06-17/C7-Sole-G0/17,C7,CHOPIN,4.3,3.9,0.6317,0.008400000000000001,0.0296,0.5518,,not collected,206,solesG0pools,0.5601999999999999
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,10-17/AS4-Sole-G0/1,AS4,CAPES+,6.2,,1.6775,,0.096,1.5262,,not collected,207,solesG0pools,1.5262
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/10,AN1_T19,CAPES+,7,,2.9,,0.1435,2.78,,not collected,208,solesG0pools,2.78
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/2,AN1_T19,CAPES+,7.6,,3.6555,0.04,0.223,3.276,,not collected,209,solesG0pools,3.316
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN2-Sole-G0/4,AN2_T18,CAPES+,7.8,,3.5147,0.0455,0.2294,3.2853,,stored,210,solesG0pools,3.3308
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN3-Sole-G0/3,AN3_T17,CAPES+,8.2,,4.0496,0.045,0.2282,3.7875,,not collected,211,solesG0pools,3.8325
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/3,AN1_T19,CAPES+,9.4,,5.7686,0.0436,0.316,5.3839,,stored,212,solesG0pools,5.427499999999999
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/7,AN1_T19,CAPES+,10.4,,9.2326,0.12,0.453,8.6779,,stored,213,solesG0pools,8.7978999999999985
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,10-17/AS4-Sole-G0/4,AS4,CAPES+,10.6,,9.0959,0.0986,0.7125,8.3767,,stored,214,solesG0pools,8.475299999999999
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,10-17/AS4-Sole-G0/2,AS4,CAPES+,6.5,,2.0379,,0.134,1.865,,not collected,215,solesG0pools,1.865
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/1,AN1_T19,CAPES+,7.7,,3.6756,,0.1381,3.35,,not collected,216,solesG0pools,3.35
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,09-17/AN1-Sole-G0/9,AN1_T19,CAPES+,8.5,,5.0575,0.0873,0.48869999999999997,4.5382,,stored,217,solesG0pools,4.6255
+autumn,2017-10-04T00:00:00Z,Embouchure,EM G0 oct 2017 pool1,4-10-17/AN2-Sole-G0/4,AN2_T1,CAPES+,10.5,,9.0812,0.15669999999999998,0.7793,7.993399999999999,,not collected,218,solesG0pools,8.1501
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN1-Sole-G0/6,AN1_T19,CAPES+,7.2,,2.923,0.085,0.288,2.594,,not collected,219,solesG0pools,2.679
+autumn,2017-09-05T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AS5-Sole-G0/1,AS5_T5,CAPES+,8,,3.8783,0.015,0.24,3.6383,,not collected,220,solesG0pools,3.6533
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN4-Sole-G0/2,AN4_T16,CAPES+,10.1,,8.094,0.132,0.636,7.3839,,stored,221,solesG0pools,7.515899999999999
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN4-Sole-G0/1,AN4_T16,CAPES+,10.6,,11.35,0.0874,0.582,10.7424,,stored,222,solesG0pools,10.8298
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN1-Sole-G0/8,AN1_T19,CAPES+,6.8,,3.4175,0.052,0.22,3.123,,not collected,223,solesG0pools,3.1750000000000003
+autumn,2017-10-04T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,4-10-17/AN2-Sole-G0/2,AN2_T1,CAPES+,7.5,,3.3733,,0.392,2.9182,,not collected,224,solesG0pools,2.9182
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN2-Sole-G0/3,AN2_T18,CAPES+,7.8,,3.4445,0.0424,0.2,3.0168,,not collected,225,solesG0pools,3.0592
+autumn,2017-09-05T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AS3-Sole-G0/1,AS3_T3,CAPES+,8.2,,4.3511,0.06,0.294,4.0571,,stored,226,solesG0pools,4.1171
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN1-Sole-G0/5,AN1_T19,CAPES+,9,,5.6625,0.084,0.262,5.3032,,not collected,227,solesG0pools,5.3872
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN2-Sole-G0/1,AN2_T18,CAPES+,10.4,,8.737,0.0799,0.489,8.193,,not collected,228,solesG0pools,8.2729
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN2-Sole-G0/2,AN2_T18,CAPES+,10.6,,8.7506,,0.405,8.2763,,stored,229,solesG0pools,8.2763
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool2,09-17/AN3-Sole-G0/2,AN3_T17,CAPES+,10.9,,9.6571,0.1232,0.5685,9.0208,,stored,230,solesG0pools,9.144
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,09-17/AN3-Sole-G0/1,AN3_T17,CAPES+,11,,10.5466,0.118,0.3435,9.9,,stored,231,solesG0pools,10.018
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,10-17/AS4-Sole-G0/5,AS2_T7,CAPES+,11.8,,11.8415,0.10479999999999999,0.8299,10.93,,stored,232,solesG0pools,11.034799999999999
+autumn,2017-10-04T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,4-10-17/AN2-Sole-G0/3,AN2_T1,CAPES+,12.2,,14.7932,0.178,1.045,13.6295,,stored,233,solesG0pools,13.807500000000001
+autumn,2017-10-04T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,4-10-17/AN2-Sole-G0/5,AN2_T1,CAPES+,11.2,,9.9312,0.1348,0.587,9.2613,,stored,234,solesG0pools,9.3961
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,09-17/AN3-Sole-G0/4,AN3_T17,CAPES+,11.9,,15.8856,0.1723,0.836,14.6544,,stored,235,solesG0pools,14.8267
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,10-17/AS4-Sole-G0/6,AS2_T7,CAPES+,12.5,,14.829,0.106,1.757,12.8694,,stored,236,solesG0pools,12.9754
+autumn,2017-09-07T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,09-17/AN1-Sole-G0/4,AN1_T19,CAPES+,11.2,,11.0549,0.139,0.86,10.1175,,stored,237,solesG0pools,10.256499999999999
+autumn,2017-10-12T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,10-17/AS4-Sole-G0/3,AS2_T7,CAPES+,12.2,,14.777,0.1695,1.5107000000000002,12.9415,,stored,238,solesG0pools,13.110999999999999
+autumn,2017-10-04T00:00:00Z,Embouchure,EM G0 oct 2017 pool3,4-10-17/AN2-Sole-G0/1,AN2_T1,CAPES+,13.2,,17.6,0.11359999999999999,1.1656,16.127,,stored,239,solesG0pools,16.2406
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/6,FN8_T2,CHOPIN,7.8,,3.867,0.12,0.266,3.639,,stored,240,solesG0pools,3.759
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN5-Sole-G0/2,FN5_T7,CHOPIN,9.1,,5.63,0.102,0.264,5.3495,,not collected,241,solesG0pools,5.4515
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/9,FN8_T2,CHOPIN,9.7,,6.232,0.1,0.414,5.776,,not collected,242,solesG0pools,5.8759999999999994
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/3,FN8_T2,CHOPIN,9.8,,7.3658,0.162,0.423,6.9778,,not collected,243,solesG0pools,7.1398
+autumn,2017-10-10T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,10-17/FN5-Sole-G0/1,FN5_T9,CHOPIN,10,,7.9572,0.11,0.325,7.5905,,stored,244,solesG0pools,7.7005
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/4,FN8_T2,CHOPIN,10.2,,7.746,0.12,0.42,7.293,,stored,245,solesG0pools,7.413
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/7,FN8_T2,CHOPIN,10.4,,8.5572,0.185,0.491,8.067,,not collected,246,solesG0pools,8.252
+autumn,2017-10-10T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,10-17/FN5-Sole-G0/2,FN5_T9,CHOPIN,8,,4.04,0.09,0.266,3.83,,not collected,247,solesG0pools,3.92
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN9-Sole-G0/1,FN9_T4,CHOPIN,9.8,,7.267,0.132,0.571,6.68,TRACTUS PLEIN,stored,248,solesG0pools,6.811999999999999
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/10,FN8_T2,CHOPIN,10,,7.634,0.16,0.491,7.0813,,not collected,249,solesG0pools,7.2413
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 1,4-10-17/FN8-Sole-G0/8,FN8_T2,CHOPIN,10.5,,8.62,0.175,0.61,7.645,,stored,250,solesG0pools,7.819999999999999
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN1-Sole-G0/1,FN1_T6,CHOPIN,9.6,,8.35,0.097,0.343,7.940599999999999,,not collected,251,solesG0pools,8.0376
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/2,FN8_T2,CHOPIN,9.9,,7.02,0.12,0.476,6.467,,not collected,252,solesG0pools,6.587
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/14,FN8_T2,CHOPIN,10.2,,7.477,0.096,0.422,6.93,,not collected,253,solesG0pools,7.026
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/13,FN8_T2,CHOPIN,8.5,,4.641,0.007,0.293,4.25,foie dur à prélever (masse sous estimée),not collected,254,solesG0pools,4.257
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/15,FN8_T2,CHOPIN,9.6,,7.373,0.082,0.408,6.9434,,stored,255,solesG0pools,7.025399999999999
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/1,FN8_T2,CHOPIN,9.8,,8.106,0.11,0.398,7.433,,not collected,256,solesG0pools,7.543
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN5-Sole-G0/1,FN5_T7,CHOPIN,10,,8.4,0.138,0.495,7.899,,not collected,257,solesG0pools,8.037
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN8-Sole-G0/12,FN8_T2,CHOPIN,10,,8.374,0.192,0.59,7.813000000000001,,not collected,258,solesG0pools,8.005
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN5-Sole-G0/4,FN5_T7,CHOPIN,10.3,,7.7257,0.116,0.374,7.366,,not collected,259,solesG0pools,7.481999999999999
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 2,4-10-17/FN1-Sole-G0/4,FN1_T6,CHOPIN,10.8,,10.1215,0.176,0.791,9.397,,not collected,260,solesG0pools,9.573
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN1-Sole-G0/2,FN1_T6,CHOPIN,11.4,,13.04,0.158,0.554,12.4255,,stored,261,solesG0pools,12.583499999999999
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN8-Sole-G0/11,FN8_T2,CHOPIN,11.7,,11.982,0.243,0.83,11.2147,,stored,262,solesG0pools,11.4577
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN9-Sole-G0/2,FN9_T4,CHOPIN,13,,18.11,0.274,1.216,16.8597,,stored,263,solesG0pools,17.1337
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN8-Sole-G0/5,FN8_T2,CHOPIN,11.5,,12.05,0.22,0.77,11.31,,stored,264,solesG0pools,11.530000000000001
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN5-Sole-G0/3,FN5_T7,CHOPIN,12,,12.525,0.1741,0.616,11.84,,stored,265,solesG0pools,12.0141
+autumn,2017-10-10T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,10-17/FN9-Sole-G0/1,FN9_T13,CHOPIN,14.6,,25.8,0.28,1.98,23.8,,stored,266,solesG0pools,24.080000000000002
+autumn,2017-10-10T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,10-17/FN3-Sole-G0/1,FN3_T11,CHOPIN,11.6,,13.07,0.24,1.39,11.677,,stored,267,solesG0pools,11.917
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN1-Sole-G0/3,FN1_T6,CHOPIN,12.9,,17.368,0.2,0.945,16.4092,,stored,268,solesG0pools,16.609199999999998
+autumn,2017-10-04T00:00:00Z,Fosse Nord,1017 FN G0 pool 3,4-10-17/FN1-Sole-G0/5,FN1_T6,CHOPIN,15,,10.1215,0.31,1.385,,Eviscerated mass excluded because it exceeded total wet mass; original value could not be verified.,stored,269,solesG0pools,
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,10-17/FS3bis-Sole-G0/12,FS3Bis-T27,CHOPIN,8.4,,6.598,0.098,0.396,6.069,,not collected,270,solesG0pools,6.167
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,3-10-17/FS1-Sole-G0/4,FS1-T5,CHOPIN,9.2,8.6,5.6261,0.0538,0.31689999999999996,5.2338,,not collected,271,solesG0pools,5.287599999999999
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,10-17/FS3bis-Sole-G0/19,FS3Bis-T27,CHOPIN,9.6,8.9,6.227,0.065,0.3383,5.697,,not collected,272,solesG0pools,5.7620000000000005
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,10-17/FS3bis-Sole-G0/11,FS3Bis-T27,CHOPIN,10,9.4,9.433,0.10740000000000001,0.83,8.418,,stored,273,solesG0pools,8.5254
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,10-17/FS3bis-Sole-G0/21,FS3Bis-T27,CHOPIN,10.7,10.2,9.423,0.087,0.6445,8.774,,stored,274,solesG0pools,8.860999999999999
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,3-10-17/FS3-Sole-G0/1,FS3-T3,CHOPIN,9,,5.65,0.095,0.433,5.055,,not collected,275,solesG0pools,5.1499999999999995
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,10-17/FS3bis-Sole-G0/10,FS3Bis-T27,CHOPIN,9.8,,7.635,0.112,0.466,7,,not collected,276,solesG0pools,7.112
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 1,3-10-17/FS1-Sole-G0/2,FS1-T5,CHOPIN,10.7,10,10.339,0.086,0.5992000000000001,9.4436,,stored,277,solesG0pools,9.5296
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/9,FS3Bis-T27,CHOPIN,9.3,,6.353,0.065,0.443,5.748,,not collected,278,solesG0pools,5.813000000000001
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/13,FS3Bis-T27,CHOPIN,10,9.4,7.905,0.07940000000000001,0.2893,7.495,,stored,279,solesG0pools,7.5744
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/8,FS3Bis-T27,CHOPIN,9.5,8.9,6.581,0.0863,0.3419,6.133,,not collected,280,solesG0pools,6.2193
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/18,FS3Bis-T27,CHOPIN,9.9,,7.713,0.065,0.434,7.166,,not collected,281,solesG0pools,7.231000000000001
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/1,FS3Bis-T27,CHOPIN,10.5,9.7,8.041,0.102,0.5034,7.388,,stored,282,solesG0pools,7.49
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 2,10-17/FS3bis-Sole-G0/20,FS3Bis-T27,CHOPIN,10.9,,9.7,0.143,0.572,8.897,,stored,283,solesG0pools,9.040000000000001
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,3-10-17/FS5-Sole-G0/2,FS5-T2,CHOPIN,11,10.3,9.8638,0.133,0.389,9.272,,stored,284,solesG0pools,9.405000000000001
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/3,FS3Bis-T27,CHOPIN,11.8,,13.629,0.162,0.828,12.425,,stored,285,solesG0pools,12.587000000000002
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/15,FS3Bis-T27,CHOPIN,11.9,,14.179,0.259,0.957,12.879,,stored,286,solesG0pools,13.138
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/22,FS3Bis-T27,CHOPIN,12.1,,13.832,0.133,0.604,13.025,,stored,287,solesG0pools,13.158000000000001
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/7,FS3Bis-T27,CHOPIN,13.2,,19.395,0.205,1.42,17.615,,stored,288,solesG0pools,17.819999999999997
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/24,FS3Bis-T27,CHOPIN,14,,25.158,0.325,1.993,22.847,,stored,289,solesG0pools,23.172
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/17,FS3Bis-T27,CHOPIN,14.7,13.9,31.48,0.4447,1.689,29.49,,stored,290,solesG0pools,29.9347
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/2,FS3Bis-T27,CHOPIN,11.3,,12.244,0.158,0.602,11.428,,stored,291,solesG0pools,11.586
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,10-17/FS3bis-Sole-G0/14,FS3Bis-T27,CHOPIN,11.8,,13.583,0.177,0.61,12.735,,stored,292,solesG0pools,12.911999999999999
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 3,3-10-17/FS3-Sole-G0/2,FS3-T3,CHOPIN,12,11.4,14.99,0.219,1.336,13.374,,stored,293,solesG0pools,13.593
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,3-10-17/FS1-Sole-G0/3,FS1-T5,CHOPIN,12.2,11.7,15.678,0.592,1.011,14.357,,stored,294,solesG0pools,14.949
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,3-10-17/FS4-Sole-G0/1,FS4-T6,CHOPIN,13.7,,21.337,0.221,0.807,20.211,,stored,295,solesG0pools,20.432
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/5,FS3Bis-T27,CHOPIN,14.1,,21.315,0.206,0.972,20.04,,stored,296,solesG0pools,20.246
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,3-10-17/FS3-Sole-G0/3,FS3,CHOPIN,15.4,,31.817,0.396,2.383,28.6,,stored,297,solesG0pools,28.996000000000002
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/4,FS3Bis-T27,CHOPIN,11.3,10.5,12.001,0.09179999999999999,0.4417,11.406,,stored,298,solesG0pools,11.4978
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,3-10-17/FS5-Sole-G0/1,FS5-T2,CHOPIN,11.9,,12.722,0.14,0.57,11.74,,stored,299,solesG0pools,11.88
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/23,FS3Bis-T27,CHOPIN,12,11.6,15.563,0.29519999999999996,0.6077,14.589,,stored,300,solesG0pools,14.8842
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/16,FS3Bis-T27,CHOPIN,12.8,,19.942,0.35,1.359,18.069,,stored,301,solesG0pools,18.419
+autumn,2017-10-03T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,3-10-17/FS1-Sole-G0/1,FS1-T5,CHOPIN,13.9,13.2,23.677,0.399,1.603,21.57,,stored,302,solesG0pools,21.969
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/25,FS3Bis-T27,CHOPIN,14.3,,24.572,0.198,1.006,23.279,,stored,303,solesG0pools,23.477
+autumn,2017-10-12T00:00:00Z,Fosse Sud,1017 FS G0 pool 4,10-17/FS3bis-Sole-G0/6,FS3Bis-T27,CHOPIN,15.5,14.8,31.503,0.2938,1.029,30.182,,stored,304,solesG0pools,30.4758

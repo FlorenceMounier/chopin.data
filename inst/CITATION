@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "chopin.data: Data from the CHOPIN research project",
+  author = person("Florence", "Mounier"),
+  year = "2026",
+  note = paste("R package version", meta$Version, "(development; record the exact Git revision)"),
+  url = "https://github.com/FlorenceMounier/chopin.data"
+)

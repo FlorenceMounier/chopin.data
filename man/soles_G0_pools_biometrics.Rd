@@ -5,11 +5,13 @@
 \alias{soles_G0_pools_biometrics}
 \title{Individual biometrics of age-0 common sole allocated to pooled samples}
 \format{
-A tibble with 303 rows and 15 variables:
+A tibble with 303 rows and 18 variables:
 \describe{
 \item{season}{Character. Sampling season: spring or autumn.}
 
-\item{date}{POSIXct/POSIXt. Date of the sampling record.}
+\item{date}{Local sampling calendar date in metropolitan
+France, retained in its original imported representation.
+UTC storage does not imply UTC sampling time.}
 
 \item{zone}{Character. Estuarine sampling sector:
 Embouchure, Fosse Nord, Fosse Sud or Chenal.}
@@ -22,8 +24,10 @@ sample containing the individual fish.}
 \item{traits}{Character. Field sampling or trawl-haul identifier,
 rather than a biological trait.}
 
-\item{program}{Character. Recorded sampling programme or associated
-identifier; coding varies among sampling campaigns.}
+\item{program}{Character. Sampling programme
+associated with the individual fish: CHOPIN,
+CAPES+ or P2000. A pooled sample may contain
+individuals from more than one programme.}
 
 \item{length_TL_cm}{Numeric. Total length of the individual fish,
 expressed in centimetres (cm).}
@@ -31,43 +35,52 @@ expressed in centimetres (cm).}
 \item{length_SL_cm}{Numeric. Standard length of the individual fish,
 expressed in centimetres (cm).}
 
-\item{mass_tot_gww}{Numeric. Total individual wet mass,
-expressed in grams of wet weight (g ww).}
+\item{mass_tot_gww}{Numeric. Total individual wet mass (g ww).}
 
-\item{mass_liver_gww}{Character. Recorded liver wet mass.
-Values appear to be expressed in milligrams (mg ww), despite
-the variable suffix; source units require verification.
-Includes missing values and non-numeric codes such as "ND".}
+\item{mass_liver_gww}{Numeric. Individual liver wet mass (g ww).
+NA when the liver was not weighed separately.}
 
-\item{mass_tract_gww}{Character. Recorded digestive-tract wet mass.
-Values appear to be expressed in milligrams (mg ww), despite
-the variable suffix; source units require verification.
-Includes missing values and the character code "NA".}
+\item{mass_tract_gww}{Numeric. Individual digestive tract wet mass (g ww).}
 
-\item{mass_eviscerated_gww}{Numeric. Recorded wet mass of the
-eviscerated fish. Spring and autumn observations appear to use
-different measurement scales (mg and g, respectively).
-Values have not been harmonised in this dataset.}
+\item{mass_eviscerated_gww}{Numeric. Recorded individual eviscerated fish
+wet mass (g ww). Excludes the liver when it was weighed separately and
+includes it otherwise.}
 
-\item{observations}{Character. Optional field and laboratory notes
-concerning specimen condition, dissection or mass measurement.}
+\item{mass_eviscerated_with_liver_gww}{Numeric.
+Harmonised individual eviscerated wet mass including the liver but
+excluding the digestive tract (g ww). Calculated by adding liver mass
+to the recorded eviscerated mass when the liver was weighed separately,
+or by retaining the recorded eviscerated mass otherwise.
+NA when the recorded eviscerated mass is missing.}
 
-\item{otholith}{Character. Original indicator field containing
-"x" or missing values. Its precise meaning should be checked
-against the source metadata.}
+\item{observations}{Character. Optional field and
+laboratory notes concerning specimen condition,
+dissection, mass measurement and subsequent
+data-quality decisions.}
+
+\item{otolith}{Character. "stored" indicates that
+otoliths were collected and preserved but were
+not analysed within the CHOPIN or CAPES+ projects.
+"not collected" indicates that otoliths were not
+collected during dissection.}
+
+\item{source_sheet}{Excel worksheet.}
+\item{source_row}{Excel row number.}
 }
 }
 \source{
-CHOPIN programme, Seine estuary, France.
-Juvenile common sole sampling and individual biometric records, 2017.
+CHOPIN, CAPES+ and P2000 sampling programmes,
+Seine estuary, France. Juvenile common sole sampling
+and individual biometric records, 2017.
 }
 \usage{
 soles_G0_pools_biometrics
 }
 \description{
-Individual-level biometric and sampling records for young-of-the-year
-(G0) common sole (\emph{Solea solea}) allocated to pooled biological samples
-during the 2017 CHOPIN sampling campaigns in the Seine estuary, France.
+Individual-level biometric and sampling records for
+young-of-the-year (G0) common sole (\emph{Solea solea})
+allocated to pooled biological samples in the Seine estuary, France, during 2017.
+Fish originate from the CHOPIN, CAPES+ and P2000 sampling programmes.
 Each row represents one fish, not one pooled chemical measurement.
 }
 \details{
@@ -81,22 +94,43 @@ whereas \code{fish_TAG} identifies each individual fish. Individual fish
 should therefore not be interpreted as independent replicate pools
 when linking biometric characteristics to pool-level chemical data.
 
-\strong{Data-quality and unit precautions:}
+\strong{Biometric measurements and sampling information:}
 \itemize{
-\item \code{mass_tot_gww} contains numeric total wet masses in grams.
-\item \code{mass_liver_gww} and \code{mass_tract_gww} are stored as character
-variables, including missing or non-numeric entries. Their values
-appear consistent with milligrams rather than grams; the original
-measurement units should be verified before conversion.
-\item \code{mass_eviscerated_gww} appears to contain measurements expressed
-in different units across campaigns: spring values are consistent
-with milligrams, whereas autumn values are consistent with grams.
-Unit harmonisation is required before quantitative comparisons.
-\item \code{program} is not consistently coded: spring records include
-sampling programme names, whereas several autumn records contain
-strings resembling individual fish identifiers.
-\item The source field \code{otholith} is preserved under its original name.
-Its exact operational meaning requires confirmation.
+\item All wet mass measurements are expressed in grams
+of wet weight (g ww).
+\item Unavailable biometric measurements are represented
+by missing values (NA).
+\item Sampling programmes are recorded at the individual
+fish level. Programme assignments for autumn records
+were harmonised using the naming conventions of the
+associated pool identifiers.
+\item Otoliths recorded as "stored" were collected and
+preserved but were not analysed within the CHOPIN
+or CAPES+ projects.
+}
+
+\strong{Biological material used for chemical analysis:}
+
+G0 individuals were eviscerated before pooling and
+homogenisation. The digestive tract was excluded,
+whereas the liver was retained in the biological
+material prepared for chemical analysis.
+
+When the liver was weighed separately, its mass was
+excluded from the recorded eviscerated fish mass.
+Otherwise, the recorded eviscerated fish mass already
+included the liver.
+
+Individual eviscerated wet masses including the liver
+were harmonised according to these two weighing
+procedures. No mass imputation was performed.
+
+\strong{Biometric quality control:}
+\itemize{
+\item One eviscerated wet mass exceeding the corresponding
+total wet mass was considered invalid and set to NA
+in the distributed dataset. The original measurement
+is retained in the source workbook.
 }
 }
 \keyword{datasets}
