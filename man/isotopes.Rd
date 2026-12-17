@@ -5,7 +5,7 @@
 \alias{isotopes}
 \title{Carbon and nitrogen stable isotope records}
 \format{
-A data frame with 307 rows and 29 variables:
+A data frame with 307 rows and 36 variables:
 \describe{
 \item{year}{Sampling year. CAPES samples were collected
 in 2019. CHOPIN sampling years are retained where
@@ -46,8 +46,8 @@ in the source workbook, before coordinate harmonisation.}
 \item{source_sheet}{Worksheet in CHOPIN_general_DB.xlsx.}
 \item{source_row}{One-based Excel row number, including header.}
 \item{source}{Character. Sampling programme from which the sample
-originated (CAPES or CHOPIN). Stable isotope analyses of biological samples
-from both programmes were conducted within the CAPES project.}
+originated (CAPES or CHOPIN). See isotope_protocol and isotope_analyst
+for analytical provenance.}
 \item{matrix}{Character. Analytical matrix: sediment, benthos or sole.}
 \item{species_raw}{Taxonomic identifier as provided in the source workbook.}
 \item{labels}{Display label for species.}
@@ -109,9 +109,8 @@ sediment, benthic organisms and common sole sampled
 within the CAPES and CHOPIN projects in the Seine
 estuary.
 
-Stable isotope analyses of biological samples from
-both projects were conducted within the CAPES project
-during the same analytical period.
+Stable isotope analyses were performed independently
+for CHOPIN by Marine Gallien and for CAPES by Louise Day.
 
 The dataset combines dedicated CAPES isotope
 worksheets with CHOPIN sediment and biological
@@ -163,17 +162,11 @@ samples analysed for contaminants.
 
 \strong{Analytical origin:}
 
-Stable isotope measurements of CAPES and CHOPIN
-biological samples were performed within the CAPES
-project during the same analytical period.
-The source variable distinguishes sample origin
-rather than analytical programme.
-
-Original stable isotope signatures are retained
-without numerical correction. Sample tissue, lipid treatment
-and the CAPES sampling years should be verified before
-inter-programme comparisons. Two conflicting CAPES metadata
-records were resolved in the source workbook.
+The source variable identifies the sampling programme.
+The isotope_protocol and isotope_analyst variables
+identify the analytical origin. Original isotope values
+are retained without additional correction. Two conflicting
+CAPES metadata records were resolved in the source workbook.
 
 \strong{Methodological comparability:}
 

@@ -5,7 +5,7 @@
 benthos_raw <- read_source_sheet(source_path, "benthos", "sample_TAG") |>
   mutate(matrix = "benthos", sample_type = "pool", season = harmonize_season(season))
 
-# Curated project-specific functional classification; do not infer missing traits.
+# Simplified CHOPIN trait assignments based on CSLN expertise; do not infer missing traits.
 benthos_info <- tribble(
   ~species, ~labels, ~taxa, ~feeding_mode, ~mobility,
   "Abra_alba", "Abra a.", "Bivalves", "Susp.Dep.sur.", "Low mobility",

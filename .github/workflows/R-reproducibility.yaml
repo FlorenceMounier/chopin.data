@@ -25,5 +25,5 @@ jobs:
           Rscript -e 'devtools::check(error_on = "warning", args = "--no-manual")'
       - name: Install and render both manuscripts
         run: |
-          Rscript -e 'devtools::install(upgrade = "never", build = TRUE)'
+          Rscript -e 'devtools::install(upgrade = FALSE, build = TRUE)'
           Rscript 01_RENDER_MANUSCRIPT.R

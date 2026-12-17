@@ -17,8 +17,8 @@ associated Data Descriptor and its Supplementary Information.
 
 | Document | Description | Download |
 |----|----|----|
-| **Data Descriptor** | Dataset description, sampling design, data processing, technical validation and usage notes. | [Word (.docx)](manuscript/CHOPIN_data_paper.docx?raw=true) |
-| **Supplementary Information** | Detailed analytical protocols, quality-control results and complementary tables. | [Word (.docx)](manuscript/CHOPIN_data_paper_SI.docx?raw=true) |
+| **Data Descriptor** | Dataset description, sampling design, data processing, technical validation and usage notes. | [R Markdown source](manuscript/CHOPIN_data_paper.Rmd) |
+| **Supplementary Information** | Detailed analytical protocols, quality-control results and complementary tables. | [R Markdown source](manuscript/CHOPIN_data_paper_SI.Rmd) |
 
 > **Manuscript status — Pre-peer-review versions**
 >
@@ -46,11 +46,10 @@ physicochemical characteristics, benthic invertebrate chemistry and
 traits, common sole (*Solea solea*) chemistry and biometrics, stable
 isotope measurements, and digestive-tract observations.
 
-Sampling was conducted during three main campaigns (June 2017, October
-2017 and October–November 2018), with coverage varying among
-compartments. The dataset includes juvenile sole from three age classes
-(G0, G1 and G2), pooled G0 samples, and tissue-specific measurements in
-G2 fish.
+CHOPIN sampling covered June 2017, October 2017 and October–November
+2018; complementary CAPES isotope records cover spring and autumn 2019.
+The dataset includes juvenile sole from three age classes (G0, G1 and
+G2), pooled G0 samples, and tissue-specific measurements in G2 fish.
 
 The package is designed to support research on contaminant occurrence,
 accumulation and trophic exposure while preserving the original
@@ -116,12 +115,13 @@ an exhaustive release of the original CAPES datasets.
 
 ### Use the distributed datasets
 
-R \>= 4.1 and `dplyr` \>= 1.1.1 are required. Install the package
-directly from GitHub:
+R \>= 4.1 and `dplyr` \>= 1.1.1 are required. During development,
+install the current review branch from GitHub (use the exact release tag
+or commit for published analyses):
 
 ``` r
 # install.packages("pak")
-pak::pak("FlorenceMounier/chopin.data")
+pak::pak("FlorenceMounier/chopin.data@refactor-long-format")
 ```
 
 ``` r
@@ -145,7 +145,7 @@ download the **complete repository**, rather than relying on an
 installed package alone:
 
 ``` bash
-git clone https://github.com/FlorenceMounier/chopin.data.git
+git clone --branch refactor-long-format https://github.com/FlorenceMounier/chopin.data.git
 cd chopin.data
 ```
 
@@ -326,17 +326,18 @@ obtained using distinct sample preparation and analytical protocols.
 
 | Protocol | Material | Lipid treatment |
 |:---|:---|:---|
-| CHOPIN_biota | Benthic invertebrates and common sole | Solvent extraction before δ¹³C and δ¹⁵N measurements |
-| CAPES_biota | Benthic invertebrates and common sole | C:N-based mathematical δ¹³C normalization described in Day et al. (2021) |
+| CHOPIN_biota | Benthos and eviscerated sole homogenate | Solvent extraction before δ¹³C and δ¹⁵N measurements |
+| CAPES_biota | Benthos and sole dorsal muscle | C:N-based mathematical δ¹³C normalization described in Day et al. (2021) |
 | CHOPIN_sediment | Sediment | Not applicable; acidification before δ¹³C measurements |
 
-The `isotopes` dataset provides the `isotope_protocol`,
-`isotope_analyst` and `isotope_lipid_treatment` variables to document
-these methodological differences.
+The `isotopes` dataset provides `isotope_protocol`, `isotope_analyst`,
+`isotope_lipid_treatment`, `isotope_material` and `delta13C_value_type`
+to document these differences.
 
 Original isotope values are retained without additional normalization or
-inter-protocol adjustment. Users should consider methodological
-comparability before combining observations across research programmes.
+inter-protocol adjustment. CAPES δ¹³C values already incorporate the
+original protocol; do not normalize them again. Consider tissue
+selection and lipid treatment before combining projects.
 
 See `?isotopes` and the Supplementary Information of the Data Descriptor
 for further details.
@@ -602,7 +603,7 @@ the task:
 
 ``` r
 install.packages(c(
-  "dplyr", "tidyr", "tibble", "readxl", "readr", "digest", "rlang",
+  "dplyr", "tidyr", "tibble", "readxl", "readr", "digest", "rlang", "stringr",
   "devtools", "testthat", "roxygen2", "fusen", "renv", "pkgdown",
   "rmarkdown", "knitr", "officedown", "officer", "flextable", "tidyverse"
 ))
@@ -669,7 +670,7 @@ Restart R before installing the rebuilt package, then restart again
 before loading it for manuscript rendering (particularly under Windows):
 
 ``` r
-devtools::install(upgrade = "never", build = TRUE)
+devtools::install(upgrade = FALSE, build = TRUE)
 ```
 
 ### Validation and provenance
@@ -791,9 +792,11 @@ git status
 # git push origin v0.1.0
 ```
 
-Create the GitHub Release from that tag, deposit the versioned data/code
-in a permanent repository, and record the DOI, data-use license and
-release information in the manuscript and citation metadata. Never
+After rights and scientific approval, create the GitHub Release, archive
+the exact software version in Software Heritage and register it in HAL
+(INRAE workflow). Deposit the data separately in a suitable data
+repository and record the dataset DOI, software SWHID/HAL identifier,
+version and reuse terms in the manuscript and citation metadata. Never
 overwrite a published tag. See
 [`dev/0-dev_history.Rmd`](dev/0-dev_history.Rmd) and
 [`REBUILD_NOTES.md`](REBUILD_NOTES.md) for the operational details.
@@ -828,14 +831,17 @@ and individual samples, and the availability of analytical measurements.
 - The isotope dataset covers sediment, benthic organisms and common
   sole. Both carbon and nitrogen stable isotope signatures are available
   for all 24 CHOPIN sediment samples.
-- CAPES performed isotope analyses of biological samples from both
-  sampling programmes. Tissue preparation and sampling coverage should
-  be considered when combining biological records.
+- CHOPIN and CAPES isotope measurements used distinct preparation
+  protocols (eviscerated sole homogenate and solvent extraction versus
+  dorsal muscle and C:N-based carbon isotope normalization). CAPES δ¹³C
+  values are final values after the original normalization protocol; do
+  not normalize them again.
 - Sediment isotope signatures are provided in both `sediment_samples`
   and `isotopes`. These are the same analytical measurements, not
   independent observations.
-- The prey taxonomy is a frozen historical WoRMS snapshot; retrieval
-  dates and AphiaID provenance should be completed when available.
+- The prey taxonomy uses a frozen WoRMS snapshot uploaded on 15 October
+  2026; the original query date and AphiaID provenance are not
+  documented.
 
 Refer to the Data Descriptor and SI for detailed sampling design,
 analytical methods, QA/QC and the scope of the distributed data.

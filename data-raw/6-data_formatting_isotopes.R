@@ -5,12 +5,11 @@
 # Harmonise total length measurements to centimetres while
 # preserving original numerical values and source units.
 #
-# Retain unresolved historical conflicts for manual review.
+# Report any repeated identifiers for review; do not deduplicate automatically.
 # Source worksheet and row number identify each isotope record.
 #
 # Inputs and outputs are local to the build environment
 # defined in 00_RUN_ALL_FROM_SCRATCH.R.
-
 
 # ---- CAPES benthic invertebrates ----------------------------
 
@@ -43,7 +42,6 @@ benthos_isotopes_CAPES <- read_source_sheet(
     relationship = "many-to-one"
   )
 
-
 # ---- CAPES common sole --------------------------------------
 # CAPES sole records are kept independently of contamination
 # sample identity.
@@ -75,7 +73,6 @@ soles_isotopes_CAPES <- read_source_sheet(
   ) |>
   select(-length_TL_mm)
 
-
 # ---- CHOPIN stable isotope records ---------------------------
 # Select relevant sample metadata and retain records with
 # at least one available stable isotope measurement.
@@ -101,19 +98,17 @@ iso_cols <- c(
   "species_raw"
 )
 
-
 # CHOPIN total lengths are already expressed in cm.
 # Preserve original values and units for traceability.
 
 # ---- Harmonise CHOPIN isotope records ----
 
 chopin_iso <- function(x) {
-
   x <- x |>
     filter(
       !is.na(delta13C) | !is.na(delta15N)
     ) |>
-    select(any_of(c(iso_cols, "length_TL_cm")))
+    select(any_of(iso_cols))
 
   # Ensure length column exists for all matrices
   if (!"length_TL_cm" %in% names(x)) {
@@ -123,33 +118,27 @@ chopin_iso <- function(x) {
   x |>
     mutate(
       source = "CHOPIN",
-
       # Preserve original length measurements
       length_TL_source = length_TL_cm,
-
       length_TL_source_unit = if_else(
         is.na(length_TL_cm),
         NA_character_,
         "cm"
       ),
-
       # Analytical protocol
       isotope_protocol = case_when(
         matrix == "sediment" ~ "CHOPIN_sediment",
         matrix %in% c("sole", "benthos") ~ "CHOPIN_biota",
         TRUE ~ NA_character_
       ),
-
       # Analyst
       isotope_analyst = "Marine Gallien",
-
       # Lipid treatment
       isotope_lipid_treatment = case_when(
         matrix == "sediment" ~ "not applicable",
         matrix %in% c("sole", "benthos") ~ "solvent extraction",
         TRUE ~ NA_character_
       ),
-
       # Material subjected to isotope analysis
       isotope_material = case_when(
         matrix == "sole" ~ "eviscerated fish homogenate",
@@ -157,7 +146,6 @@ chopin_iso <- function(x) {
         matrix == "sediment" ~ "sediment",
         TRUE ~ NA_character_
       ),
-
       # Carbon isotope value status
       delta13C_value_type = case_when(
         is.na(delta13C) ~ NA_character_,
@@ -172,7 +160,6 @@ chopin_iso <- function(x) {
 # ---- Document CAPES isotope analytical protocols ----
 
 capes_iso <- function(x) {
-
   if (!"lat" %in% names(x)) {
     x$lat <- rep(NA_real_, nrow(x))
   }
@@ -185,30 +172,24 @@ capes_iso <- function(x) {
     mutate(
       source = "CAPES",
       year = 2019L,
-
       # GPS positions
       lat_raw = as.character(lat),
       lon_raw = as.character(lon),
       lat = as.numeric(lat),
       lon = as.numeric(lon),
-
       # Analytical protocol
       isotope_protocol = "CAPES_biota",
-
       # Analyst
       isotope_analyst = "Louise Day",
-
       # Lipid treatment
       isotope_lipid_treatment =
         "mathematical normalization if C:N > 3.5",
-
       # Material subjected to isotope analysis
       isotope_material = case_when(
         matrix == "sole" ~ "white dorsal muscle",
         matrix == "benthos" ~ "benthic biological material",
         TRUE ~ NA_character_
       ),
-
       # Carbon isotope value status
       delta13C_value_type = if_else(
         is.na(delta13C),
@@ -253,8 +234,8 @@ if (
   stop("Incomplete isotope protocol metadata")
 }
 
-# ---- Identify unresolved isotope conflicts ------------------
-# Preserve repeated sample identifiers for manual review.
+# ---- Report repeated isotope identifiers ------------------
+# Retain any repeated sample identifiers for manual review.
 # Never silently deduplicate conflicting historical records.
 #
 # This diagnostic object is exported by the main build script

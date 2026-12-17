@@ -5,7 +5,7 @@
 \alias{sediment_samples}
 \title{Sediment sampling metadata}
 \format{
-A data frame with 24 rows and 35 variables:
+A data frame with 24 rows and 37 variables:
 \describe{
 \item{year}{Sampling year.}
 \item{season}{Harmonized sampling season (spring/autumn where applicable).}

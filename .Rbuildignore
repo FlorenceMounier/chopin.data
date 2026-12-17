@@ -22,3 +22,5 @@
 ^archive-data$
 ^CITATION\.cff$
 ^\.gitattributes$
+
+^inst/extdata/~\$.*$

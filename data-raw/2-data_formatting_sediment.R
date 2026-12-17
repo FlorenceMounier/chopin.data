@@ -18,7 +18,6 @@ sediment_samples <- sample_metadata(sediment_raw)
 # ---- Convert degrees and decimal minutes to decimal degrees ----
 
 ddm_to_dd <- function(x) {
-
   x <- stringr::str_trim(as.character(x))
 
   parts <- stringr::str_match(
@@ -68,15 +67,12 @@ sediment_samples <- sediment_samples |>
 stopifnot(
   all(is.na(sediment_samples$lat) |
         abs(sediment_samples$lat) <= 90),
-
   all(is.na(sediment_samples$lon) |
         abs(sediment_samples$lon) <= 180),
-
   identical(
     is.na(sediment_samples$lat),
     is.na(sediment_samples$lat_raw)
   ),
-
   identical(
     is.na(sediment_samples$lon),
     is.na(sediment_samples$lon_raw)

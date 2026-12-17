@@ -1,5 +1,12 @@
 # chopin.data 0.1.0 (development)
 
+### Pre-submission maintenance
+
+- Organised data integrity tests by domain without removing assertions.
+- Corrected stale isotope documentation and manuscript citation keys; removed duplicated prose and sample-preparation descriptions.
+- Updated source-workbook documentation, archive metadata and development instructions; analytical data and utility behaviour are unchanged.
+
+
 Breaking changes:
 
 - Removed sed_contam, benthos_contam and soles_contam and all wide-format concentration helpers. Replaced with contaminant_concentrations and three keyed metadata tables.
@@ -39,8 +46,7 @@ Complete numerical censoring thresholds are available for all 2,936 left-censore
 - Improved documentation of reference and sample-specific limits of quantification.
 - Preserved original analytical concentrations without additional recovery-based correction.
 
-- Resolved the two CAPES isotope metadata conflicts; the distributed isotope table now contains 283 records.
-- Documented the common CAPES analytical programme and the absence of sediment isotope records from this release.
+- Resolved two CAPES isotope metadata conflicts in the source workbook (283 biological isotope records before sediment integration).
 - Clarified empty digestive tracts, waste presence codes and the historical prey selection.
 - Added a machine-readable data dictionary and open-format archive preparation files.
 - Added a non-destructive comparison of committed and reconstructed datasets in CI and a separate locked-environment validation workflow.
@@ -66,7 +72,7 @@ Complete numerical censoring thresholds are available for all 2,936 left-censore
   for CHOPIN biological samples, CAPES biological samples
   and CHOPIN sediments.
 - Added `isotope_protocol`, `isotope_analyst` and
-  `isotope_lipid_treatment` to the `isotopes` dataset.
+  `isotope_lipid_treatment`, `isotope_material` and `delta13C_value_type` to the `isotopes` dataset.
 - Clarified differences between solvent-based lipid
   extraction and C:N-based mathematical normalization.
 - Updated the isotope documentation, FAIR data dictionary,

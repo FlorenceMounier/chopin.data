@@ -17,7 +17,6 @@ soles_G0_pools_biometrics <- read_source_sheet(
   "sample_TAG"
 ) |>
   mutate(
-
     # Exclude the invalid eviscerated wet mass.
     # The original value remains in the source workbook.
     mass_eviscerated_gww = if_else(
@@ -25,13 +24,11 @@ soles_G0_pools_biometrics <- read_source_sheet(
       NA_real_,
       mass_eviscerated_gww
     ),
-
     # Harmonise eviscerated wet mass including the liver.
     # When weighed separately, liver mass is added.
     # Otherwise, it is already included.
     mass_eviscerated_with_liver_gww =
       mass_eviscerated_gww + coalesce(mass_liver_gww, 0)
-
   )
 
 # Preserve both source sheets and distinguish the G2 tissues via sample_type.
@@ -44,7 +41,6 @@ soles_info <- tibble::tibble(species = "Solea_solea", labels = "Solea s.", taxa 
 # The analytical key identifies a tissue or pool, not just an individual fish.
 soles_contam_long <- prepare_contamination_long(soles_raw, contam_info, "sole", hbcdd_loq)
 
-
 # Reconstruct pool-level wet masses from individual records.
 # Total fish mass includes the digestive tract.
 # Eviscerated mass includes the liver but excludes the tract.
@@ -54,30 +50,22 @@ soles_contam_long <- prepare_contamination_long(soles_raw, contam_info, "sole", 
 pool_summary <- soles_G0_pools_biometrics |>
   group_by(sample_TAG) |>
   summarise(
-
     n_fish = n(),
-
     mass_sum_fish_gww = sum(mass_tot_gww),
-
     mass_mean_recorded_gww = mean(mass_tot_gww),
-
     n_fish_eviscerated_mass = sum(
       !is.na(mass_eviscerated_with_liver_gww)
     ),
-
     eviscerated_mass_completeness =
       n_fish_eviscerated_mass / n_fish,
-
     mass_pool_eviscerated_gww =
       if (anyNA(mass_eviscerated_with_liver_gww)) {
         NA_real_
       } else {
         sum(mass_eviscerated_with_liver_gww)
       },
-
     .groups = "drop"
   )
-
 
 # ---- Reconstruct G2 individual eviscerated wet mass ----
 # G2 fish are females dissected into three compartments:
@@ -89,7 +77,6 @@ g2_summary <- soles_raw |>
   filter(class == "G2") |>
   group_by(sample_TAG) |>
   summarise(
-
     mass_G2_eviscerated_gww = if (
       n() == 3L &&
       setequal(sample_type, c("rest", "liver", "gonads")) &&
@@ -99,7 +86,6 @@ g2_summary <- soles_raw |>
     } else {
       NA_real_
     },
-
     .groups = "drop"
   )
 
@@ -110,20 +96,17 @@ g2_summary <- soles_raw |>
 
 soles_samples <- sample_metadata(soles_raw) |>
   mutate(
-
     # G0 source mass represents a mean individual mass
     mass_mean_ind_gww = if_else(
       class == "G0",
       mass_tot_gww,
       NA_real_
     ),
-
     mass_tot_gww = if_else(
       class == "G0",
       NA_real_,
       mass_tot_gww
     ),
-
     # Biological material prepared for chemical analysis
     sample_preparation = case_when(
       class == "G0" & sample_type == "pool" ~ "pooled eviscerated fish",
@@ -133,7 +116,6 @@ soles_samples <- sample_metadata(soles_raw) |>
       class == "G2" & sample_type == "gonads" ~ "isolated gonads",
       TRUE ~ NA_character_
     ),
-
     # Biological reference mass used to express concentrations
     # G0/G1: whole-fish mass before dissection, with dry and
     # lipid fractions extrapolated from the eviscerated material.
@@ -143,7 +125,6 @@ soles_samples <- sample_metadata(soles_raw) |>
       class == "G2" ~ sample_type,
       TRUE ~ NA_character_
     )
-
   ) |>
   left_join(soles_info, by = "species", relationship = "many-to-one" ) |>
   left_join(pool_summary, by = "sample_TAG", relationship = "many-to-one") |>

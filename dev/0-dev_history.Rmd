@@ -168,7 +168,7 @@ validation of the package.
 Restart R again, then:
 
 ```{r, eval=FALSE}
-devtools::install(upgrade = "never", build = TRUE)
+devtools::install(upgrade = FALSE, build = TRUE)
 ```
 
 Restart R once more to avoid stale Windows lazy-load databases. Check installed data and render:

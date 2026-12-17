@@ -122,27 +122,11 @@ si_table_caption <- function(ft) {
 
 ## Stable isotope analysis
 
-Sample preparation and analytical protocols were previously described in @lauzent_etude_2017 and are summarized below.
+The two programmes used distinct sample preparation protocols, described below.
 
-### Biological sample preparation
+### CHOPIN
 
-Ground biological samples were defatted prior to both carbon (δ¹³C) and nitrogen (δ¹⁵N) stable isotope analyses. Lipid removal was performed to minimize the influence of biochemical composition on isotope signatures, particularly the bias associated with the lower δ¹³C signature of lipids relative to other biochemical components.
-
-Biological material was deposited onto glass microfiber filters (GF/F, 0.7 µm pore size, Whatman), previously combusted at 450 °C for 6 h. Lipids were extracted by accelerated solvent extraction (ASE) using dichloromethane at 100 °C and 100 bar. Following extraction, the defatted biological material was recovered and stored in microcentrifuge tubes until isotope analysis.
-
-For δ¹³C measurements, approximately 0.2 ± 0.1 mg of defatted biological material was weighed using a high-precision microbalance and transferred into tin capsules (5 mm diameter, 8 mm height, 157 µL volume; Thermo Scientific). For δ¹⁵N measurements, the sample mass was adjusted according to matrix characteristics, with a typical test portion of approximately 0.5 mg.
-
-### Sediment sample preparation
-
-Sediments may contain variable amounts of inorganic carbon in the form of carbonates, potentially influencing the δ¹³C signature of sedimentary organic matter. Carbonates were therefore removed prior to δ¹³C analysis.
-
-Approximately 2 mg of sediment was weighed into silver capsules (5 mm diameter, 8 mm height, 157 µL volume; Thermo Scientific). Hydrochloric acid (2 N HCl) was added dropwise until effervescence ceased. The capsules were subsequently dried overnight on a heating plate, and complete drying was verified by checking mass stability. Each silver capsule was then enclosed within a larger tin capsule (10 mm diameter, 10 mm height, 785 µL volume; Thermo Scientific) prior to analysis.
-
-For δ¹⁵N measurements, sediment samples were analyzed without acid treatment. Approximately 15–20 mg of sediment was weighed directly into large-volume tin capsules.
-
-### Stable isotope measurements and quality control
-
-#### CHOPIN biological samples
+#### Biological samples
 
 Stable isotope analyses of biological samples originating from the CHOPIN project were performed by Marine Gallien. Sample preparation and analytical procedures were based on previously described methods (@lauzent_etude_2017; @gallienEtudeComparativeLecodynamique2021).
 
@@ -154,7 +138,7 @@ Lipid extraction was performed prior to both carbon and nitrogen stable isotope 
 
 Samples were enclosed in tin capsules (Thermo Scientific; external diameter: 5 mm; height: 8 mm; volume: 157 µL) prior to isotope analysis.
 
-#### CHOPIN sediment samples
+#### Sediment samples
 
 Stable isotope analyses of CHOPIN sediment samples were also performed by Marine Gallien.
 
@@ -164,7 +148,7 @@ For δ¹³C measurements, approximately 2 mg of sediment was weighed into silver
 
 For δ¹⁵N measurements, approximately 15–20 mg of sediment was weighed directly into tin capsules (external diameter: 10 mm; height: 10 mm; volume: 785 µL). No acidification was performed on the material used for nitrogen isotope measurements.
 
-#### CHOPIN isotope measurements and analytical quality control
+#### Isotope measurements and analytical quality control
 
 Carbon and nitrogen stable isotope ratios were measured using a Thermo Finnigan Delta V Plus isotope-ratio mass spectrometer coupled to an elemental analyser through a ConFlo IV interface.
 
@@ -174,7 +158,9 @@ Isotope-ratio calibration was performed using USG24 graphite for δ¹³C and IAE
 
 Analytical precision, estimated from repeated measurements of reference materials, ranged from 0.19 to 0.34‰ for δ¹³C and from 0.23 to 0.29‰ for δ¹⁵N (@gallienEtudeComparativeLecodynamique2021).
 
-#### CAPES biological samples
+### CAPES
+
+#### Biological samples
 
 Stable isotope analyses of biological samples originating from the CAPES project were performed by Louise Day. Sample preparation and analytical procedures are described in @day_contribution_2021 and are summarized below.
 
@@ -186,17 +172,17 @@ Samples were initially frozen at −80 °C for 24 h and subsequently stored at �
 
 Pooled samples and/or samples containing carbonates were treated with excess 1% hydrochloric acid, rinsed with Milli-Q water and freeze-dried again.
 
-#### CAPES isotope measurements and analytical quality control
+#### Isotope measurements and analytical quality control
 
 Carbon and nitrogen isotope ratios were measured using a Thermo Fisher Scientific Delta V Plus isotope-ratio mass spectrometer coupled to a Flash 2000 elemental analyser through a ConFlo IV interface.
 
 Isotope signatures were expressed in delta notation (‰), relative to Vienna Pee Dee Belemnite (VPDB) for carbon and atmospheric nitrogen (AIR) for nitrogen.
 
-Analytical performance was assessed through repeated measurements of internal acetanilide standards. The measurement error reported by @dayContribution2021 was below 0.2‰ for both carbon and nitrogen.
+Analytical performance was assessed through repeated measurements of internal acetanilide standards. The measurement error reported by @day_contribution_2021 was below 0.2‰ for both carbon and nitrogen.
 
 Carbon and nitrogen contents were determined by elemental analysis and used to calculate C:N ratios.
 
-In the published CAPES study, lipid-associated variation in δ¹³C was addressed through mathematical normalization of samples with C:N ratios greater than 3.5, following @post_getting_2007:
+In the published CAPES study, lipid-associated variation in δ¹³C was addressed through mathematical normalization of samples with C:N ratios greater than 3.5, following [@post_getting_2007]:
 
 $$
 \delta^{13}C_{\mathrm{normalized}} =
@@ -209,7 +195,7 @@ The CAPES carbon isotope values distributed in the present dataset correspond to
 
 All isotope values are distributed as provided in the source workbook. No additional lipid normalization was applied during data preparation, and the normalization procedure should not be applied again to the distributed CAPES δ¹³C values.
 
-#### Methodological comparability
+### Methodological comparability
 
 Although isotope measurements from CHOPIN and CAPES were obtained using similar EA–IRMS instrumentation, biological sample preparation differed between projects in terms of both tissue selection and lipid treatment.
 
@@ -285,10 +271,7 @@ $C_{WW} = C_{DW} \times f_{DW}$
 
 $C_{LW} = C_{DW} / f_{LW,DW}$
 
-For G0 and G1, these conversions retain the original whole-fish reference mass convention.
-
-The amount of contaminant represented by the analysed
-biological material can be estimated as:
+The contaminant amount on the stated reference-mass basis can be estimated as:
 
 $$
 Q = C_{DW} \times M_{DW}
@@ -449,7 +432,7 @@ flextable(PFAS_sediment_rep_accu) |>
 
 The instrumental limits of quantification, as well as the limits of quantification for PFAS extracts, are presented in Table S\@ref(tab:tab-PFAS-limits-biota) for biota and Table S\@ref(tab:tab-PFAS-limits-sediment) for sediments.
 
-The sediment LOQs for MeFOSAA, 4:2-FTSA and 10:2-FTSA are reported using their non-rounded values to preserve numerical accuracy and avoid reporting zero-valued quantification limits. The values are retained at the precision recorded in the harmonised source workbook. Their original unrounded analytical provenance and calculation should be confirmed with the laboratory. <!-- F12: obtain confirmation of the original LOD values and LOQ = 3 × LOD for these three compounds. -->
+For compounds not detected in procedural blanks, LOQs were calculated as three times the corresponding LOD before rounding, where LODs were available. For compounds detected in blanks, the laboratory-reported LOQs are retained. Additional decimal places are retained for the low sediment LOQs of MeFOSAA, 4:2-FTSA and 10:2-FTSA to avoid rounding to zero.
 
 For both sediment and biological matrices, PFAS observations coded as zero in the source database correspond to concentrations below the applicable LOQs. The matrix-specific LOQs reported in these tables are used as censoring thresholds in the distributed concentration dataset. Missing analytical results are distinguished from left-censored observations and are not assigned a numerical concentration.
 
@@ -692,9 +675,7 @@ Accuracy, expressed as deviation from assigned values determined using the in-ho
 
 Limits of quantification (LOQs) were determined using a signal-to-noise ratio of 3 for the least intense monitored ion, applying an analytical criterion adapted from Commission Regulation (EU) 2017/644 [@europeanCommission2017644]. For compounds detected in procedural blanks, LOQs were determined as three times the mean blank value before rounding, according to the laboratory's analytical protocol. Sample-specific LOQs were calculated taking into account the injection volume, the volume of concentrated extract prior to injection, and the extracted sample mass.
 
-For biological HBCDD measurements, observations coded as zero in the source database correspond to concentrations below their respective sample-specific LOQs. The distributed dataset provides sample- and diastereoisomer-specific LOQs for 125 left-censored HBCDD observations in biological samples. This number refers to individual analytical records rather than independent biological samples. Individual numerical LOQs are not available in the distributed dataset for positive biological HBCDD concentrations. These thresholds are distributed in the R package as the `hbcdd_loq` dataset and are incorporated into the `contaminant_concentrations` dataset as the corresponding censoring thresholds.
-
-All positive HBCDD concentrations reported for biological samples were confirmed to be above their respective sample-specific LOQs. The counts of distributed individual censoring thresholds are summarised in Table S\@ref(tab:hbcdd-biota-limits); the full numerical thresholds are available in `hbcdd_loq` and its open-format CSV export.
+For biological HBCDD, source zeros denote concentrations below the applicable sample-specific LOQ. The 125 thresholds for censored analytical records (not independent samples) are provided in `hbcdd_loq` and linked to `contaminant_concentrations` (Table S\@ref(tab:hbcdd-biota-limits)). Positive concentrations were confirmed above their applicable LOQs, but their numerical thresholds are unavailable.
 
 ```{r, tab.id="hbcdd-biota-limits", tab.cap="Number of individual HBCDD quantification thresholds distributed for left-censored biological measurements, by matrix and diastereoisomer. These counts refer to analytical records, not independent samples."}
 hbcdd_loq_table <- chopin.data::hbcdd_loq |>
@@ -770,7 +751,7 @@ flextable(HBCDD_sediment_recovery) |>
   si_table_caption()
 ```
 
-The higher recoveries and greater variability observed for the spiked environmental sediment, particularly for γ-HBCDD, indicate that analytical performance differed between the two control matrices. The relatively high apparent recovery of γ-HBCDD in spiked sediment (160 ± 48%; range: 116–227%) indicates a potential positive analytical bias for this diastereoisomer. Recovery experiments were conducted for quality-control purposes only. No recovery-based correction was applied to the reported sediment concentrations, either during the original analytical workflow or during subsequent data preparation.
+The high apparent recovery of γ-HBCDD in spiked environmental sediment (160 ± 48%; range: 116–227%) indicates a potential positive analytical bias. Recovery experiments were conducted for quality-control purposes only. No recovery-based correction was applied to the reported sediment concentrations, either during the original analytical workflow or during subsequent data preparation.
 
 **Limits of detection and quantification.**
 

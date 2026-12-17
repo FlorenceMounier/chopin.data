@@ -1,20 +1,24 @@
-# Reviewed source — 2026-12-14
+# Final review — 2026-12-16
 
-The review preserves all 29 .rda files and analytical measurements. The original build manifest and session information are historical, not evidence of a post-review R build. Review hashes are recorded separately under data-raw/validation/review_manifest.tsv. The source workbook changes are limited to its INFO_BDD metadata. The candidate CSV archive is not a public deposit or a grant of data reuse rights.
+This candidate is based on Git commit `52de2de` (`refactor-long-format`). All 29 `.rda` files and all analytical CSV tables/vectors are unchanged. Only a source workbook documentation typo (INFO_BDD, G0/G1 instead of G0/G2 for CAPES sole isotopes), metadata, code formatting/comments, the test file organisation and manuscript prose were edited. The analytical transformations are intended to be unchanged. R was not available during this review; execution, independent rebuild and manuscript rendering remain mandatory.
 
-From the repository root in the intended locked R environment:
+The previous `build_manifest.tsv` and `sessionInfo.txt` describe the supplied R build. Their hashes for edited inputs/code will no longer match until a new R rebuild. `review_manifest.tsv` records the reviewed source snapshot, not an R build.
+
+From the repository root in a fresh locked R environment (close Excel first):
 
 ```r
-renv::restore()
+renv::status()
+# If needed: renv::restore()
 source("data-raw/validation/verify_locked_environment.R")
-source("data-raw/validation/verify_rebuild.R") # compares before replacing anything
+source("data-raw/validation/verify_rebuild.R")
 source("00_RUN_ALL_FROM_SCRATCH.R")
 devtools::document()
+devtools::load_all()
 devtools::test()
-devtools::check()
 source("data-raw/validation/export_archive.R")
+devtools::check()
 ```
 
-Restart R, install with `devtools::install(upgrade = "never", build = TRUE)`, restart again, then run `source("01_RENDER_MANUSCRIPT.R")` and `devtools::build_readme()`. Inspect the rendered files and validate citations, references and the final data deposit. No fusen inflation is required for these edits to scripts, tests and dataset documentation. The manually updated Rd files must be regenerated with roxygen2.
+Restart R, run `devtools::install(upgrade = FALSE, build = TRUE)`, restart again, then run `source("01_RENDER_MANUSCRIPT.R")` and `rmarkdown::render("README.Rmd")`. Inspect Word output, references, tables and citation metadata. No fusen inflation is required (the canonical flat files and generated analytical functions are unchanged).
 
-The locked workflow is manually triggered; the compatibility workflows use an independent reconstruction rather than replacing committed objects before testing. Neither workflow has been executed by the reviewer. REVIEW_2026-12-08.md is an internal historical review, not current validation. Do not publish it or third-party materials without approval. Old compiled manuscript files were omitted from the reviewed archive; source files and templates are preserved.
+Before release, confirm rights and data licences, deposit data separately, archive the exact software version with Software Heritage and register it in HAL. Do not publish provisional identifiers, internal review records or third-party documents without approval. Use the separate review report for the full release checklist and Git integration instructions.

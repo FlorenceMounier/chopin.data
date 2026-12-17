@@ -1,9 +1,9 @@
 # Run from the repository root: Rscript 00_RUN_ALL_FROM_SCRATCH.R
-# A successful rebuild creates only final R datasets and two diagnostic CSVs.
+# Rebuild the final R datasets, diagnostic CSVs and build provenance.
 local({
   if (!file.exists("DESCRIPTION") || !file.exists("dev/flat_build.Rmd"))
     stop("Run from the chopin.data repository root")
-  required <- c("dplyr", "tidyr", "tibble", "readxl", "readr", "digest")
+  required <- c("dplyr", "tidyr", "tibble", "readxl", "readr", "digest", "stringr")
   missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing)) stop("Install rebuild dependencies: ", paste(missing, collapse = ", "))
   if (utils::packageVersion("dplyr") < "1.1.1") stop("dplyr >= 1.1.1 required")
